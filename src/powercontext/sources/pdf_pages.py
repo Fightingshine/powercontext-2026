@@ -235,6 +235,23 @@ _STOP_WORDS = frozenset([
     "fy",
     "fiscal",
     "year",
+    "s",
+    "profile",
+    "useful",
+    "metric",
+    "company",
+    "explain",
+    "roughly",
+    "reasonably",
+    "healthy",
+    "based",
+    "provided",
+    "information",
+    "between",
+    "round",
+    "decimal",
+    "places",
+    "primary",
 ])
 
 # Domain vocabulary only: no company, document, question or evidence-page identifiers.
@@ -254,8 +271,36 @@ _FINANCIAL_EXPANSIONS = (
     (frozenset({"revenue", "revenues", "sales", "margin"}), ("net revenue", "net sales")),
     (frozenset({"liquidity", "cash", "cashflow"}), ("cash flows", "cash equivalents")),
     (frozenset({"debt", "borrowings", "leverage"}), ("long term debt", "total debt")),
-    (frozenset({"assets", "liabilities", "equity"}), ("balance sheet", "financial position")),
+    (
+        frozenset({"assets", "liabilities", "equity", "ratio", "inventory", "liquidity"}),
+        ("balance sheet", "financial position"),
+    ),
+    (
+        frozenset({"category", "categories", "segment", "segments", "products", "services"}),
+        ("business segments", "segment revenues"),
+    ),
+    (
+        frozenset({"customer", "customers", "concentration"}),
+        ("major customers", "customer accounted", "significant portion revenues"),
+    ),
 )
+
+_FINANCIAL_ABBREVIATIONS = frozenset({
+    "USD",
+    "EPS",
+    "EBITDA",
+    "PPE",
+    "ROA",
+    "ROE",
+    "CAGR",
+    "GAAP",
+    "IFRS",
+    "SEC",
+    "CEO",
+    "CFO",
+    "US",
+    "UK",
+})
 
 _STATEMENT_HEADINGS = (
     (frozenset({"statement", "incom"}), "incom"),
@@ -288,7 +333,8 @@ def _query_plan(question: str) -> tuple[tuple[str, ...], dict[str, float]]:
     if not words:
         return (), {}
     queries = [" ".join(words)]
-    weights = {_stem(word): 1.0 for word in words}
+    weights = {_stem(word): 0.15 if word.isdecimal() else 1.0 for word in words}
+    queries.extend(_owner_aliases(question))
     original = set(_words(question))
     for triggers, expansions in _FINANCIAL_EXPANSIONS:
         if not triggers.isdisjoint(original):
@@ -299,8 +345,101 @@ def _query_plan(question: str) -> tuple[tuple[str, ...], dict[str, float]]:
     return tuple(dict.fromkeys(queries)), weights
 
 
+def _owner_aliases(question: str) -> tuple[str, ...]:
+    return tuple(
+        dict.fromkeys(
+            word.casefold()
+            for word in re.findall(r"\b[A-Z]{2,8}\b", question)
+            if word not in _FINANCIAL_ABBREVIATIONS and word != "FY"
+        )
+    )[:3]
+
+
+def _document_queries(hits: Sequence[MemoryHit], question: str) -> dict[str, str]:
+    """Recognize queried report owners from the stored document IDs, without a name catalog."""
+
+    reports: dict[str, str] = {}
+    owners: dict[str, str] = {}
+    for hit in hits:
+        label, separator, _body = hit.text.partition("\n")
+        if not separator:
+            continue
+        owner = re.split(r"(?:19|20)\d{2}", label, maxsplit=1)[0]
+        owner = "".join(_words(owner))
+        if len(owner) < 2:
+            continue
+        owners[label] = owner
+        pattern = r"\b" + r"[\W_]*".join(re.escape(character) for character in owner) + r"\b"
+        if re.search(pattern, question, re.IGNORECASE):
+            reports[label] = owner
+    if not reports:
+        # An acronym need not resemble the document ID. Infer its owner only
+        # when the retrieved text overwhelmingly associates it with one report.
+        for alias in _owner_aliases(question):
+            counts = Counter(
+                hit.text.partition("\n")[0] for hit in hits if alias in _words(hit.text.partition("\n")[2])
+            )
+            if counts:
+                label, count = counts.most_common(1)[0]
+                if count >= 2 and count >= 0.7 * counts.total() and label in owners:
+                    reports[label] = owners[label]
+    return reports
+
+
+def _statement_pages(ranked: Sequence[MemoryHit], weights: dict[str, float]) -> list[MemoryHit]:
+    """Keep primary numeric statements alongside lexical narrative matches."""
+
+    topics = (
+        (
+            {
+                "income",
+                "profit",
+                "earnings",
+                "revenue",
+                "sales",
+                "margin",
+                "tax",
+                "ratio",
+                "turnover",
+                "restructuring",
+                "ebitda",
+            },
+            r"statements?\s+of\s+(?:income|operations|earnings)",
+        ),
+        (
+            {"assets", "liabilities", "equity", "balance", "inventory", "liquidity", "quick", "ratio", "roa", "roe"},
+            r"(?:balance\s+sheets?|statements?\s+of\s+financial\s+position)",
+        ),
+        (
+            {"cash", "capex", "expenditures", "depreciation", "amortization", "dividends", "ebitda"},
+            r"statements?\s+of\s+cash\s+flows?",
+        ),
+        (
+            {"category", "categories", "segment", "segments", "products", "services", "revenues"},
+            r"(?:summary\s+of\s+)?(?:(?:business|operating|reportable)\s+)?segments?(?:\s+(?:data|information))?",
+        ),
+    )
+    preferred: list[MemoryHit] = []
+    for terms, pattern in topics:
+        if weights.keys().isdisjoint(_stem(term) for term in terms):
+            continue
+        matched = [
+            hit
+            for hit in ranked
+            if re.search(
+                rf"(?im)^\s*(?:consolidated\s+)?{pattern}\s*$",
+                "\n".join(hit.text.splitlines()[1:13]),
+            )
+        ]
+        preferred.extend(matched[:2])
+    return preferred
+
+
 def _rank_pages(hits: Sequence[MemoryHit], weights: dict[str, float]) -> list[MemoryHit]:
-    frequencies = [Counter(_stem(word) for word in _words(hit.text)) for hit in hits]
+    # The first line is source metadata, repeated on every page. Scoring it as
+    # evidence lets company names and years outweigh the actual page content.
+    bodies = [hit.text.partition("\n")[2] or hit.text for hit in hits]
+    frequencies = [Counter(_stem(word) for word in _words(body)) for body in bodies]
     if not frequencies:
         return []
     lengths = [sum(counts.values()) for counts in frequencies]
@@ -310,16 +449,16 @@ def _rank_pages(hits: Sequence[MemoryHit], weights: dict[str, float]) -> list[Me
         term: math.log1p((len(hits) - document_counts[term] + 0.5) / (document_counts[term] + 0.5)) for term in weights
     }
     scores: list[float] = []
-    for hit, counts, length in zip(hits, frequencies, lengths, strict=True):
+    for body, counts, length in zip(bodies, frequencies, lengths, strict=True):
         normalization = 1.2 * (0.25 + 0.75 * length / average)
         score = sum(
             weight * inverse[term] * counts[term] * 2.2 / (counts[term] + normalization)
             for term, weight in weights.items()
             if counts[term]
         )
-        heading = {_stem(word) for word in _words(hit.text)[:80]}
+        heading = {_stem(word) for word in _words(body)[:80]}
         score += 0.35 * sum(weight * inverse[term] for term, weight in weights.items() if term in heading)
-        title = {_stem(word) for word in _words(hit.text)[:40]}
+        title = {_stem(word) for word in _words(body)[:40]}
         score += sum(4.0 * weights.get(topic, 0.0) for terms, topic in _STATEMENT_HEADINGS if terms.issubset(title))
         scores.append(score)
     return [hits[index] for index in sorted(range(len(hits)), key=lambda index: (-scores[index], index))]
@@ -338,9 +477,27 @@ async def search_pdf_pages(memory: _ScopedPDFMemory, question: str, limit: int =
         for hit in page.hits:
             key = (hit.entry_id, hit.entry_version_id, hit.memory_ref.artifact_id, hit.memory_ref.revision)
             hits.setdefault(key, hit)
+    reports = _document_queries(tuple(hits.values()), question)
+    # A report's pages can be far below a short global FTS pool when several
+    # companies share financial vocabulary. Recall its real stored pages before
+    # ranking, while retaining a bounded request through the scoped public API.
+    # Analyzer v1 keeps underscores inside a token, so the exact stored ID
+    # recalls table pages that never repeat their owner's name in the body.
+    for query in reports:
+        page = await memory.search(SearchMemoryRequest(query=query, mode="fts", limit=2048))
+        for hit in page.hits:
+            key = (hit.entry_id, hit.entry_version_id, hit.memory_ref.artifact_id, hit.memory_ref.revision)
+            hits.setdefault(key, hit)
+    candidates = tuple(hit for hit in hits.values() if not reports or hit.text.partition("\n")[0] in reports)
+    scoped_question = question
+    for owner in (*dict.fromkeys(reports.values()), *_owner_aliases(question)):
+        pattern = r"\b" + r"[\W_]*".join(re.escape(character) for character in owner) + r"\b"
+        scoped_question = re.sub(pattern, " ", scoped_question, flags=re.IGNORECASE)
+    _queries, weights = _query_plan(scoped_question)
+    ranked = _rank_pages(candidates, weights)
     citations: list[MemoryCitation] = []
     seen_pages: set[str] = set()
-    for hit in _rank_pages(tuple(hits.values()), weights):
+    for hit in (*_statement_pages(ranked, weights), *ranked):
         citation = MemoryCitation(
             memory_ref=hit.memory_ref, entry_id=hit.entry_id, entry_version_id=hit.entry_version_id
         )

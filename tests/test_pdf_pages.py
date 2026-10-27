@@ -237,6 +237,55 @@ def test_native_retrieval_is_nonempty_distinct_scoped_and_preserves_old_citation
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is Northstar Finance's net revenue for FY2024?",
+        "What is NF's net revenue for FY2024?",
+        "Does Northstar Finance have an improving operating margin profile as of FY2024?",
+    ],
+)
+def test_report_owner_beats_other_companies_repeating_the_question(tmp_path: Path, question: str) -> None:
+    async def scenario() -> None:
+        config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{tmp_path / 'owners.db'}"))
+        registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+        documents = (
+            (
+                "NORTHSTAR_FINANCE_2024",
+                "Northstar Finance (NF)\nConsolidated Statements of Operations\nNet revenue 90\nOperating income 30",
+            ),
+            ("OTHER_2024", "Northstar Finance net revenue in 2024 analysis. " * 20),
+        )
+        observations = [
+            project_source_for_transport(
+                registry,
+                await registry.resolve(
+                    parse_pdf_document(PDFDocumentInput(document_id=name, content=_bytes(_writer([body]))))[0]
+                ),
+            )
+            for name, body in documents
+        ]
+        async with open_builtin_runtime(config, candidate_pipeline=_EvidencePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(ScopeDraft(title="Owners", summary="Reports", idempotency_key="owners"))
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in observations:
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            while (await memory.flush()).processed:
+                pass
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, question, limit=1)
+            assert len(citations) == 1
+            entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
+            assert tuple(reference.source_id for reference in entry.sources) == (observations[0].name,)
+
+    asyncio.run(scenario())
+
+
 class _UntouchedMemory:
     async def search(self, _request: object, /) -> Never:
         raise AssertionError("Invalid limits must fail before Memory search")  # noqa: TRY003
