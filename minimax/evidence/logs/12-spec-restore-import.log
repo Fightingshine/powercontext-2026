@@ -1,0 +1,28 @@
+### 步骤: 12-spec-restore-import
+### 命令: python -m sddctx import
+### 时间: 2026-10-28T05:05:59+08:00
+---
+[sddctx] seekdb.import | 写入 53 条资料条目：{'spec': 8, 'code': 17, 'test': 28}
+[sddctx] seekdb.statements
+{
+  "project": "orderhub",
+  "project_root": "/mnt/e/Documents/GitHub/obobob/minimax/business",
+  "written": 53,
+  "by_kind": {
+    "spec": 8,
+    "code": 17,
+    "test": 28
+  },
+  "spec_ids": [
+    "SPEC-L-001",
+    "SPEC-L-002",
+    "SPEC-L-003",
+    "SPEC-Q-001",
+    "SPEC-Q-002",
+    "SPEC-Q-003",
+    "SPEC-Q-004",
+    "SPEC-Q-005"
+  ]
+}
+---
+EXIT_CODE=0

@@ -1,0 +1,28 @@
+### 步骤: 04-state-save-initial
+### 命令: python -m sddctx state save --task-id T-001 --file evidence/state/task-state-T-001-initial.json
+### 时间: 2026-10-28T05:05:32+08:00
+---
+[sddctx] powercontext.remember | 写入任务状态 T-001
+{
+  "task_id": "T-001",
+  "scope_id": "scp_22zkmb2s4dryknvdm8dv9q4dz8",
+  "response": {
+    "changed": true,
+    "records": [
+      {
+        "artifact": {
+          "family": "atomic-memory",
+          "artifact_id": "art_83d31fea6f6644ca876540644d1f54a9",
+          "revision": 1
+        },
+        "kind": "sdd_task_state",
+        "text": "{\"code_refs\": [\"src/orderhub/repository.py:OrderRepository.list_orders\"], \"done\": [\"已把 orderhub 的规格、源码与测试导入 seekdb 索引\", \"已按任务描述检索出适用规格条目与相关代码、测试\"], \"spec_refs\": [\"SPEC-Q-003\", \"SPEC-Q-004\", \"SPEC-Q-005\"], \"task_id\": \"T-001\", \"test_refs\": [\"tests/test_order_filters_target.py\", \"tests/test_order_repository_regression.py\"], \"title\": \"订单列表按渠道筛选\", \"todo\": [\"用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造\", \"运行目标功能测试与相关回归测试\", \"把验证结果写回任务状态\"], \"updated_at\": \"2026-10-28T05:05:32+08:00\", \"validation\": []}",
+        "state": "active",
+        "state_version": 0,
+        "merged_into_id": null
+      }
+    ]
+  }
+}
+---
+EXIT_CODE=0

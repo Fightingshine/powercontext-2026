@@ -1,0 +1,339 @@
+{
+  "module_version": "1.0.0",
+  "generated_at": "2026-10-28T05:05:30+08:00",
+  "task": {
+    "id": "T-001",
+    "text": "订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。"
+  },
+  "project": "orderhub",
+  "specs": [
+    {
+      "spec_id": "SPEC-Q-005",
+      "title": "多条件组合筛选",
+      "rule": "`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。",
+      "path": "specs/SPEC-order-query.md",
+      "content": "## SPEC-Q-005 多条件组合筛选\n- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py",
+      "related_symbols": [
+        "OrderRepository.list_orders"
+      ],
+      "related_tests": [
+        "tests/test_order_filters_target.py"
+      ],
+      "fulltext_rank": 1,
+      "fulltext_score": 12.541245583931786,
+      "vector_rank": 2,
+      "vector_distance": 1.182171360342325,
+      "rrf_score": 0.032522,
+      "selected_by": "seekdb 混合检索（全文 IK + 向量 HNSW，RRF 合并）"
+    },
+    {
+      "spec_id": "SPEC-Q-003",
+      "title": "订单列表按渠道筛选",
+      "rule": "`OrderRepository.list_orders` 必须支持 `channel` 过滤参数；未提供 `channel` 时返回全部渠道的订单。",
+      "path": "specs/SPEC-order-query.md",
+      "content": "## SPEC-Q-003 订单列表按渠道筛选\n- 规则：`OrderRepository.list_orders` 必须支持 `channel` 过滤参数；未提供 `channel` 时返回全部渠道的订单。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py",
+      "related_symbols": [
+        "OrderRepository.list_orders"
+      ],
+      "related_tests": [
+        "tests/test_order_filters_target.py"
+      ],
+      "fulltext_rank": 3,
+      "fulltext_score": 11.126281843781953,
+      "vector_rank": 1,
+      "vector_distance": 1.1608134248335797,
+      "rrf_score": 0.032266,
+      "selected_by": "seekdb 混合检索（全文 IK + 向量 HNSW，RRF 合并）"
+    },
+    {
+      "spec_id": "SPEC-Q-004",
+      "title": "渠道取值归一化",
+      "rule": "`channel` 参与比较前必须去除首尾空白并转为小写；`channel` 为空字符串或仅含空白时，等价于未提供该筛选条件。",
+      "path": "specs/SPEC-order-query.md",
+      "content": "## SPEC-Q-004 渠道取值归一化\n- 规则：`channel` 参与比较前必须去除首尾空白并转为小写；`channel` 为空字符串或仅含空白时，等价于未提供该筛选条件。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py",
+      "related_symbols": [
+        "OrderRepository.list_orders"
+      ],
+      "related_tests": [
+        "tests/test_order_filters_target.py"
+      ],
+      "fulltext_rank": 2,
+      "fulltext_score": 11.680486356164973,
+      "vector_rank": 3,
+      "vector_distance": 1.1894189989427955,
+      "rrf_score": 0.032002,
+      "selected_by": "seekdb 混合检索（全文 IK + 向量 HNSW，RRF 合并）"
+    },
+    {
+      "spec_id": "SPEC-Q-002",
+      "title": "订单列表按状态筛选",
+      "rule": "`OrderRepository.list_orders` 支持 `status` 过滤参数；`status` 为 None 时不按状态过滤。",
+      "path": "specs/SPEC-order-query.md",
+      "content": "## SPEC-Q-002 订单列表按状态筛选\n- 规则：`OrderRepository.list_orders` 支持 `status` 过滤参数；`status` 为 None 时不按状态过滤。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_repository_regression.py",
+      "related_symbols": [
+        "OrderRepository.list_orders"
+      ],
+      "related_tests": [
+        "tests/test_order_repository_regression.py"
+      ],
+      "fulltext_rank": 4,
+      "fulltext_score": 9.374244860423438,
+      "vector_rank": 4,
+      "vector_distance": 1.3084061673214065,
+      "rrf_score": 0.03125,
+      "selected_by": "seekdb 混合检索（全文 IK + 向量 HNSW，RRF 合并）"
+    },
+    {
+      "spec_id": "SPEC-Q-001",
+      "title": "订单列表默认排序",
+      "rule": "`OrderRepository.list_orders` 未显式指定排序时，返回结果按 `created_at` 倒序（最新在前）。",
+      "path": "specs/SPEC-order-query.md",
+      "content": "## SPEC-Q-001 订单列表默认排序\n- 规则：`OrderRepository.list_orders` 未显式指定排序时，返回结果按 `created_at` 倒序（最新在前）。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_repository_regression.py",
+      "related_symbols": [
+        "OrderRepository.list_orders"
+      ],
+      "related_tests": [
+        "tests/test_order_repository_regression.py"
+      ],
+      "fulltext_rank": null,
+      "fulltext_score": null,
+      "vector_rank": null,
+      "vector_distance": null,
+      "rrf_score": null,
+      "selected_by": "约束同一符号的其他规格（seekdb 按『相关符号』精确查询）"
+    }
+  ],
+  "code": [
+    {
+      "symbol": "OrderRepository.list_orders",
+      "path": "src/orderhub/repository.py",
+      "start_line": 23,
+      "end_line": 36,
+      "content": "    def list_orders(\n        self,\n        status: str | None = None,\n        customer_id: str | None = None,\n    ) -> list[Order]:\n        \"\"\"按状态与客户筛选订单，默认按创建时间倒序返回。\"\"\"\n        selected = [\n            order\n            for order in self._orders\n            if (status is None or order.status == status)\n            and (customer_id is None or order.customer_id == customer_id)\n        ]\n        selected.sort(key=lambda order: order.created_at, reverse=True)\n        return selected",
+      "selected_by": "规格条目声明的『相关符号』"
+    },
+    {
+      "symbol": "<module>",
+      "path": "src/orderhub/repository.py",
+      "start_line": 1,
+      "end_line": 10,
+      "content": "\"\"\"订单仓储：订单检索与持久化。\n\n规格来源：``specs/SPEC-order-query.md``。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Iterable\n\nfrom .models import Order",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "OrderRepository",
+      "path": "src/orderhub/repository.py",
+      "start_line": 13,
+      "end_line": 19,
+      "content": "class OrderRepository:\n    \"\"\"内存订单仓储，模拟订单库中的查询行为。\n\n    当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-005：\n    默认按创建时间倒序、支持按状态与客户筛选、多个条件按 AND 组合。\n    \"\"\"\n",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "OrderRepository.__init__",
+      "path": "src/orderhub/repository.py",
+      "start_line": 20,
+      "end_line": 21,
+      "content": "    def __init__(self, orders: Iterable[Order] | None = None) -> None:\n        self._orders: list[Order] = list(orders or [])",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "OrderRepository.get_order",
+      "path": "src/orderhub/repository.py",
+      "start_line": 38,
+      "end_line": 43,
+      "content": "    def get_order(self, order_id: str) -> Order | None:\n        \"\"\"按订单号取回订单；不存在时返回 None。\"\"\"\n        for order in self._orders:\n            if order.order_id == order_id:\n                return order\n        return None",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "OrderRepository.replace",
+      "path": "src/orderhub/repository.py",
+      "start_line": 45,
+      "end_line": 51,
+      "content": "    def replace(self, order: Order) -> None:\n        \"\"\"用同订单号的新记录覆盖旧记录（状态流转使用）。\"\"\"\n        for index, existing in enumerate(self._orders):\n            if existing.order_id == order.order_id:\n                self._orders[index] = order\n                return\n        raise KeyError(f\"订单不存在: {order.order_id}\")",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "OrderRepository.all_orders",
+      "path": "src/orderhub/repository.py",
+      "start_line": 53,
+      "end_line": 55,
+      "content": "    def all_orders(self) -> list[Order]:\n        \"\"\"返回全部订单（按创建时间倒序）。\"\"\"\n        return sorted(self._orders, key=lambda order: order.created_at, reverse=True)",
+      "selected_by": "同文件其余定义（补齐上下文）"
+    },
+    {
+      "symbol": "Channel",
+      "path": "src/orderhub/models.py",
+      "start_line": 23,
+      "end_line": 29,
+      "content": "class Channel(str, Enum):\n    \"\"\"下单渠道取值。\"\"\"\n\n    APP = \"app\"\n    WEB = \"web\"\n    MINI_PROGRAM = \"mini_program\"\n    OPEN_API = \"open_api\"",
+      "selected_by": "任务描述直接检索的补充候选",
+      "rrf_score": 0.032002,
+      "fulltext_score": 6.227238403529365
+    },
+    {
+      "symbol": "<module>",
+      "path": "src/orderhub/models.py",
+      "start_line": 1,
+      "end_line": 10,
+      "content": "\"\"\"订单履约领域模型：订单、状态与渠道。\n\n规格来源：``specs/SPEC-order-lifecycle.md``。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom datetime import datetime\nfrom enum import Enum",
+      "selected_by": "任务描述直接检索的补充候选",
+      "rrf_score": 0.030536,
+      "fulltext_score": 5.233793960405716
+    }
+  ],
+  "tests": [
+    {
+      "symbol": "<module>",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 1,
+      "end_line": 12,
+      "content": "\"\"\"目标功能测试：订单列表按渠道筛选。\n\n对应规格：SPEC-Q-003（按渠道筛选）、SPEC-Q-004（渠道取值归一化）、\nSPEC-Q-005（多条件 AND 组合）。\n\n验收要求：**修改前**同一组用例因目标行为未实现而失败；**修改后**全部通过。\n测试集在修改前后保持一致，不允许通过删改断言让其通过。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom orderhub.repository import OrderRepository",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_filters_by_channel",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 15,
+      "end_line": 17,
+      "content": "def test_list_orders_filters_by_channel(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(channel=\"app\")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_channel_filter_normalizes_value",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 20,
+      "end_line": 22,
+      "content": "def test_list_orders_channel_filter_normalizes_value(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(channel=\"  APP  \")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_channel_filter_combines_with_status",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 25,
+      "end_line": 30,
+      "content": "def test_list_orders_channel_filter_combines_with_status(repository: OrderRepository) -> None:\n    paid = repository.list_orders(channel=\"app\", status=\"paid\")\n    assert [order.order_id for order in paid] == [\"O-1003\", \"O-1001\"]\n\n    created = repository.list_orders(channel=\"app\", status=\"created\")\n    assert created == []",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_channel_filter_combines_with_customer",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 33,
+      "end_line": 35,
+      "content": "def test_list_orders_channel_filter_combines_with_customer(repository: OrderRepository) -> None:\n    orders = repository.list_orders(channel=\"app\", customer_id=\"C-2\")\n    assert [order.order_id for order in orders] == [\"O-1003\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_empty_channel_means_no_filter",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 38,
+      "end_line": 40,
+      "content": "def test_list_orders_empty_channel_means_no_filter(repository: OrderRepository) -> None:\n    assert len(repository.list_orders(channel=\"\")) == 6\n    assert len(repository.list_orders(channel=\"   \")) == 6",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_unknown_channel_returns_empty",
+      "path": "tests/test_order_filters_target.py",
+      "start_line": 43,
+      "end_line": 44,
+      "content": "def test_list_orders_unknown_channel_returns_empty(repository: OrderRepository) -> None:\n    assert repository.list_orders(channel=\"offline\") == []",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "<module>",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 1,
+      "end_line": 8,
+      "content": "\"\"\"回归测试：订单仓储既有行为（SPEC-Q-001、SPEC-Q-002）。\n\n这些用例在本次代码修改之前和之后都必须通过。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom orderhub.repository import OrderRepository",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_default_order_is_created_at_desc",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 11,
+      "end_line": 13,
+      "content": "def test_list_orders_default_order_is_created_at_desc(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders()]\n    assert order_ids == [\"O-1006\", \"O-1005\", \"O-1004\", \"O-1003\", \"O-1002\", \"O-1001\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_filters_by_status",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 16,
+      "end_line": 18,
+      "content": "def test_list_orders_filters_by_status(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(status=\"paid\")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_filters_by_customer",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 21,
+      "end_line": 23,
+      "content": "def test_list_orders_filters_by_customer(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(customer_id=\"C-2\")]\n    assert order_ids == [\"O-1004\", \"O-1003\"]",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_without_filters_returns_all",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 26,
+      "end_line": 27,
+      "content": "def test_list_orders_without_filters_returns_all(repository: OrderRepository) -> None:\n    assert len(repository.list_orders()) == 6",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_list_orders_unknown_status_returns_empty",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 30,
+      "end_line": 31,
+      "content": "def test_list_orders_unknown_status_returns_empty(repository: OrderRepository) -> None:\n    assert repository.list_orders(status=\"not-a-status\") == []",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_get_order_returns_none_for_unknown_id",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 34,
+      "end_line": 35,
+      "content": "def test_get_order_returns_none_for_unknown_id(repository: OrderRepository) -> None:\n    assert repository.get_order(\"O-9999\") is None",
+      "selected_by": "规格条目声明的『相关测试』"
+    },
+    {
+      "symbol": "test_get_order_returns_matching_order",
+      "path": "tests/test_order_repository_regression.py",
+      "start_line": 38,
+      "end_line": 41,
+      "content": "def test_get_order_returns_matching_order(repository: OrderRepository) -> None:\n    order = repository.get_order(\"O-1002\")\n    assert order is not None\n    assert order.customer_id == \"C-1\"",
+      "selected_by": "规格条目声明的『相关测试』"
+    }
+  ],
+  "state": null,
+  "prepared_context": {
+    "status": "empty",
+    "bytes": 0,
+    "items": [],
+    "raw": ""
+  },
+  "state_error": null,
+  "db": {
+    "engine": "seekdb (pylibseekdb)",
+    "statements": [
+      "CREATE DATABASE IF NOT EXISTS sddctx",
+      "\n        CREATE TABLE IF NOT EXISTS sdd_materials (\n          id INT PRIMARY KEY AUTO_INCREMENT,\n          project VARCHAR(64) NOT NULL,\n          kind VARCHAR(16) NOT NULL,\n          rel_path VARCHAR(512) NOT NULL,\n          symbol VARCHAR(160) NOT NULL DEFAULT '',\n          spec_id VARCHAR(64) NOT NULL DEFAULT '',\n          related_symbols VARCHAR(1024) NOT NULL DEFAULT '',\n          related_tests VARCHAR(1024) NOT NULL DEFAULT '',\n          start_line INT NOT NULL DEFAULT 0,\n          end_line INT NOT NULL DEFAULT 0,\n          content_hash VARCHAR(64) NOT NULL DEFAULT '',\n          content TEXT NOT NULL,\n          embedding VECTOR(256),\n          FULLTEXT INDEX idx_sdd_fts (content) WITH PARSER ik,\n          VECTOR INDEX idx_sdd_vec (embedding) WITH (DISTANCE=cosine, TYPE=hnsw, LIB=vsag)\n        ) ORGANIZATION = HEAP\n        ",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') AS ft_score FROM sdd_materials WHERE project = 'orderhub' AND kind = 'spec' AND MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') ORDER BY ft_score DESC LIMIT 18",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, l2_distance(embedding, '[0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.278543,-0.092848,-0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.092848,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,-0.092848,0.000000,-0.185695,0.000000,-0.092848,0.000000,0.092848,0.000000,-0.092848,-0.092848,-0.092848,-0.278543,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.185695,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,-0.092848,-0.092848,0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.185695,0.092848,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.185695,0.092848,0.000000,0.092848,0.000000,-0.092848,0.000000,0.092848,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000]') AS vec_dist FROM sdd_materials WHERE project = 'orderhub' AND kind = 'spec' ORDER BY vec_dist APPROXIMATE LIMIT 18",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content FROM sdd_materials WHERE project = 'orderhub' AND kind = 'spec' ORDER BY id",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content FROM sdd_materials WHERE project = 'orderhub' AND kind = 'code' AND symbol IN ('OrderRepository.list_orders') ORDER BY id",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content FROM sdd_materials WHERE project = 'orderhub' AND kind = 'code' AND rel_path IN ('src/orderhub/repository.py') ORDER BY id",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content FROM sdd_materials WHERE project = 'orderhub' AND kind = 'test' AND rel_path IN ('tests/test_order_filters_target.py', 'tests/test_order_repository_regression.py') ORDER BY id",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content FROM sdd_materials WHERE project = 'orderhub' AND kind = 'test' AND rel_path LIKE '%test_repository_%' ORDER BY id",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') AS ft_score FROM sdd_materials WHERE project = 'orderhub' AND kind = 'code' AND MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') ORDER BY ft_score DESC LIMIT 9",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, l2_distance(embedding, '[0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.278543,-0.092848,-0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.092848,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,-0.092848,0.000000,-0.185695,0.000000,-0.092848,0.000000,0.092848,0.000000,-0.092848,-0.092848,-0.092848,-0.278543,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.185695,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,-0.092848,-0.092848,0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.185695,0.092848,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.185695,0.092848,0.000000,0.092848,0.000000,-0.092848,0.000000,0.092848,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000]') AS vec_dist FROM sdd_materials WHERE project = 'orderhub' AND kind = 'code' ORDER BY vec_dist APPROXIMATE LIMIT 9",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') AS ft_score FROM sdd_materials WHERE project = 'orderhub' AND kind = 'test' AND MATCH(content) AGAINST('订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。') ORDER BY ft_score DESC LIMIT 9",
+      "SELECT id, project, kind, rel_path, symbol, spec_id, related_symbols, related_tests, start_line, end_line, content_hash, content, l2_distance(embedding, '[0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,-0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.278543,-0.092848,-0.092848,0.000000,0.092848,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.092848,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,-0.092848,0.000000,-0.185695,0.000000,-0.092848,0.000000,0.092848,0.000000,-0.092848,-0.092848,-0.092848,-0.278543,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.185695,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,-0.092848,-0.092848,0.092848,0.000000,-0.092848,0.000000,0.000000,0.000000,0.000000,0.092848,-0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000,0.000000,0.000000,-0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.092848,0.000000,0.000000,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.185695,0.092848,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.185695,0.092848,0.000000,0.092848,0.000000,-0.092848,0.000000,0.092848,0.092848,0.092848,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,0.000000,0.000000,-0.092848,0.000000,0.000000,0.000000,0.185695,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,-0.092848,-0.092848,0.000000]') AS vec_dist FROM sdd_materials WHERE project = 'orderhub' AND kind = 'test' ORDER BY vec_dist APPROXIMATE LIMIT 9"
+    ],
+    "statement_count": 13
+  },
+  "counts": {
+    "specs": 5,
+    "code": 9,
+    "tests": 15
+  },
+  "markdown": "# 开发任务上下文\n\n- 任务编号：T-001\n- 任务描述：订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。\n- 业务工程：orderhub\n- 生成时间：2026-10-28T05:05:30+08:00\n\n## 一、适用的规格条目\n\n### SPEC-Q-005 多条件组合筛选\n- 来源：`specs/SPEC-order-query.md`\n- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py\n\n### SPEC-Q-003 订单列表按渠道筛选\n- 来源：`specs/SPEC-order-query.md`\n- 规则：`OrderRepository.list_orders` 必须支持 `channel` 过滤参数；未提供 `channel` 时返回全部渠道的订单。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py\n\n### SPEC-Q-004 渠道取值归一化\n- 来源：`specs/SPEC-order-query.md`\n- 规则：`channel` 参与比较前必须去除首尾空白并转为小写；`channel` 为空字符串或仅含空白时，等价于未提供该筛选条件。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_filters_target.py\n\n### SPEC-Q-002 订单列表按状态筛选\n- 来源：`specs/SPEC-order-query.md`\n- 规则：`OrderRepository.list_orders` 支持 `status` 过滤参数；`status` 为 None 时不按状态过滤。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_repository_regression.py\n\n### SPEC-Q-001 订单列表默认排序\n- 来源：`specs/SPEC-order-query.md`\n- 规则：`OrderRepository.list_orders` 未显式指定排序时，返回结果按 `created_at` 倒序（最新在前）。\n- 相关符号：OrderRepository.list_orders\n- 相关测试：tests/test_order_repository_regression.py\n\n## 二、需要修改的代码\n\n### `src/orderhub/repository.py` 第 23-36 行 —— OrderRepository.list_orders\n- 选中方式：规格条目声明的『相关符号』\n\n```python\n    def list_orders(\n        self,\n        status: str | None = None,\n        customer_id: str | None = None,\n    ) -> list[Order]:\n        \"\"\"按状态与客户筛选订单，默认按创建时间倒序返回。\"\"\"\n        selected = [\n            order\n            for order in self._orders\n            if (status is None or order.status == status)\n            and (customer_id is None or order.customer_id == customer_id)\n        ]\n        selected.sort(key=lambda order: order.created_at, reverse=True)\n        return selected\n```\n\n### `src/orderhub/repository.py` 第 1-10 行 —— <module>\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\n\"\"\"订单仓储：订单检索与持久化。\n\n规格来源：``specs/SPEC-order-query.md``。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Iterable\n\nfrom .models import Order\n```\n\n### `src/orderhub/repository.py` 第 13-19 行 —— OrderRepository\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\nclass OrderRepository:\n    \"\"\"内存订单仓储，模拟订单库中的查询行为。\n\n    当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-005：\n    默认按创建时间倒序、支持按状态与客户筛选、多个条件按 AND 组合。\n    \"\"\"\n\n```\n\n### `src/orderhub/repository.py` 第 20-21 行 —— OrderRepository.__init__\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\n    def __init__(self, orders: Iterable[Order] | None = None) -> None:\n        self._orders: list[Order] = list(orders or [])\n```\n\n### `src/orderhub/repository.py` 第 38-43 行 —— OrderRepository.get_order\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\n    def get_order(self, order_id: str) -> Order | None:\n        \"\"\"按订单号取回订单；不存在时返回 None。\"\"\"\n        for order in self._orders:\n            if order.order_id == order_id:\n                return order\n        return None\n```\n\n### `src/orderhub/repository.py` 第 45-51 行 —— OrderRepository.replace\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\n    def replace(self, order: Order) -> None:\n        \"\"\"用同订单号的新记录覆盖旧记录（状态流转使用）。\"\"\"\n        for index, existing in enumerate(self._orders):\n            if existing.order_id == order.order_id:\n                self._orders[index] = order\n                return\n        raise KeyError(f\"订单不存在: {order.order_id}\")\n```\n\n### `src/orderhub/repository.py` 第 53-55 行 —— OrderRepository.all_orders\n- 选中方式：同文件其余定义（补齐上下文）\n\n```python\n    def all_orders(self) -> list[Order]:\n        \"\"\"返回全部订单（按创建时间倒序）。\"\"\"\n        return sorted(self._orders, key=lambda order: order.created_at, reverse=True)\n```\n\n### `src/orderhub/models.py` 第 23-29 行 —— Channel\n- 选中方式：任务描述直接检索的补充候选\n\n```python\nclass Channel(str, Enum):\n    \"\"\"下单渠道取值。\"\"\"\n\n    APP = \"app\"\n    WEB = \"web\"\n    MINI_PROGRAM = \"mini_program\"\n    OPEN_API = \"open_api\"\n```\n\n### `src/orderhub/models.py` 第 1-10 行 —— <module>\n- 选中方式：任务描述直接检索的补充候选\n\n```python\n\"\"\"订单履约领域模型：订单、状态与渠道。\n\n规格来源：``specs/SPEC-order-lifecycle.md``。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom datetime import datetime\nfrom enum import Enum\n```\n\n## 三、用于验证的测试\n\n### `tests/test_order_filters_target.py` 第 1-12 行 —— <module>\n- 选中方式：规格条目声明的『相关测试』\n\n```python\n\"\"\"目标功能测试：订单列表按渠道筛选。\n\n对应规格：SPEC-Q-003（按渠道筛选）、SPEC-Q-004（渠道取值归一化）、\nSPEC-Q-005（多条件 AND 组合）。\n\n验收要求：**修改前**同一组用例因目标行为未实现而失败；**修改后**全部通过。\n测试集在修改前后保持一致，不允许通过删改断言让其通过。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom orderhub.repository import OrderRepository\n```\n\n### `tests/test_order_filters_target.py` 第 15-17 行 —— test_list_orders_filters_by_channel\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_filters_by_channel(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(channel=\"app\")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]\n```\n\n### `tests/test_order_filters_target.py` 第 20-22 行 —— test_list_orders_channel_filter_normalizes_value\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_channel_filter_normalizes_value(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(channel=\"  APP  \")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]\n```\n\n### `tests/test_order_filters_target.py` 第 25-30 行 —— test_list_orders_channel_filter_combines_with_status\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_channel_filter_combines_with_status(repository: OrderRepository) -> None:\n    paid = repository.list_orders(channel=\"app\", status=\"paid\")\n    assert [order.order_id for order in paid] == [\"O-1003\", \"O-1001\"]\n\n    created = repository.list_orders(channel=\"app\", status=\"created\")\n    assert created == []\n```\n\n### `tests/test_order_filters_target.py` 第 33-35 行 —— test_list_orders_channel_filter_combines_with_customer\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_channel_filter_combines_with_customer(repository: OrderRepository) -> None:\n    orders = repository.list_orders(channel=\"app\", customer_id=\"C-2\")\n    assert [order.order_id for order in orders] == [\"O-1003\"]\n```\n\n### `tests/test_order_filters_target.py` 第 38-40 行 —— test_list_orders_empty_channel_means_no_filter\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_empty_channel_means_no_filter(repository: OrderRepository) -> None:\n    assert len(repository.list_orders(channel=\"\")) == 6\n    assert len(repository.list_orders(channel=\"   \")) == 6\n```\n\n### `tests/test_order_filters_target.py` 第 43-44 行 —— test_list_orders_unknown_channel_returns_empty\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_unknown_channel_returns_empty(repository: OrderRepository) -> None:\n    assert repository.list_orders(channel=\"offline\") == []\n```\n\n### `tests/test_order_repository_regression.py` 第 1-8 行 —— <module>\n- 选中方式：规格条目声明的『相关测试』\n\n```python\n\"\"\"回归测试：订单仓储既有行为（SPEC-Q-001、SPEC-Q-002）。\n\n这些用例在本次代码修改之前和之后都必须通过。\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom orderhub.repository import OrderRepository\n```\n\n### `tests/test_order_repository_regression.py` 第 11-13 行 —— test_list_orders_default_order_is_created_at_desc\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_default_order_is_created_at_desc(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders()]\n    assert order_ids == [\"O-1006\", \"O-1005\", \"O-1004\", \"O-1003\", \"O-1002\", \"O-1001\"]\n```\n\n### `tests/test_order_repository_regression.py` 第 16-18 行 —— test_list_orders_filters_by_status\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_filters_by_status(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(status=\"paid\")]\n    assert order_ids == [\"O-1003\", \"O-1001\"]\n```\n\n### `tests/test_order_repository_regression.py` 第 21-23 行 —— test_list_orders_filters_by_customer\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_filters_by_customer(repository: OrderRepository) -> None:\n    order_ids = [order.order_id for order in repository.list_orders(customer_id=\"C-2\")]\n    assert order_ids == [\"O-1004\", \"O-1003\"]\n```\n\n### `tests/test_order_repository_regression.py` 第 26-27 行 —— test_list_orders_without_filters_returns_all\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_without_filters_returns_all(repository: OrderRepository) -> None:\n    assert len(repository.list_orders()) == 6\n```\n\n### `tests/test_order_repository_regression.py` 第 30-31 行 —— test_list_orders_unknown_status_returns_empty\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_list_orders_unknown_status_returns_empty(repository: OrderRepository) -> None:\n    assert repository.list_orders(status=\"not-a-status\") == []\n```\n\n### `tests/test_order_repository_regression.py` 第 34-35 行 —— test_get_order_returns_none_for_unknown_id\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_get_order_returns_none_for_unknown_id(repository: OrderRepository) -> None:\n    assert repository.get_order(\"O-9999\") is None\n```\n\n### `tests/test_order_repository_regression.py` 第 38-41 行 —— test_get_order_returns_matching_order\n- 选中方式：规格条目声明的『相关测试』\n\n```python\ndef test_get_order_returns_matching_order(repository: OrderRepository) -> None:\n    order = repository.get_order(\"O-1002\")\n    assert order is not None\n    assert order.customer_id == \"C-1\"\n```\n\n## 四、任务状态（来自 PowerContext）\n\n- 暂无该任务的状态记录。\n\n## 六、执行要求\n\n1. 只修改上面第二节列出的代码文件，不要改动测试文件。\n2. 修改必须满足第一节的每一条规格规则。\n3. 输出使用 `<<<FILE: 相对路径>>>` 包裹的完整文件内容。\n4. 不确定的地方不要猜，先说明需要确认什么。"
+}

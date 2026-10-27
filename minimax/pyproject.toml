@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sddctx"
+version = "1.0.0"
+description = "面向规格驱动开发（SDD）的工程上下文模块：seekdb 检索 + PowerContext 状态 + MiniMax 改码"
+requires-python = ">=3.11"
+dependencies = [
+    "pylibseekdb==1.4.0.post1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+seekdb = ["pyseekdb==1.4.0.post1"]
+
+[project.scripts]
+sddctx = "sddctx.cli:main"
+
+[tool.setuptools]
+packages = ["sddctx"]
+
+[tool.pytest.ini_options]
+testpaths = ["business/tests"]
+pythonpath = ["business/src"]

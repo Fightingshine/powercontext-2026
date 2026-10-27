@@ -1,0 +1,56 @@
+### 步骤: 08-state-show-after-restart
+### 说明: 本步骤由全新的 python 进程执行，进程内不保留上一步的任何内存状态
+### 命令: python -m sddctx state show --task-id T-001
+### 时间: 2026-10-28T05:05:52+08:00
+---
+[sddctx] powercontext.list | 读取任务状态 T-001：命中
+{
+  "code_refs": [
+    "src/orderhub/repository.py:OrderRepository.list_orders"
+  ],
+  "done": [
+    "已把 orderhub 的规格、源码与测试导入 seekdb 索引",
+    "已按任务描述检索出适用规格条目与相关代码、测试",
+    "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005",
+    "目标功能测试 6 条全部通过",
+    "相关回归测试 14 条全部通过"
+  ],
+  "spec_refs": [
+    "SPEC-Q-003",
+    "SPEC-Q-004",
+    "SPEC-Q-005"
+  ],
+  "task_id": "T-001",
+  "test_refs": [
+    "tests/test_order_filters_target.py",
+    "tests/test_order_repository_regression.py"
+  ],
+  "title": "订单列表按渠道筛选",
+  "todo": [],
+  "updated_at": "2026-10-28T05:05:51+08:00",
+  "validation": [
+    {
+      "command": "python -m pytest tests/test_order_filters_target.py",
+      "exit_code": 0,
+      "result": "6 passed"
+    },
+    {
+      "command": "python -m pytest tests/test_order_repository_regression.py",
+      "exit_code": 0,
+      "result": "7 passed"
+    },
+    {
+      "command": "python -m pytest tests/test_order_service_regression.py",
+      "exit_code": 0,
+      "result": "7 passed"
+    }
+  ],
+  "_artifact": {
+    "family": "atomic-memory",
+    "artifact_id": "art_bc9af0b94cce44f0a2fd5d289c71cbbb",
+    "revision": 1
+  },
+  "_state": "active"
+}
+---
+EXIT_CODE=0

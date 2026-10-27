@@ -1,0 +1,11 @@
+### 步骤: 00-environment
+### 命令: bash -c 'python' -V; 'python' -c "import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)" 2>&1; 'python' -c "import pytest;print('pytest',pytest.__version__)"; uname -a
+### 时间: 2026-10-28T05:05:24+08:00
+---
+Python 3.12.15
+pylibseekdb pylibseekdb
+pyseekdb 1.4.0.post1
+pytest 9.1.1
+Linux LAPTOP-9GJIK131 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+---
+EXIT_CODE=0

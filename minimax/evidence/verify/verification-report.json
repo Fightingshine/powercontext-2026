@@ -1,0 +1,81 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "items": [
+    {
+      "item": "能够运行",
+      "passed": true,
+      "detail": "17 个步骤日志全部就位，退出码与预期一致（缺 0 个，退出码不符 0 个；14-verify-submission.log 由本脚本自身产出，不参与检查）",
+      "evidence": [
+        "evidence/logs/00-environment.log",
+        "evidence/logs/01-seekdb-import.log",
+        "evidence/logs/02-context.log",
+        "evidence/logs/03-tests-before.log",
+        "evidence/logs/03b-tests-before-regression.log",
+        "evidence/logs/04a-state-list-before.log",
+        "evidence/logs/04-state-save-initial.log",
+        "evidence/logs/05-minimax-patch.log",
+        "evidence/logs/06-tests-after.log",
+        "evidence/logs/06b-tests-after-regression.log",
+        "evidence/logs/07-state-save-final.log",
+        "evidence/logs/08-state-show-after-restart.log",
+        "evidence/logs/09-context-with-state.log",
+        "evidence/logs/10-spec-update-import.log",
+        "evidence/logs/11-spec-update-context.log",
+        "evidence/logs/12-spec-restore-import.log",
+        "evidence/logs/13-status.log"
+      ]
+    },
+    {
+      "item": "MiniMax 实际参与",
+      "passed": true,
+      "detail": "模型 MiniMax-M3；调用地址 https://api.minimaxi.com/anthropic/v1/messages；真实 API 返回报文=True；投喂上下文含目标规格=True；模型输出含文件块=True；diff 与模型输出一致=True；共 2 轮修正，末轮验证退出码=0",
+      "evidence": [
+        "evidence/minimax/minimax-call-T-001.json",
+        "evidence/minimax/minimax-response-T-001.txt",
+        "evidence/minimax/rounds-T-001.json",
+        "evidence/diffs/T-001.diff"
+      ]
+    },
+    {
+      "item": "上下文正确",
+      "passed": true,
+      "detail": "必需规格缺失 []；必需符号缺失 []；必需测试缺失 []；规格更新后新增的 SPEC-Q-006 已进入上下文=True",
+      "evidence": [
+        "evidence/context/context-T-001.json",
+        "evidence/context/context-T-001-after-spec-update.json",
+        "examples/required_sources.json"
+      ]
+    },
+    {
+      "item": "数据库实际参与",
+      "passed": true,
+      "detail": "seekdb 索引中规格 5 条 / 代码 9 条 / 测试 15 条；上下文组装执行了 11 条 SELECT（全文 IK=True，向量 HNSW=True）",
+      "evidence": [
+        "evidence/logs/01-seekdb-import.log",
+        "evidence/logs/02-context.log"
+      ]
+    },
+    {
+      "item": "状态能够复用",
+      "passed": true,
+      "detail": "新进程读取任务状态命中=True；复用后的上下文带出已完成事项 5 条、验证结果 3 条；上下文中出现已完成事项与已有验证结果=True",
+      "evidence": [
+        "evidence/logs/08-state-show-after-restart.log",
+        "evidence/context/context-T-001-with-state.json"
+      ]
+    },
+    {
+      "item": "代码修改有效",
+      "passed": true,
+      "detail": "修改前目标测试 6 条因 TypeError（目标行为未实现）失败=True，非环境错误=True；修改后 6 条全部通过=True；相关回归测试修改前后均 14 条通过=True",
+      "evidence": [
+        "evidence/logs/03-tests-before.log",
+        "evidence/logs/06-tests-after.log",
+        "evidence/logs/03b-tests-before-regression.log",
+        "evidence/logs/06b-tests-after-regression.log"
+      ]
+    }
+  ]
+}

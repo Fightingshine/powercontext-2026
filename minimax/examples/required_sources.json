@@ -1,0 +1,6 @@
+{
+  "_comment": "验证样例要求的上下文来源清单。sddctx context --require 会逐条校验，缺一项即返回退出码 3。",
+  "spec_ids": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"],
+  "symbols": ["OrderRepository.list_orders"],
+  "test_paths": ["tests/test_order_filters_target.py"]
+}

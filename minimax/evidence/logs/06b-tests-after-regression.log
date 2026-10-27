@@ -1,0 +1,31 @@
+### 步骤: 06b-tests-after-regression
+### 命令: cd business && 'python' -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v
+### 期望退出码: 0
+### 时间: 2026-10-28T05:05:51+08:00
+---
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/liuyao/.local/share/obobob/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/e/Documents/GitHub/obobob/minimax/business
+configfile: pyproject.toml
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 14 items
+
+tests/test_order_repository_regression.py::test_list_orders_default_order_is_created_at_desc PASSED [  7%]
+tests/test_order_repository_regression.py::test_list_orders_filters_by_status PASSED [ 14%]
+tests/test_order_repository_regression.py::test_list_orders_filters_by_customer PASSED [ 21%]
+tests/test_order_repository_regression.py::test_list_orders_without_filters_returns_all PASSED [ 28%]
+tests/test_order_repository_regression.py::test_list_orders_unknown_status_returns_empty PASSED [ 35%]
+tests/test_order_repository_regression.py::test_get_order_returns_none_for_unknown_id PASSED [ 42%]
+tests/test_order_repository_regression.py::test_get_order_returns_matching_order PASSED [ 50%]
+tests/test_order_service_regression.py::test_advance_paid_to_shipped PASSED [ 57%]
+tests/test_order_service_regression.py::test_advance_rejects_illegal_transition PASSED [ 64%]
+tests/test_order_service_regression.py::test_completed_order_is_terminal PASSED [ 71%]
+tests/test_order_service_regression.py::test_cancel_created_order PASSED [ 78%]
+tests/test_order_service_regression.py::test_cancelled_order_is_terminal PASSED [ 85%]
+tests/test_order_service_regression.py::test_advance_unknown_order_raises_key_error PASSED [ 92%]
+tests/test_order_service_regression.py::test_amount_is_stored_as_integer_cents PASSED [100%]
+
+============================== 14 passed in 0.17s ==============================
+---
+EXIT_CODE=0

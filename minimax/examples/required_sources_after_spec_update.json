@@ -1,0 +1,7 @@
+{
+  "_comment": "规格变更后的样例：更新 SPEC-Q-003 的表述并新增 SPEC-Q-006，用于验证『重新导入后上下文使用更新后的内容』。",
+  "spec_ids": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005", "SPEC-Q-006"],
+  "symbols": ["OrderRepository.list_orders"],
+  "test_paths": ["tests/test_order_filters_target.py"],
+  "content_markers": ["SPEC-Q-006", "空字符串或仅含空白时"]
+}

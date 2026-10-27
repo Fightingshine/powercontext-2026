@@ -1,0 +1,50 @@
+[
+  {
+    "order_id": "O-1001",
+    "customer_id": "C-1",
+    "channel": "app",
+    "status": "paid",
+    "amount_cents": 12900,
+    "created_at": "2026-03-01T10:00:00"
+  },
+  {
+    "order_id": "O-1002",
+    "customer_id": "C-1",
+    "channel": "web",
+    "status": "created",
+    "amount_cents": 5900,
+    "created_at": "2026-03-02T10:00:00"
+  },
+  {
+    "order_id": "O-1003",
+    "customer_id": "C-2",
+    "channel": "app",
+    "status": "paid",
+    "amount_cents": 24900,
+    "created_at": "2026-03-03T10:00:00"
+  },
+  {
+    "order_id": "O-1004",
+    "customer_id": "C-2",
+    "channel": "mini_program",
+    "status": "shipped",
+    "amount_cents": 3300,
+    "created_at": "2026-03-04T10:00:00"
+  },
+  {
+    "order_id": "O-1005",
+    "customer_id": "C-3",
+    "channel": "web",
+    "status": "completed",
+    "amount_cents": 8800,
+    "created_at": "2026-03-05T10:00:00"
+  },
+  {
+    "order_id": "O-1006",
+    "customer_id": "C-3",
+    "channel": "open_api",
+    "status": "cancelled",
+    "amount_cents": 1500,
+    "created_at": "2026-03-06T10:00:00"
+  }
+]

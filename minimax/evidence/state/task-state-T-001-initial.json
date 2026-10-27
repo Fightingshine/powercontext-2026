@@ -1,0 +1,27 @@
+{
+  "task_id": "T-001",
+  "title": "订单列表按渠道筛选",
+  "spec_refs": [
+    "SPEC-Q-003",
+    "SPEC-Q-004",
+    "SPEC-Q-005"
+  ],
+  "code_refs": [
+    "src/orderhub/repository.py:OrderRepository.list_orders"
+  ],
+  "test_refs": [
+    "tests/test_order_filters_target.py",
+    "tests/test_order_repository_regression.py"
+  ],
+  "done": [
+    "已把 orderhub 的规格、源码与测试导入 seekdb 索引",
+    "已按任务描述检索出适用规格条目与相关代码、测试"
+  ],
+  "todo": [
+    "用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造",
+    "运行目标功能测试与相关回归测试",
+    "把验证结果写回任务状态"
+  ],
+  "validation": [],
+  "updated_at": "2026-10-28T05:05:32+08:00"
+}

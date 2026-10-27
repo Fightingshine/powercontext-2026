@@ -1,0 +1,23 @@
+### 步骤: 06-tests-after
+### 命令: cd business && 'python' -m pytest tests/test_order_filters_target.py -v
+### 期望退出码: 0
+### 时间: 2026-10-28T05:05:50+08:00
+---
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/liuyao/.local/share/obobob/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/e/Documents/GitHub/obobob/minimax/business
+configfile: pyproject.toml
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 6 items
+
+tests/test_order_filters_target.py::test_list_orders_filters_by_channel PASSED [ 16%]
+tests/test_order_filters_target.py::test_list_orders_channel_filter_normalizes_value PASSED [ 33%]
+tests/test_order_filters_target.py::test_list_orders_channel_filter_combines_with_status PASSED [ 50%]
+tests/test_order_filters_target.py::test_list_orders_channel_filter_combines_with_customer PASSED [ 66%]
+tests/test_order_filters_target.py::test_list_orders_empty_channel_means_no_filter PASSED [ 83%]
+tests/test_order_filters_target.py::test_list_orders_unknown_channel_returns_empty PASSED [100%]
+
+============================== 6 passed in 0.12s ===============================
+---
+EXIT_CODE=0

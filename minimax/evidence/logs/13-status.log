@@ -1,0 +1,41 @@
+### 步骤: 13-status
+### 命令: python -m sddctx status
+### 时间: 2026-10-28T05:06:02+08:00
+---
+{
+  "module_version": "1.0.0",
+  "seekdb": {
+    "available": true,
+    "db_dir": "/home/liuyao/.local/share/sddctx/seekdb",
+    "by_project": {
+      "orderhub": {
+        "code": 17,
+        "spec": 8,
+        "test": 28
+      }
+    },
+    "statements": 3
+  },
+  "powercontext": {
+    "available": true,
+    "url": "http://127.0.0.1:18880",
+    "scope_id": "scp_22zkmb2s4dryknvdm8dv9q4dz8",
+    "scope_title": "SDD 上下文管理 · orderhub · T-001 · 20261028-050524",
+    "states": 2
+  },
+  "minimax": {
+    "base_url": "https://api.minimaxi.com/anthropic/v1",
+    "model": "MiniMax-M3",
+    "api_style": "anthropic",
+    "has_api_key": true,
+    "configured": true
+  },
+  "paths": {
+    "home": "/home/liuyao/.local/share/sddctx",
+    "seekdb_dir": "/home/liuyao/.local/share/sddctx/seekdb",
+    "evidence_dir": "/mnt/e/Documents/GitHub/obobob/minimax/evidence",
+    "business_root": "/mnt/e/Documents/GitHub/obobob/minimax/business"
+  }
+}
+---
+EXIT_CODE=0
