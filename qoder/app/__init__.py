@@ -1,0 +1,1 @@
+"""RecallCoach application package."""

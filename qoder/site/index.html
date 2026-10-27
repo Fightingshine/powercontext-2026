@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RecallCoach · 会记住你的期末复习教练</title>
+  <meta name="description" content="RecallCoach 用 seekdb 做向量与全文混合检索，用 PowerContext 记住薄弱点与复习进度，把课程资料变成会越用越懂你的复习教练。" />
+  <meta name="theme-color" content="#14251d" />
+  <meta property="og:title" content="RecallCoach · 会记住你的期末复习教练" />
+  <meta property="og:description" content="seekdb 混合检索 + PowerContext 学习记忆，一个本地运行的期末复习教练。" />
+  <meta property="og:image" content="assets/shot-ask.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="RecallCoach 首页">
+        <span class="brand-mark">拾</span>
+        <span class="brand-text">
+          <strong>RecallCoach</strong>
+          <small>期末复习教练</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#problem">痛点</a>
+        <a href="#workflow">工作流</a>
+        <a href="#features">功能</a>
+        <a href="#tech">技术</a>
+        <a href="#verify">验证</a>
+        <a href="#run">运行</a>
+        <a class="nav-cta" href="https://github.com/Fightingshine/powercontext-2026" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Qoder × OceanBase · 2026 生态赛题</p>
+          <h1>把厚厚的资料，<br /><em>变成会记住你的</em><br />复习教练</h1>
+          <p class="hero-lead">
+            RecallCoach 把课程笔记写进 <strong>seekdb</strong>，用向量与全文混合检索回答带出处的问题；
+            再用 <strong>PowerContext</strong> 记住你的薄弱点、进度和偏好，让下一次自测与复习计划更贴近你。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#run">查看运行说明</a>
+            <a class="btn ghost" href="#verify">看验证结果</a>
+          </div>
+          <ul class="hero-meta">
+            <li>本地运行</li>
+            <li>零外部模型调用</li>
+            <li>seekdb + PowerContext</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="应用问答界面截图">
+          <div class="visual-glow"></div>
+          <figure class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              <span class="browser-url">127.0.0.1:18881 · 智能问答</span>
+            </div>
+            <img src="assets/shot-ask.webp" alt="RecallCoach 智能问答界面，回答 TCP 三次握手问题并给出引用出处" />
+          </figure>
+          <div class="float-card card-a"><span>混合检索</span><b>每个回答都带出处</b></div>
+          <div class="float-card card-b"><span>PowerContext</span><b>薄弱点明天优先</b></div>
+          <div class="float-card card-c"><span>本地嵌入</span><b>bge-small-zh · 512 维</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem" id="problem">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow">问题</p>
+          <h2>复习不该是体力活</h2>
+          <p class="section-lead">考试周真正耗时的，往往不是理解，而是找资料、记错题和排顺序。</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <span class="problem-index">01</span>
+            <h3>找知识点像海底捞针</h3>
+            <p>概念散落在 PPT、笔记和聊天记录里，翻到原文时又忘了上下文，出处也很难核对。</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="problem-index">02</span>
+            <h3>错题看完就忘</h3>
+            <p>这次不会的题，下次还是从第一页开始。没有记录薄弱点，复习就没有重点。</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="problem-index">03</span>
+            <h3>计划跟着感觉走</h3>
+            <p>时间有限，却不知道今天该先看哪一章。凭印象排的计划，经常第一天就失效。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="workflow">
+      <div class="shell">
+        <div class="section-head center reveal">
+          <p class="eyebrow">工作流</p>
+          <h2>从一份笔记，到一份为你排的计划</h2>
+          <p class="section-lead">四步闭环。每一步都由 seekdb 或 PowerContext 真实参与，而不是装饰。</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="flow-step reveal">
+            <span class="step-num">1</span>
+            <h3>导入资料</h3>
+            <p>上传 Markdown、TXT、PDF 或粘贴笔记，按标题分章、按句子边界切块。</p>
+            <span class="tech-tag">seekdb 写入</span>
+          </article>
+          <article class="flow-step reveal">
+            <span class="step-num">2</span>
+            <h3>混合检索问答</h3>
+            <p>向量召回语义相近的段落，IK 全文召回关键词，RRF 融合后给出带出处的回答。</p>
+            <span class="tech-tag">seekdb 检索</span>
+          </article>
+          <article class="flow-step reveal">
+            <span class="step-num">3</span>
+            <h3>自测并评分</h3>
+            <p>从资料生成填空与回忆题，标记“掌握 / 模糊 / 不会”，结果写入学习者记忆。</p>
+            <span class="tech-tag">PowerContext 记忆</span>
+          </article>
+          <article class="flow-step reveal">
+            <span class="step-num">4</span>
+            <h3>生成复习计划</h3>
+            <p>召回薄弱点与偏好，按每天可用时长排日程，把最该补的章节放到前面。</p>
+            <span class="tech-tag">记忆复用</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow">核心功能</p>
+          <h2>一个页面，覆盖复习的主流程</h2>
+          <p class="section-lead">不是聊天框加资料库，而是把检索、自测、记忆与计划串成一条可核对的链路。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+            </div>
+            <h3>带出处的问答</h3>
+            <p>回答从命中的原文句子中组织，每句都带引用编号，下方可看到课程、章节、融合距离与原文片段。</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"></path><circle cx="18" cy="18" r="3"></circle></svg>
+            </div>
+            <h3>中文语义 + 关键词</h3>
+            <p>本地 bge-small-zh 生成 512 维向量，IK 分词做全文索引，语义和术语两条路同时召回。</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"></path><path d="M8 9h8M8 12h8M8 15h5"></path></svg>
+            </div>
+            <h3>按课程与章节过滤</h3>
+            <p>查询时可以只看某一门课；知识块元数据由 seekdb 保存，过滤同时作用于全文与向量分支。</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V9M12 19V5M18 19v-7"></path></svg>
+            </div>
+            <h3>越用越懂你的自测</h3>
+            <p>薄弱章节优先进入出题池；自评“不会”后，下一轮会先看到这些知识点。</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M4 8h6M14 12h6M4 16h6"></path></svg>
+            </div>
+            <h3>会记忆的复习计划</h3>
+            <p>冲刺天数与每日时长写入偏好；下一次生成计划时自动复用，并优先安排薄弱点。</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="M8 10l2 2-2 2M13 14h4"></path></svg>
+            </div>
+            <h3>技术证据流</h3>
+            <p>最近的 seekdb 检索参数与 PowerContext 读写记录都在页面内可见，方便核对技术是否真正生效。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="shell">
+        <div class="section-head center reveal">
+          <p class="eyebrow">界面</p>
+          <h2>真实的本地运行截图</h2>
+          <p class="section-lead">以下图片来自本机实际运行，点击可放大查看。</p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-item wide reveal">
+            <button class="shot-button" data-src="assets/shot-ask.webp" data-caption="智能问答：回答带引用编号与原文出处">
+              <img src="assets/shot-ask.webp" alt="智能问答页面" loading="lazy" />
+            </button>
+            <figcaption><b>智能问答</b><span>混合检索 + 引用出处 + 记忆参与</span></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button class="shot-button" data-src="assets/shot-quiz.webp" data-caption="自测训练：薄弱点优先出题">
+              <img src="assets/shot-quiz.webp" alt="自测训练页面" loading="lazy" />
+            </button>
+            <figcaption><b>自测训练</b><span>薄弱点优先，评分写入记忆</span></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button class="shot-button" data-src="assets/shot-plan.webp" data-caption="复习计划：召回薄弱点与偏好后排序">
+              <img src="assets/shot-plan.webp" alt="复习计划页面" loading="lazy" />
+            </button>
+            <figcaption><b>复习计划</b><span>召回记忆，优先薄弱点</span></figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button class="shot-button" data-src="assets/shot-memory.webp" data-caption="记忆中心：薄弱点、掌握、偏好与进度">
+              <img src="assets/shot-memory.webp" alt="记忆中心页面" loading="lazy" />
+            </button>
+            <figcaption><b>记忆中心</b><span>PowerContext 学习画像</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tech" id="tech">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow">技术实现</p>
+          <h2>两种技术，各自解决一半问题</h2>
+          <p class="section-lead">seekdb 管“找得到”，PowerContext 管“记得住”。两者都参与真实业务流程。</p>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card seekdb reveal">
+            <div class="tech-head">
+              <span class="tech-badge">seekdb</span>
+              <h3>知识存储与混合检索</h3>
+            </div>
+            <ul class="tech-list">
+              <li><b>集合结构</b>：<code>VECTOR(512)</code> + 文档 + 元数据，HNSW cosine 与 IK 中文全文索引。</li>
+              <li><b>写入</b>：按章节切块，保留课程、章节、资料名与块序号。</li>
+              <li><b>检索</b>：向量与全文各自召回，再用 RRF 融合排序；支持课程过滤。</li>
+              <li><b>可核对</b>：回答引用、融合距离与检索参数都展示在页面中。</li>
+            </ul>
+            <pre class="code-block"><code>collection.hybrid_search(
+  query={"where_document": "三次握手",
+         "where": {"course": {"$eq": "计算机网络"}}},
+  knn={"query_embeddings": [vec], "n_results": 20},
+  rank={"rrf": {"rank_window_size": 60}},
+  n_results=8,
+)</code></pre>
+          </article>
+
+          <article class="tech-card memory reveal">
+            <div class="tech-head">
+              <span class="tech-badge">PowerContext</span>
+              <h3>学习者记忆与上下文</h3>
+            </div>
+            <ul class="tech-list">
+              <li><b>Scope</b>：每个学习者一个幂等记忆空间。</li>
+              <li><b>记忆种类</b>：薄弱点、已掌握、进度、偏好、计划。</li>
+              <li><b>召回</b>：提问与排计划前调用 <code>/v1/context/prepare</code>。</li>
+              <li><b>复用</b>：薄弱点改变出题顺序；偏好成为下次计划的默认值。</li>
+            </ul>
+            <pre class="code-block"><code>POST /v1/memory/remember
+{"kind": "weak_point",
+ "text": "薄弱点｜操作系统｜死锁｜银行家算法｜不会"}
+
+POST /v1/context/prepare
+{"query": "复习计划 薄弱点 偏好 死锁"}</code></pre>
+          </article>
+        </div>
+
+        <div class="arch reveal">
+          <div class="arch-node browser"><span>浏览器</span><small>资料库 / 问答 / 自测 / 计划</small></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node app"><span>FastAPI</span><small>解析 · 出题 · 排程 · 引用</small></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-stack">
+            <div class="arch-node db"><span>seekdb</span><small>向量 + IK 全文 + RRF</small></div>
+            <div class="arch-node pc"><span>PowerContext</span><small>Scope + 原子记忆 + 召回</small></div>
+          </div>
+        </div>
+
+        <div class="tech-notes">
+          <div class="note reveal"><b>本地嵌入</b><span>bge-small-zh-v1.5 · ONNX Runtime · CPU</span></div>
+          <div class="note reveal"><b>无外部模型</b><span>不调用生成式 API，回答可回溯原文</span></div>
+          <div class="note reveal"><b>Qoder 开发</b><span>需求拆解、编码、调试、验证与发布</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section verify" id="verify">
+      <div class="shell verify-grid">
+        <div class="verify-copy reveal">
+          <p class="eyebrow">验证</p>
+          <h2>关键链路，用真数据跑通</h2>
+          <p class="section-lead">
+            验证脚本直接调用真实 seekdb 引擎与 PowerContext HTTP 服务，不依赖付费模型。
+            13 项检查覆盖写入、检索、引用、记忆、出题与计划。
+          </p>
+          <div class="verify-stats">
+            <div><strong>13/13</strong><span>端到端检查</span></div>
+            <div><strong>30</strong><span>示例知识块</span></div>
+            <div><strong>3</strong><span>门示例课程</span></div>
+            <div><strong>0</strong><span>外部模型调用</span></div>
+          </div>
+          <div class="verify-actions">
+            <a class="btn ghost small" href="https://github.com/Fightingshine/powercontext-2026/blob/2026-competition-ecosystem/qoder/docs/verification-report.json" target="_blank" rel="noopener">查看验证报告</a>
+            <a class="btn ghost small" href="https://github.com/Fightingshine/powercontext-2026/blob/2026-competition-ecosystem/qoder/docs/VERIFICATION.md" target="_blank" rel="noopener">复现步骤</a>
+          </div>
+        </div>
+
+        <div class="terminal reveal" aria-label="验证输出节选">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>verify_demo.py</em></div>
+          <pre><code><span class="ok">[OK]</span> PowerContext 服务可访问
+<span class="ok">[OK]</span> 示例资料写入 seekdb
+<span class="ok">[OK]</span> seekdb 混合检索命中相关内容
+<span class="ok">[OK]</span> 回答包含检索证据与出处
+<span class="ok">[OK]</span> 按课程过滤的混合检索生效
+<span class="ok">[OK]</span> PowerContext 保存薄弱点与偏好
+<span class="ok">[OK]</span> PowerContext 召回记忆上下文
+<span class="ok">[OK]</span> 薄弱点记忆影响出题顺序
+<span class="ok">[OK]</span> 复习计划优先安排薄弱点
+<span class="dim">----------------------------------------</span>
+结果：<span class="ok">13/13</span> 项通过，用时 5–10s
+external_model_calls: 0</code></pre>
+        </div>
+      </div>
+
+      <div class="shell latency reveal">
+        <div class="latency-head">
+          <h3>本机自测耗时</h3>
+          <span>3 门课程 · 30 个知识块 · 同一台机器</span>
+        </div>
+        <div class="latency-bars">
+          <div class="bar-row"><span>混合检索问答</span><div class="bar"><i style="--w: 28%"></i></div><b>0.10–0.28s</b></div>
+          <div class="bar-row"><span>生成 5 道自测题</span><div class="bar"><i style="--w: 8%"></i></div><b>0.04–0.05s</b></div>
+          <div class="bar-row"><span>生成 5 天复习计划</span><div class="bar"><i style="--w: 25%"></i></div><b>0.21–0.25s</b></div>
+        </div>
+        <p class="fineprint">数据来自开发者本机自测，非受控实验。真实用户使用数据将在收集后补充。</p>
+      </div>
+    </section>
+
+    <section class="section run" id="run">
+      <div class="shell run-grid">
+        <div class="run-copy reveal">
+          <p class="eyebrow">运行</p>
+          <h2>三步，在本机跑起来</h2>
+          <p class="section-lead">
+            RecallCoach 是本地应用：知识库、嵌入与记忆都在自己的机器上。
+            项目网站用于展示，完整功能请按下面步骤运行。
+          </p>
+          <ol class="run-steps">
+            <li><b>启动 PowerContext</b><span>按官方 README 启动服务，默认 127.0.0.1:18880。</span></li>
+            <li><b>准备知识库</b><span>安装依赖、下载一次本地嵌入模型、导入示例资料。</span></li>
+            <li><b>启动应用</b><span>打开 127.0.0.1:18881，载入示例或导入自己的笔记。</span></li>
+          </ol>
+          <p class="fineprint">没有公网演示实例：seekdb 与 PowerContext 都运行在本地，网站不执行应用后端。</p>
+        </div>
+
+        <div class="run-code reveal">
+          <div class="code-card">
+            <div class="code-title"><span>01</span> 启动 PowerContext</div>
+            <pre class="code-block"><code><span class="c"># 按官方说明启动；大赛本地环境可用：</span>
+.\dev.ps1 start
+curl http://127.0.0.1:18880/health/ready</code><button class="copy-btn" data-copy=".\dev.ps1 start">复制</button></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-title"><span>02</span> 准备知识库</div>
+            <pre class="code-block"><code>pip install -r requirements.txt
+python scripts/fetch_model.py
+python scripts/ingest_samples.py --fresh</code><button class="copy-btn" data-copy="pip install -r requirements.txt
+python scripts/fetch_model.py
+python scripts/ingest_samples.py --fresh">复制</button></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-title"><span>03</span> 启动应用</div>
+            <pre class="code-block"><code>bash scripts/start_app.sh
+<span class="c"># 打开 http://127.0.0.1:18881</span></code><button class="copy-btn" data-copy="bash scripts/start_app.sh">复制</button></pre>
+          </div>
+          <a class="btn primary full" href="https://github.com/Fightingshine/powercontext-2026/tree/2026-competition-ecosystem/qoder" target="_blank" rel="noopener">在 GitHub 查看完整代码与说明</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <div class="shell closing-inner reveal">
+        <p class="eyebrow">总结</p>
+        <h2>复习工具不该只回答问题，<br />它应该记得你。</h2>
+        <p>
+          RecallCoach 用 seekdb 把资料变成可检索的证据，用 PowerContext 把每次自测变成下一次的起点。
+          这是一个可以在本机跑通、也可以继续扩展的复习工作流。
+        </p>
+        <div class="closing-actions">
+          <a class="btn primary" href="https://github.com/Fightingshine/powercontext-2026/tree/2026-competition-ecosystem/qoder" target="_blank" rel="noopener">查看代码仓库</a>
+          <a class="btn ghost" href="#top">回到顶部</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">拾</span>
+        <div><strong>RecallCoach</strong><small>Qoder × OceanBase 2026 生态赛题</small></div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Fightingshine/powercontext-2026" target="_blank" rel="noopener">GitHub</a>
+        <a href="#verify">验证报告</a>
+        <a href="#run">运行说明</a>
+        <a href="#tech">技术分工</a>
+      </div>
+    </div>
+    <div class="shell footer-note">
+      <span>页面截图与验证数据来自本地开发环境；真实用户数据待收集后补充。</span>
+      <span>© <span id="year">2026</span> RecallCoach</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭预览">×</button>
+    <figure>
+      <img id="lightboxImage" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

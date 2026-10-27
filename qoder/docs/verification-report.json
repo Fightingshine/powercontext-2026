@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-10-27",
+  "learner": "最终验收同学",
+  "scope_id": "scp_5cz92m1djhyr67gkh882bvekf8",
+  "seekdb": {
+    "path": "/tmp/review-final",
+    "collection": "study_chunks",
+    "embedder": "bge-small-zh-onnx",
+    "total_chunks": 30,
+    "courses": [
+      {
+        "course": "操作系统",
+        "chunks": 11,
+        "chapters": [
+          "进程与线程",
+          "处理机调度",
+          "死锁",
+          "虚拟内存",
+          "进程同步"
+        ],
+        "sources": [
+          "操作系统.md"
+        ]
+      },
+      {
+        "course": "数据库系统",
+        "chunks": 9,
+        "chapters": [
+          "事务与 ACID",
+          "隔离级别与并发异常",
+          "索引与 B+ 树",
+          "关系范式",
+          "MVCC 与日志"
+        ],
+        "sources": [
+          "数据库系统.md"
+        ]
+      },
+      {
+        "course": "计算机网络",
+        "chunks": 10,
+        "chapters": [
+          "TCP 三次握手",
+          "TCP 四次挥手",
+          "TCP 拥塞控制",
+          "HTTP 与 HTTPS",
+          "DNS 解析"
+        ],
+        "sources": [
+          "计算机网络.md"
+        ]
+      }
+    ]
+  },
+  "powercontext": {
+    "url": "http://127.0.0.1:18880",
+    "scope_id": "scp_5cz92m1djhyr67gkh882bvekf8"
+  },
+  "checks": [
+    {
+      "check": "PowerContext 服务可访问",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:18880"
+      }
+    },
+    {
+      "check": "创建/复用学习者 Scope",
+      "ok": true,
+      "detail": {
+        "scope_id": "scp_5cz92m1djhyr67gkh882bvekf8"
+      }
+    },
+    {
+      "check": "示例资料写入 seekdb",
+      "ok": true,
+      "detail": [
+        {
+          "course": "操作系统",
+          "chunks": 11
+        },
+        {
+          "course": "数据库系统",
+          "chunks": 9
+        },
+        {
+          "course": "计算机网络",
+          "chunks": 10
+        }
+      ]
+    },
+    {
+      "check": "三门课程均已建立章节",
+      "ok": true,
+      "detail": [
+        [
+          "操作系统",
+          5
+        ],
+        [
+          "数据库系统",
+          5
+        ],
+        [
+          "计算机网络",
+          5
+        ]
+      ]
+    },
+    {
+      "check": "seekdb 混合检索命中相关内容",
+      "ok": true,
+      "detail": {
+        "mode": "hybrid-rrf",
+        "top": [
+          [
+            "计算机网络",
+            "TCP 三次握手"
+          ],
+          [
+            "计算机网络",
+            "TCP 三次握手"
+          ],
+          [
+            "计算机网络",
+            "TCP 四次挥手"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "回答包含检索证据与出处",
+      "ok": true,
+      "detail": {
+        "citations": 5,
+        "answer": "根据你导入的资料（seekdb 向量 + 全文混合检索），可以这样理解：\nTCP 三次握手是指客户端和服务器在建立连接前交换三个报文段的过程。[2] 客户端在第三次握手后即进入 ESTABLISHED 状态，而服务器在收到第三次握手后才进入 ESTABLISHED 状态。[1] 只握手两次不够，因为网络中可能存在滞留的"
+      }
+    },
+    {
+      "check": "按课程过滤的混合检索生效",
+      "ok": true,
+      "detail": [
+        [
+          "操作系统",
+          "死锁"
+        ],
+        [
+          "操作系统",
+          "进程同步"
+        ],
+        [
+          "操作系统",
+          "进程同步"
+        ]
+      ]
+    },
+    {
+      "check": "根据资料生成自测题",
+      "ok": true,
+      "detail": [
+        [
+          "计算机网络",
+          "TCP 拥塞控制",
+          "拥塞控制"
+        ],
+        [
+          "数据库系统",
+          "隔离级别与并发异常",
+          "隔离级别"
+        ],
+        [
+          "计算机网络",
+          "HTTP 与 HTTPS",
+          "HTTPS"
+        ],
+        [
+          "操作系统",
+          "处理机调度",
+          "处理机调度"
+        ],
+        [
+          "数据库系统",
+          "索引与 B+ 树",
+          "索引"
+        ]
+      ]
+    },
+    {
+      "check": "PowerContext 保存薄弱点与偏好",
+      "ok": true,
+      "detail": [
+        "薄弱点｜计算机网络｜TCP 三次握手｜为什么两次不够｜模糊",
+        "薄弱点｜操作系统｜死锁｜银行家算法｜不会",
+        "偏好｜每日45分钟｜冲刺5天"
+      ]
+    },
+    {
+      "check": "记忆可被解析为学习画像",
+      "ok": true,
+      "detail": {
+        "weak": [
+          {
+            "course": "计算机网络",
+            "chapter": "TCP 三次握手",
+            "detail": "为什么两次不够",
+            "rating": "模糊"
+          },
+          {
+            "course": "操作系统",
+            "chapter": "死锁",
+            "detail": "银行家算法",
+            "rating": "不会"
+          }
+        ],
+        "preferences": {
+          "minutes": 45,
+          "days": 5
+        }
+      }
+    },
+    {
+      "check": "PowerContext 召回记忆上下文",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "items": [
+          "薄弱点｜操作系统｜死锁｜银行家算法｜不会"
+        ]
+      }
+    },
+    {
+      "check": "薄弱点记忆影响出题顺序",
+      "ok": true,
+      "detail": [
+        [
+          "操作系统",
+          "死锁",
+          true
+        ],
+        [
+          "计算机网络",
+          "TCP 三次握手",
+          true
+        ],
+        [
+          "计算机网络",
+          "TCP 三次握手",
+          true
+        ],
+        [
+          "数据库系统",
+          "索引与 B+ 树",
+          false
+        ],
+        [
+          "操作系统",
+          "处理机调度",
+          false
+        ]
+      ]
+    },
+    {
+      "check": "复习计划优先安排薄弱点",
+      "ok": true,
+      "detail": {
+        "first_day": [
+          "操作系统·死锁",
+          "计算机网络·TCP 三次握手"
+        ],
+        "summary": "共 15 个章节，其中 2 个来自你的薄弱点记忆；按每天 45 分钟、2 个章节安排 5 天。"
+      }
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "elapsed_seconds": 9.47,
+  "external_model_calls": 0
+}

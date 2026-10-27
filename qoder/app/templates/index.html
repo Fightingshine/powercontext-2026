@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RecallCoach · 期末复习教练</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">拾</div>
+        <div>
+          <div class="brand-name">RecallCoach</div>
+          <div class="brand-sub">期末复习教练</div>
+        </div>
+      </div>
+
+      <div class="learner-card">
+        <label for="learner">学习者</label>
+        <input id="learner" maxlength="20" placeholder="输入你的名字" />
+        <div class="status-line">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">正在连接服务…</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="library">
+          <span class="nav-dot"></span>资料库
+        </button>
+        <button class="nav-item" data-tab="ask">
+          <span class="nav-dot"></span>智能问答
+        </button>
+        <button class="nav-item" data-tab="quiz">
+          <span class="nav-dot"></span>自测训练
+        </button>
+        <button class="nav-item" data-tab="plan">
+          <span class="nav-dot"></span>复习计划
+        </button>
+        <button class="nav-item" data-tab="memory">
+          <span class="nav-dot"></span>记忆中心
+        </button>
+      </nav>
+
+      <div class="tech-card">
+        <div class="tech-title">本地技术栈</div>
+        <div class="tech-row"><span>seekdb</span><span id="techSeekdb">…</span></div>
+        <div class="tech-row"><span>PowerContext</span><span id="techMemory">…</span></div>
+        <div class="tech-row"><span>Embedding</span><span id="techEmbed">…</span></div>
+        <button id="evidenceBtn" class="link-btn">查看技术证据</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">资料库</h1>
+          <p id="pageSub">导入课程笔记，建立可检索、会记忆的知识库。</p>
+        </div>
+        <div class="top-actions">
+          <button id="refreshBtn" class="ghost-btn">刷新数据</button>
+          <button id="seedBtn" class="primary-btn">载入示例资料</button>
+        </div>
+      </header>
+
+      <section id="tab-library" class="tab active">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="eyebrow">学习提效 · Qoder × OceanBase</span>
+            <h2>把厚厚的资料，变成会记住你的复习教练</h2>
+            <p>seekdb 负责向量与全文混合检索，PowerContext 记住你的薄弱点、进度和偏好；每次自测之后，复习计划都会更像为你量身定制。</p>
+            <div class="hero-stats">
+              <div><strong id="statChunks">0</strong><span>知识块</span></div>
+              <div><strong id="statCourses">0</strong><span>课程</span></div>
+              <div><strong id="statMemory">0</strong><span>条记忆</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit"></div>
+            <div class="art-card one">薄弱点<br /><b>明天优先</b></div>
+            <div class="art-card two">混合检索<br /><b>带出处</b></div>
+            <div class="art-card three">复习计划<br /><b>越用越准</b></div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <h3>导入资料</h3>
+              <div class="segmented">
+                <button class="seg active" data-import="file">上传文件</button>
+                <button class="seg" data-import="text">粘贴文本</button>
+              </div>
+            </div>
+            <div id="importFile" class="import-pane active">
+              <div class="form-row">
+                <label>课程名称<input id="fileCourse" placeholder="例如：计算机网络" /></label>
+                <label>章节（可选）<input id="fileChapter" placeholder="留空则按标题自动分章" /></label>
+              </div>
+              <label class="dropzone" id="dropzone">
+                <input id="fileInput" type="file" accept=".md,.txt,.pdf" />
+                <span class="drop-title">点击选择或拖入文件</span>
+                <span class="drop-sub">支持 Markdown、TXT、PDF，单个文件不超过 8 MB</span>
+              </label>
+              <button id="uploadBtn" class="primary-btn full">开始导入</button>
+            </div>
+            <div id="importText" class="import-pane">
+              <div class="form-row">
+                <label>课程名称<input id="textCourse" placeholder="例如：操作系统" /></label>
+                <label>章节（可选）<input id="textChapter" placeholder="例如：死锁" /></label>
+              </div>
+              <textarea id="textBody" rows="7" placeholder="把课堂笔记、复习提纲粘贴到这里…"></textarea>
+              <button id="pasteBtn" class="primary-btn full">导入这段笔记</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>已导入资料</h3>
+              <span class="hint" id="materialHint">等待加载</span>
+            </div>
+            <div id="materialList" class="material-list">
+              <div class="empty">还没有资料。导入自己的笔记，或先载入示例资料体验完整流程。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card soft">
+          <h3>推荐体验路径</h3>
+          <ol class="steps">
+            <li><b>载入示例资料</b>：三门课程笔记写入 seekdb，建立向量与全文索引。</li>
+            <li><b>去智能问答</b>：提一个复习问题，查看回答引用的原始段落。</li>
+            <li><b>做一轮自测</b>：把不会的知识点标记出来，写入 PowerContext 记忆。</li>
+            <li><b>生成复习计划</b>：看薄弱点如何被优先排进明天的任务。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="tab-ask" class="tab">
+        <div class="card">
+          <div class="ask-box">
+            <input id="question" placeholder="例如：为什么 TCP 需要三次握手？" />
+            <select id="askCourse"><option value="">全部课程</option></select>
+            <button id="askBtn" class="primary-btn">提问</button>
+          </div>
+          <div class="quick-questions">
+            <button data-q="为什么 TCP 需要三次握手，两次不够吗？">三次握手</button>
+            <button data-q="可重复读隔离级别如何避免幻读？">幻读与 MVCC</button>
+            <button data-q="死锁的四个必要条件是什么？">死锁条件</button>
+            <button data-q="B+ 树为什么适合做数据库索引？">B+ 树索引</button>
+          </div>
+        </div>
+        <div id="askResult" class="result-area"></div>
+      </section>
+
+      <section id="tab-quiz" class="tab">
+        <div class="card">
+          <div class="quiz-controls">
+            <label>课程
+              <select id="quizCourse"><option value="">全部课程</option></select>
+            </label>
+            <label>题目数量
+              <select id="quizCount">
+                <option>3</option><option selected>5</option><option>8</option>
+              </select>
+            </label>
+            <button id="quizBtn" class="primary-btn">生成自测题</button>
+          </div>
+          <p class="hint">自测题由资料库内容生成。标记“模糊 / 不会”会写入记忆，并影响下一次出题与复习计划。</p>
+        </div>
+        <div id="quizMemoryBanner" class="memory-banner hidden"></div>
+        <div id="quizList" class="quiz-list"></div>
+        <div id="quizSummary" class="card summary-card hidden"></div>
+      </section>
+
+      <section id="tab-plan" class="tab">
+        <div class="card">
+          <div class="plan-controls">
+            <label>冲刺天数
+              <input id="planDays" type="number" min="1" max="30" value="7" />
+            </label>
+            <label>每天时长（分钟）
+              <input id="planMinutes" type="number" min="15" max="240" step="15" value="60" />
+            </label>
+            <button id="planBtn" class="primary-btn">生成复习计划</button>
+          </div>
+          <p class="hint" id="planHint">计划会读取 PowerContext 中的薄弱点、掌握情况和历史偏好。</p>
+        </div>
+        <div id="planResult"></div>
+      </section>
+
+      <section id="tab-memory" class="tab">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <h3>教练记得你</h3>
+              <span class="pill" id="scopePill">Scope · …</span>
+            </div>
+            <div id="memoryOverview" class="memory-overview">
+              <div class="empty">还没有记忆。完成一次自测或生成一次复习计划后，这里会出现你的学习画像。</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>记忆明细</h3>
+              <button id="memoryRefresh" class="ghost-btn small">刷新</button>
+            </div>
+            <div id="memoryList" class="memory-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="evidenceDrawer" class="drawer">
+    <div class="drawer-head">
+      <h3>技术证据流</h3>
+      <button id="closeDrawer" class="ghost-btn small">关闭</button>
+    </div>
+    <p class="hint">这里显示最近的 seekdb 检索与 PowerContext 记忆读写记录，方便核对指定技术是否真正参与业务流程。</p>
+    <div id="evidenceList" class="evidence-list"></div>
+  </div>
+  <div id="drawerMask" class="drawer-mask hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
