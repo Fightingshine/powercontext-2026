@@ -33,6 +33,8 @@ header:
       limitations under the License.
 
   paths-ignore:
+    # Official competition assets retain their supplied licenses and attribution.
+    - 'competition/**'
     - '**/*.md'
     - '**/*.mdx'
     - '**/*.json'
