@@ -143,5 +143,8 @@ def _install_acp_server_command() -> str:
         f"PATH={runner_bin}:$PATH BUB_HOME={REMOTE_BUB_HOME} CODEX_HOME={REMOTE_CODEX_HOME} "
         f"BUB_PROJECT={REMOTE_BUB_PROJECT} "
         f"{_tool_environment()} {REMOTE_BIN_DIR}/bub install "
+        # Bub initializes its plugin project with an unpinned self requirement.
+        # Keep the tested host version when uv resolves the ACP plugin project.
+        f"{shlex.quote(f'bub=={BUB_VERSION}')} "
         f"{shlex.quote(f'bub-acp-server=={BUB_ACP_SERVER_VERSION}')}"
     )
