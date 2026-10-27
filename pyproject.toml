@@ -178,6 +178,8 @@ extra-paths = [
 
 [tool.ty.src]
 exclude = [
+    # Frozen competition acceptance runs separately with its own dependencies.
+    "competition",
     # Optional Jupyter dependencies and notebook state are validated by notebooks-test.
     "examples/jupyter",
     "e2e/bub",
