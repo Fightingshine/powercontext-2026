@@ -1,0 +1,102 @@
+{
+  "method": "Read ONNX protobuf metadata; no inference",
+  "models": [
+    {
+      "file": "model.onnx",
+      "initializerCountByType": {
+        "FLOAT32": 69
+      },
+      "initializerRawBytesByType": {
+        "FLOAT32": 94765056
+      },
+      "nodeOperatorCounts": {
+        "Unsqueeze": 35,
+        "Cast": 1,
+        "Constant": 101,
+        "Sub": 10,
+        "Mul": 18,
+        "Shape": 33,
+        "Gather": 36,
+        "Slice": 1,
+        "Add": 60,
+        "ReduceMean": 18,
+        "Pow": 9,
+        "Sqrt": 9,
+        "Div": 17,
+        "MatMul": 32,
+        "Concat": 16,
+        "Reshape": 16,
+        "Transpose": 16,
+        "Softmax": 4,
+        "Erf": 4
+      }
+    },
+    {
+      "file": "model_fp16.onnx",
+      "initializerCountByType": {
+        "FLOAT16": 69
+      },
+      "initializerRawBytesByType": {
+        "FLOAT16": 47382528
+      },
+      "nodeOperatorCounts": {
+        "Unsqueeze": 35,
+        "Cast": 2,
+        "Constant": 101,
+        "Sub": 10,
+        "Mul": 18,
+        "Shape": 33,
+        "Gather": 36,
+        "Slice": 1,
+        "Add": 60,
+        "ReduceMean": 18,
+        "Pow": 9,
+        "Sqrt": 9,
+        "Div": 17,
+        "MatMul": 32,
+        "Concat": 16,
+        "Reshape": 16,
+        "Transpose": 16,
+        "Softmax": 4,
+        "Erf": 4
+      }
+    },
+    {
+      "file": "model_quantized.onnx",
+      "initializerCountByType": {
+        "FLOAT32": 69,
+        "UINT8": 6,
+        "INT8": 48
+      },
+      "initializerRawBytesByType": {
+        "FLOAT32": 110592,
+        "UINT8": 11080704,
+        "INT8": 12582912
+      },
+      "nodeOperatorCounts": {
+        "Constant": 101,
+        "Unsqueeze": 35,
+        "Shape": 33,
+        "Gather": 36,
+        "DequantizeLinear": 3,
+        "Cast": 25,
+        "Add": 60,
+        "Sub": 10,
+        "Slice": 1,
+        "Mul": 66,
+        "ReduceMean": 18,
+        "Pow": 9,
+        "Sqrt": 9,
+        "Div": 17,
+        "DynamicQuantizeLinear": 16,
+        "MatMulInteger": 24,
+        "Concat": 16,
+        "Reshape": 16,
+        "Transpose": 16,
+        "MatMul": 8,
+        "Softmax": 4,
+        "Erf": 4
+      }
+    }
+  ]
+}

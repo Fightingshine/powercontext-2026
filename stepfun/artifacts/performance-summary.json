@@ -1,0 +1,136 @@
+{
+  "measuredAt": "2026-10-27T13:23:50.839Z",
+  "device": {
+    "model": "Mac17,2",
+    "architecture": "arm64",
+    "memoryGiB": 32,
+    "logicalCores": 10,
+    "os": "macOS 27.0.1",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "browserFullVersion": "156.0.8078.47"
+  },
+  "modelPayloads": [
+    {
+      "name": "FP32",
+      "weights": 94851877,
+      "total": 95292210,
+      "compressionRatio": 1
+    },
+    {
+      "name": "FP16",
+      "weights": 47497427,
+      "total": 47937760,
+      "compressionRatio": 1.9878319304030894
+    },
+    {
+      "name": "INT8",
+      "weights": 24010842,
+      "total": 24451175,
+      "compressionRatio": 3.897244610944055
+    }
+  ],
+  "summaries": [
+    {
+      "name": "FP32 / WASM · batch 1",
+      "backend": "wasm",
+      "dtype": "fp32",
+      "batchSize": 1,
+      "repeats": 3,
+      "loadMs": 497.5,
+      "firstInferenceMs": 155.10000002384186,
+      "documentsPerSecond": 10.543425734965844,
+      "documentEmbedMs": 2276.2999999523163,
+      "writeMs": 72.15062499999476,
+      "refreshMs": 524.5963340000017,
+      "queryEmbedMs": 56.25,
+      "searchMs": 2.4986250000001746,
+      "endToEndMs": 68.40000003576279,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "INT8 / WASM · batch 1",
+      "backend": "wasm",
+      "dtype": "q8",
+      "batchSize": 1,
+      "repeats": 3,
+      "loadMs": 722.6000000238419,
+      "firstInferenceMs": 192,
+      "documentsPerSecond": 9.808328906058216,
+      "documentEmbedMs": 2446.899999976158,
+      "writeMs": 76.35933300000033,
+      "refreshMs": 615.7302919999929,
+      "queryEmbedMs": 69.90000003576279,
+      "searchMs": 3.8219794999968144,
+      "endToEndMs": 84.64999997615814,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "INT8 / WASM · batch 8",
+      "backend": "wasm",
+      "dtype": "q8",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 778.4000000953674,
+      "firstInferenceMs": 195.29999995231628,
+      "documentsPerSecond": 10.466637592673353,
+      "documentEmbedMs": 2293,
+      "writeMs": 87.02120899999863,
+      "refreshMs": 721.9068330000155,
+      "queryEmbedMs": 64.20000004768372,
+      "searchMs": 3.3974374999816064,
+      "endToEndMs": 78.5,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "FP32 / WebGPU · batch 8",
+      "backend": "webgpu",
+      "dtype": "fp32",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 826.3999999761581,
+      "firstInferenceMs": 40.299999952316284,
+      "documentsPerSecond": 404.72175411970716,
+      "documentEmbedMs": 59.299999952316284,
+      "writeMs": 80.31191700001364,
+      "refreshMs": 714.9962079999968,
+      "queryEmbedMs": 7.050000011920929,
+      "searchMs": 1.9861664999916684,
+      "endToEndMs": 17.400000035762787,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "FP16 / WebGPU · batch 8",
+      "backend": "webgpu",
+      "dtype": "fp16",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 658.1999999284744,
+      "firstInferenceMs": 60.199999928474426,
+      "documentsPerSecond": 441.17646981481863,
+      "documentEmbedMs": 54.40000009536743,
+      "writeMs": 64.71254199999385,
+      "refreshMs": 617.8234170000069,
+      "queryEmbedMs": 7.949999988079071,
+      "searchMs": 2.26202100001683,
+      "endToEndMs": 19.69999998807907,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    }
+  ],
+  "comparisons": {
+    "fp16VsFp32SameGpuEndToEndChangePercent": 13.218390503385159,
+    "fp16VsFp32SameGpuThroughputChangePercent": 9.007352662424228,
+    "wasmBatch8Vs1ThroughputChangePercent": 6.711731355261996
+  },
+  "limits": [
+    "24 篇公开开发文本、12 条单相关文档查询，每配置三轮；不代表通用中文检索水平。",
+    "吞吐按轮次中位数，查询延迟按所有预热查询中位数，质量按所有查询平均。",
+    "loadMs 含模型本地读取和会话初始化，resourceTimings 记录实际资源传输；没有把本地 HTTP 误记为互联网下载。",
+    "所有原始结果保留；WASM INT8 的吞吐没有优于 FP32。FP16 WebGPU 的查询端到端延迟出现退化，不声称所有指标改善。",
+    "首次请求受运行时与 shader 缓存状态影响，报告首次测量但不声称跨配置冷启动条件完全相同。"
+  ]
+}

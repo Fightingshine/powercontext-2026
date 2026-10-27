@@ -1,0 +1,8 @@
+{
+  "configuration_count": 5,
+  "measurement_rounds": 15,
+  "queries_per_round": 12,
+  "recorded_resources": 105,
+  "non_local_recorded_resources": [],
+  "note": "资源记录覆盖模型及运行时读取；结合浏览器源码 allowRemoteModels=false 验证本地模型路径，不把此记录冒充全系统流量审计。"
+}

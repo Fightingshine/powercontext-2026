@@ -1,0 +1,4674 @@
+{
+  "createdAt": "2026-10-27T13:23:50.839Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "cores": 10,
+    "secureContext": true
+  },
+  "dataset": {
+    "documents": 24,
+    "queries": 12,
+    "querySet": [
+      {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "relevant": [
+          "hybrid.txt"
+        ]
+      },
+      {
+        "query": "GPU 不可用时应该用什么方式继续推理？",
+        "relevant": [
+          "wasm.txt"
+        ]
+      },
+      {
+        "query": "怎样确认刚写入的文档已经能搜索到？",
+        "relevant": [
+          "refresh.txt"
+        ]
+      },
+      {
+        "query": "量化前后应该比较哪些检索质量指标？",
+        "relevant": [
+          "metrics.txt"
+        ]
+      },
+      {
+        "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+        "relevant": [
+          "quantization.txt"
+        ]
+      },
+      {
+        "query": "如何减少重复推理的调度成本？",
+        "relevant": [
+          "batch.txt"
+        ]
+      },
+      {
+        "query": "刷新网页后知识库内容还在吗？",
+        "relevant": [
+          "persistence.txt"
+        ]
+      },
+      {
+        "query": "HNSW 是如何加速相似度检索的？",
+        "relevant": [
+          "vector-index.txt"
+        ]
+      },
+      {
+        "query": "为什么长文档需要有重叠的分块？",
+        "relevant": [
+          "chunk.txt"
+        ]
+      },
+      {
+        "query": "重新导入同名文件怎样避免重复记录？",
+        "relevant": [
+          "incremental.txt"
+        ]
+      },
+      {
+        "query": "为什么冷启动和预热后耗时要分别报告？",
+        "relevant": [
+          "cold.txt"
+        ]
+      },
+      {
+        "query": "切换知识库时怎样避免出现其他集合的结果？",
+        "relevant": [
+          "isolation.txt"
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "config": {
+        "name": "FP32 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "batchSize": 1
+      },
+      "repeat": 0,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.600000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.3000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 46.60000002384186,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 11.5,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 497.5
+      },
+      "loadMs": 497.5,
+      "firstInferenceMs": 155.10000002384186,
+      "documents": 24,
+      "documentEmbedMs": 2244.399999976158,
+      "documentsPerSecond": 10.69328105518399,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 72.15062499999476,
+      "refreshMs": 524.5963340000017,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 88.89999997615814,
+          "searchMs": 8.89100000000326,
+          "endToEndMs": 109.5
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 56.39999997615814,
+          "searchMs": 4.17225000000326,
+          "endToEndMs": 70.29999995231628
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 73.60000002384186,
+          "searchMs": 2.555500000002212,
+          "endToEndMs": 83.10000002384186
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 72.89999997615814,
+          "searchMs": 2.042916000005789,
+          "endToEndMs": 82.20000004768372
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 83.69999992847443,
+          "searchMs": 2.075249999994412,
+          "endToEndMs": 98.79999995231628
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 46.89999997615814,
+          "searchMs": 3.88300000000163,
+          "endToEndMs": 58.299999952316284
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 62.60000002384186,
+          "searchMs": 4.29070800000045,
+          "endToEndMs": 76.90000009536743
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 64.60000002384186,
+          "searchMs": 4.072208000012324,
+          "endToEndMs": 79.79999995231628
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 59.199999928474426,
+          "searchMs": 2.9307079999998678,
+          "endToEndMs": 69.5
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 56.10000002384186,
+          "searchMs": 2.008542000010493,
+          "endToEndMs": 65.10000002384186
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 50.299999952316284,
+          "searchMs": 1.908166999986861,
+          "endToEndMs": 58.39999997615814
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 55.10000002384186,
+          "searchMs": 2.0562920000083977,
+          "endToEndMs": 62.89999997615814
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP32 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "batchSize": 1
+      },
+      "repeat": 1,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.600000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.3000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 46.60000002384186,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 11.5,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 497.5
+      },
+      "loadMs": 497.5,
+      "firstInferenceMs": 155.10000002384186,
+      "documents": 24,
+      "documentEmbedMs": 2276.2999999523163,
+      "documentsPerSecond": 10.543425734965844,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 60.239291999998386,
+      "refreshMs": 609.5977920000005,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 60.800000071525574,
+          "searchMs": 4.209167000008165,
+          "endToEndMs": 74.5
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 47.89999997615814,
+          "searchMs": 5.082250000006752,
+          "endToEndMs": 61.199999928474426
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 45.300000071525574,
+          "searchMs": 3.9775829999998678,
+          "endToEndMs": 57.700000047683716
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 41.799999952316284,
+          "searchMs": 2.188292000006186,
+          "endToEndMs": 56
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 50.199999928474426,
+          "searchMs": 2.4417499999981374,
+          "endToEndMs": 58.60000002384186
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 45.40000009536743,
+          "searchMs": 1.9090830000059213,
+          "endToEndMs": 53.39999997615814
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 40.299999952316284,
+          "searchMs": 1.9374579999857815,
+          "endToEndMs": 54.5
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 41,
+          "searchMs": 1.9662920000118902,
+          "endToEndMs": 49.799999952316284
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 44.39999997615814,
+          "searchMs": 2.0687500000058208,
+          "endToEndMs": 52.39999997615814
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 47,
+          "searchMs": 2.0752080000092974,
+          "endToEndMs": 64.70000004768372
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 51.299999952316284,
+          "searchMs": 1.8459169999987353,
+          "endToEndMs": 58.799999952316284
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 53.700000047683716,
+          "searchMs": 1.8631250000034925,
+          "endToEndMs": 61.300000071525574
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP32 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "batchSize": 1
+      },
+      "repeat": 2,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.600000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.3000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 46.60000002384186,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 11.5,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 497.5
+      },
+      "loadMs": 497.5,
+      "firstInferenceMs": 155.10000002384186,
+      "documents": 24,
+      "documentEmbedMs": 2293.6999999284744,
+      "documentsPerSecond": 10.463443345140343,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 88.10979200000293,
+      "refreshMs": 509.6017920000013,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 87.10000002384186,
+          "searchMs": 2.078125,
+          "endToEndMs": 96.5
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 70.20000004768372,
+          "searchMs": 1.9050000000133878,
+          "endToEndMs": 78.80000007152557
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 50,
+          "searchMs": 3.7651670000050217,
+          "endToEndMs": 62.10000002384186
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 80.89999997615814,
+          "searchMs": 1.9661249999917345,
+          "endToEndMs": 89.60000002384186
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 64.29999995231628,
+          "searchMs": 3.118666000009398,
+          "endToEndMs": 75.70000004768372
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 42,
+          "searchMs": 4.079707999990205,
+          "endToEndMs": 60.199999928474426
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 68,
+          "searchMs": 4.1727499999979045,
+          "endToEndMs": 83.10000002384186
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 75.5,
+          "searchMs": 3.978125000008731,
+          "endToEndMs": 90.89999997615814
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 74.60000002384186,
+          "searchMs": 4.244208999996772,
+          "endToEndMs": 90.89999997615814
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 57.5,
+          "searchMs": 2.4200420000124723,
+          "endToEndMs": 68.60000002384186
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 53,
+          "searchMs": 4.208708999998635,
+          "endToEndMs": 68.20000004768372
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 97.40000009536743,
+          "searchMs": 3.9395000000076834,
+          "endToEndMs": 115
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 1
+      },
+      "repeat": 0,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.5,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.200000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 23.100000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 14.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 722.6000000238419
+      },
+      "loadMs": 722.6000000238419,
+      "firstInferenceMs": 192,
+      "documents": 24,
+      "documentEmbedMs": 2275.2999999523163,
+      "documentsPerSecond": 10.548059596757776,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 76.7980419999949,
+      "refreshMs": 615.7302919999929,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 84.90000009536743,
+          "searchMs": 6.89862500000163,
+          "endToEndMs": 99.39999997615814
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 80.39999997615814,
+          "searchMs": 2.00495800000499,
+          "endToEndMs": 89.79999995231628
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "vector-index.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 87.89999997615814,
+          "searchMs": 1.8363339999923483,
+          "endToEndMs": 107.10000002384186
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 54.5,
+          "searchMs": 3.454165999995894,
+          "endToEndMs": 65.60000002384186
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 92.09999990463257,
+          "searchMs": 4.231583000000683,
+          "endToEndMs": 108.39999997615814
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 80.19999992847443,
+          "searchMs": 4.301958000010927,
+          "endToEndMs": 94.69999992847443
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 87.5,
+          "searchMs": 4.074250000005122,
+          "endToEndMs": 102
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 66.5,
+          "searchMs": 3.4138329999987036,
+          "endToEndMs": 77.90000009536743
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 62.799999952316284,
+          "searchMs": 3.3511660000076517,
+          "endToEndMs": 76.19999992847443
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 67.5,
+          "searchMs": 3.8608749999984866,
+          "endToEndMs": 81.70000004768372
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "refresh.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 94.10000002384186,
+          "searchMs": 1.8136250000097789,
+          "endToEndMs": 109.80000007152557
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 60.799999952316284,
+          "searchMs": 3.509042000005138,
+          "endToEndMs": 72.79999995231628
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 1
+      },
+      "repeat": 1,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.5,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.200000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 23.100000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 14.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 722.6000000238419
+      },
+      "loadMs": 722.6000000238419,
+      "firstInferenceMs": 192,
+      "documents": 24,
+      "documentEmbedMs": 2446.899999976158,
+      "documentsPerSecond": 9.808328906058216,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 76.35933300000033,
+      "refreshMs": 818.4156249999942,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 99.70000004768372,
+          "searchMs": 4.576541999995243,
+          "endToEndMs": 115.10000002384186
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 78.79999995231628,
+          "searchMs": 4.049667000013869,
+          "endToEndMs": 94.10000002384186
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "vector-index.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 90.29999995231628,
+          "searchMs": 4.251791999995476,
+          "endToEndMs": 105.70000004768372
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 89.10000002384186,
+          "searchMs": 4.013417000009213,
+          "endToEndMs": 103.69999992847443
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 106,
+          "searchMs": 4.260209000000032,
+          "endToEndMs": 120.5
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 82.89999997615814,
+          "searchMs": 3.9845839999907184,
+          "endToEndMs": 99.20000004768372
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 58.39999997615814,
+          "searchMs": 3.968042000022251,
+          "endToEndMs": 71.69999992847443
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 43.40000009536743,
+          "searchMs": 3.7280829999945126,
+          "endToEndMs": 54.60000002384186
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 48.60000002384186,
+          "searchMs": 1.8832079999847338,
+          "endToEndMs": 65.20000004768372
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 91,
+          "searchMs": 1.8870419999875594,
+          "endToEndMs": 99
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "refresh.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 73.69999992847443,
+          "searchMs": 3.167583000002196,
+          "endToEndMs": 84.29999995231628
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 54.199999928474426,
+          "searchMs": 4.639166999986628,
+          "endToEndMs": 67.60000002384186
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 1",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 1
+      },
+      "repeat": 2,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.5,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.200000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 23.100000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 14.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 722.6000000238419
+      },
+      "loadMs": 722.6000000238419,
+      "firstInferenceMs": 192,
+      "documents": 24,
+      "documentEmbedMs": 2561.7999999523163,
+      "documentsPerSecond": 9.368412834899962,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 58.54354100002092,
+      "refreshMs": 513.5589170000167,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 81.60000002384186,
+          "searchMs": 5.308167000010144,
+          "endToEndMs": 100.70000004768372
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 59.89999997615814,
+          "searchMs": 4.789334000000963,
+          "endToEndMs": 76.60000002384186
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "vector-index.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 59.5,
+          "searchMs": 5.393500000005588,
+          "endToEndMs": 78.39999997615814
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 70,
+          "searchMs": 5.0029170000052545,
+          "endToEndMs": 87.39999997615814
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 71.29999995231628,
+          "searchMs": 4.574540999979945,
+          "endToEndMs": 105.39999997615814
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 49.89999997615814,
+          "searchMs": 2.3713750000169966,
+          "endToEndMs": 61.700000047683716
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 51.5,
+          "searchMs": 2.696166000008816,
+          "endToEndMs": 62.90000009536743
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 51.700000047683716,
+          "searchMs": 2.9106249999895226,
+          "endToEndMs": 63.89999997615814
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 50.299999952316284,
+          "searchMs": 3.289167000009911,
+          "endToEndMs": 67
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 59.699999928474426,
+          "searchMs": 2.8666249999951106,
+          "endToEndMs": 77.60000002384186
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "refresh.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 69.80000007152557,
+          "searchMs": 2.8266249999869615,
+          "endToEndMs": 81.89999997615814
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 60.300000071525574,
+          "searchMs": 3.783083999995142,
+          "endToEndMs": 85
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 8",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 8
+      },
+      "repeat": 0,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 4.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 20.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 2.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 25.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 778.4000000953674
+      },
+      "loadMs": 778.4000000953674,
+      "firstInferenceMs": 195.29999995231628,
+      "documents": 24,
+      "documentEmbedMs": 2282.399999976158,
+      "documentsPerSecond": 10.515247108416887,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 103.84745900001144,
+      "refreshMs": 721.9068330000155,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 49.89999997615814,
+          "searchMs": 6.2529170000052545,
+          "endToEndMs": 64.39999997615814
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 44.5,
+          "searchMs": 5.145625000004657,
+          "endToEndMs": 61.699999928474426
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "vector-index.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 45.800000071525574,
+          "searchMs": 2.387457999982871,
+          "endToEndMs": 59.800000071525574
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 48.299999952316284,
+          "searchMs": 3.4987079999991693,
+          "endToEndMs": 61
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 53.60000002384186,
+          "searchMs": 3.3964999999734573,
+          "endToEndMs": 64.29999995231628
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 41.200000047683716,
+          "searchMs": 3.4628750000265427,
+          "endToEndMs": 53.10000002384186
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 41.799999952316284,
+          "searchMs": 3.568542000022717,
+          "endToEndMs": 57.299999952316284
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 45.299999952316284,
+          "searchMs": 4.2573750000156,
+          "endToEndMs": 58.799999952316284
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 53.800000071525574,
+          "searchMs": 4.284000000014203,
+          "endToEndMs": 68.90000009536743
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "refresh.txt",
+            "persistence.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 74.90000009536743,
+          "searchMs": 4.213166999979876,
+          "endToEndMs": 90.09999990463257
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 54.40000009536743,
+          "searchMs": 1.9631250000093132,
+          "endToEndMs": 63.40000009536743
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 85.30000007152557,
+          "searchMs": 1.9949579999956768,
+          "endToEndMs": 102.5
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 8",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 8
+      },
+      "repeat": 1,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 4.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 20.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 2.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 25.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 778.4000000953674
+      },
+      "loadMs": 778.4000000953674,
+      "firstInferenceMs": 195.29999995231628,
+      "documents": 24,
+      "documentEmbedMs": 2931.2999999523163,
+      "documentsPerSecond": 8.18749360365381,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 73.6038750000007,
+      "refreshMs": 814.7137499999953,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 85.39999997615814,
+          "searchMs": 4.983291000011377,
+          "endToEndMs": 105.5
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 55.09999990463257,
+          "searchMs": 7.0087080000084825,
+          "endToEndMs": 77.19999992847443
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "vector-index.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 59.39999997615814,
+          "searchMs": 2.474792000022717,
+          "endToEndMs": 70.5
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 60.300000071525574,
+          "searchMs": 3.118166000000201,
+          "endToEndMs": 74.90000009536743
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 77.30000007152557,
+          "searchMs": 3.830874999985099,
+          "endToEndMs": 94
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 64.80000007152557,
+          "searchMs": 4.271041999978479,
+          "endToEndMs": 81.90000009536743
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 66.30000007152557,
+          "searchMs": 4.325665999989724,
+          "endToEndMs": 84.29999995231628
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 63.60000002384186,
+          "searchMs": 3.066791999997804,
+          "endToEndMs": 78.10000002384186
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 54.39999997615814,
+          "searchMs": 2.3465420000138693,
+          "endToEndMs": 66
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "refresh.txt",
+            "persistence.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 54.199999928474426,
+          "searchMs": 3.1259160000190604,
+          "endToEndMs": 65.5
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 55.299999952316284,
+          "searchMs": 2.591082999977516,
+          "endToEndMs": 67
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 67.40000009536743,
+          "searchMs": 3.9334170000220183,
+          "endToEndMs": 81.60000002384186
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "INT8 / WASM · batch 8",
+        "backend": "wasm",
+        "dtype": "q8",
+        "batchSize": 8
+      },
+      "repeat": 2,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "wasm",
+        "dtype": "q8",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 4.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 3.5,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 20.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 2.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 25.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 778.4000000953674
+      },
+      "loadMs": 778.4000000953674,
+      "firstInferenceMs": 195.29999995231628,
+      "documents": 24,
+      "documentEmbedMs": 2293,
+      "documentsPerSecond": 10.466637592673353,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 87.02120899999863,
+      "refreshMs": 509.04966700001387,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 80.5,
+          "searchMs": 3.305458000017097,
+          "endToEndMs": 92.20000004768372
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 67.69999992847443,
+          "searchMs": 2.6987090000184253,
+          "endToEndMs": 78.89999997615814
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "vector-index.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 80.10000002384186,
+          "searchMs": 3.4798749999899883,
+          "endToEndMs": 95.70000004768372
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 98.70000004768372,
+          "searchMs": 3.788750000006985,
+          "endToEndMs": 111.90000009536743
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "chunk.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 88.59999990463257,
+          "searchMs": 3.695292000018526,
+          "endToEndMs": 104.69999992847443
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 56,
+          "searchMs": 3.096040999982506,
+          "endToEndMs": 68.39999997615814
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 85,
+          "searchMs": 3.206500000000233,
+          "endToEndMs": 115.30000007152557
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 84.79999995231628,
+          "searchMs": 2.367958000017097,
+          "endToEndMs": 97.5
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 84,
+          "searchMs": 2.958249999996042,
+          "endToEndMs": 102
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "refresh.txt",
+            "persistence.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 106.89999997615814,
+          "searchMs": 3.3983749999897555,
+          "endToEndMs": 120.60000002384186
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 75.60000002384186,
+          "searchMs": 2.945540999993682,
+          "endToEndMs": 88.70000004768372
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 92.40000009536743,
+          "searchMs": 2.598667000012938,
+          "endToEndMs": 105.69999992847443
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP32 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "batchSize": 8
+      },
+      "repeat": 0,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.6999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 66.59999990463257,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 826.3999999761581
+      },
+      "loadMs": 826.3999999761581,
+      "firstInferenceMs": 40.299999952316284,
+      "documents": 24,
+      "documentEmbedMs": 77,
+      "documentsPerSecond": 311.68831168831167,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 80.31191700001364,
+      "refreshMs": 619.0297920000157,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 11.700000047683716,
+          "searchMs": 4.372625000018161,
+          "endToEndMs": 22.699999928474426
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 8.700000047683716,
+          "searchMs": 1.9125420000054874,
+          "endToEndMs": 19.5
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.100000023841858,
+          "searchMs": 2.04420800000662,
+          "endToEndMs": 15.300000071525574
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.399999976158142,
+          "searchMs": 2.019417000003159,
+          "endToEndMs": 14.700000047683716
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6,
+          "searchMs": 2.562666000012541,
+          "endToEndMs": 19.899999976158142
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.600000023841858,
+          "searchMs": 1.9311669999733567,
+          "endToEndMs": 13.399999976158142
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.200000047683716,
+          "searchMs": 1.994749999983469,
+          "endToEndMs": 18.899999976158142
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.200000047683716,
+          "searchMs": 2.0343749999883585,
+          "endToEndMs": 15.400000095367432
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.599999904632568,
+          "searchMs": 1.9459999999962747,
+          "endToEndMs": 18.799999952316284
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.199999928474426,
+          "searchMs": 2.6693749999976717,
+          "endToEndMs": 16.600000023841858
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.5,
+          "searchMs": 1.8838340000074822,
+          "endToEndMs": 16.699999928474426
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.5,
+          "searchMs": 1.9775829999998678,
+          "endToEndMs": 14.100000023841858
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP32 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "batchSize": 8
+      },
+      "repeat": 1,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.6999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 66.59999990463257,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 826.3999999761581
+      },
+      "loadMs": 826.3999999761581,
+      "firstInferenceMs": 40.299999952316284,
+      "documents": 24,
+      "documentEmbedMs": 56.5,
+      "documentsPerSecond": 424.7787610619469,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 81.30854100000579,
+      "refreshMs": 818.0090830000117,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 12.699999928474426,
+          "searchMs": 2.72104100001161,
+          "endToEndMs": 23.100000023841858
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 13.099999904632568,
+          "searchMs": 2.47941699999501,
+          "endToEndMs": 23.399999976158142
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 9.299999952316284,
+          "searchMs": 1.8569169999973383,
+          "endToEndMs": 21.399999976158142
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 10.299999952316284,
+          "searchMs": 3.2518749999871943,
+          "endToEndMs": 20.600000023841858
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7,
+          "searchMs": 2.424291999981506,
+          "endToEndMs": 20.799999952316284
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.5,
+          "searchMs": 1.8725419999973383,
+          "endToEndMs": 16.700000047683716
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.700000047683716,
+          "searchMs": 1.9109999999927823,
+          "endToEndMs": 17
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.399999976158142,
+          "searchMs": 1.84008300001733,
+          "endToEndMs": 14.799999952316284
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.899999976158142,
+          "searchMs": 1.8806669999903534,
+          "endToEndMs": 17.5
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.600000023841858,
+          "searchMs": 1.9476250000006985,
+          "endToEndMs": 17.300000071525574
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.799999952316284,
+          "searchMs": 2.0259169999917503,
+          "endToEndMs": 14.600000023841858
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.599999904632568,
+          "searchMs": 2.031083000008948,
+          "endToEndMs": 19.299999952316284
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP32 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "batchSize": 8
+      },
+      "repeat": 2,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp32",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.6999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.899999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 66.59999990463257,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.799999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 826.3999999761581
+      },
+      "loadMs": 826.3999999761581,
+      "firstInferenceMs": 40.299999952316284,
+      "documents": 24,
+      "documentEmbedMs": 59.299999952316284,
+      "documentsPerSecond": 404.72175411970716,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 60.27220799998031,
+      "refreshMs": 714.9962079999968,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 15,
+          "searchMs": 2.4222500000032596,
+          "endToEndMs": 25.600000023841858
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 7.5,
+          "searchMs": 1.9228749999892898,
+          "endToEndMs": 18.899999976158142
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.800000071525574,
+          "searchMs": 1.87662499997532,
+          "endToEndMs": 14.800000071525574
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.5,
+          "searchMs": 1.9755420000001322,
+          "endToEndMs": 14.299999952316284
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.899999976158142,
+          "searchMs": 1.91487499998766,
+          "endToEndMs": 20.899999976158142
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.799999952316284,
+          "searchMs": 1.9262500000186265,
+          "endToEndMs": 14.100000023841858
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8,
+          "searchMs": 2.0019999999785796,
+          "endToEndMs": 19
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.199999928474426,
+          "searchMs": 2.0726250000006985,
+          "endToEndMs": 14.699999928474426
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.700000047683716,
+          "searchMs": 2.1161250000004657,
+          "endToEndMs": 15.300000071525574
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.199999928474426,
+          "searchMs": 2.2765829999989364,
+          "endToEndMs": 19.199999928474426
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.5,
+          "searchMs": 1.874082999973325,
+          "endToEndMs": 25.700000047683716
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.199999928474426,
+          "searchMs": 1.8830000000016298,
+          "endToEndMs": 13.199999928474426
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP16 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "batchSize": 8
+      },
+      "repeat": 0,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 1.2000000476837158,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 1.8000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 27.5,
+            "transferBytes": 300,
+            "bodyBytes": 47497427
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 658.1999999284744
+      },
+      "loadMs": 658.1999999284744,
+      "firstInferenceMs": 60.199999928474426,
+      "documents": 24,
+      "documentEmbedMs": 62.60000002384186,
+      "documentsPerSecond": 383.3865813236318,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 72.17591600000742,
+      "refreshMs": 612.4836660000146,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 13,
+          "searchMs": 4.863457999977982,
+          "endToEndMs": 24.600000023841858
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 10.299999952316284,
+          "searchMs": 2.1557080000056885,
+          "endToEndMs": 18.699999928474426
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 13,
+          "searchMs": 2.252583000023151,
+          "endToEndMs": 22.5
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 9.900000095367432,
+          "searchMs": 2.1250419999996666,
+          "endToEndMs": 24.100000023841858
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.199999928474426,
+          "searchMs": 2.035749999980908,
+          "endToEndMs": 24.399999976158142
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.700000047683716,
+          "searchMs": 1.9657920000026934,
+          "endToEndMs": 15.100000023841858
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.700000047683716,
+          "searchMs": 1.862874999991618,
+          "endToEndMs": 18.5
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8,
+          "searchMs": 1.8607080000219867,
+          "endToEndMs": 16.100000023841858
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.199999928474426,
+          "searchMs": 1.8502910000097472,
+          "endToEndMs": 25.5
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.200000047683716,
+          "searchMs": 1.9830000000074506,
+          "endToEndMs": 16.5
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.600000023841858,
+          "searchMs": 1.961542000004556,
+          "endToEndMs": 14
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7,
+          "searchMs": 1.9858749999839347,
+          "endToEndMs": 19.399999976158142
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP16 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "batchSize": 8
+      },
+      "repeat": 1,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 1.2000000476837158,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 1.8000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 27.5,
+            "transferBytes": 300,
+            "bodyBytes": 47497427
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 658.1999999284744
+      },
+      "loadMs": 658.1999999284744,
+      "firstInferenceMs": 60.199999928474426,
+      "documents": 24,
+      "documentEmbedMs": 51.60000002384186,
+      "documentsPerSecond": 465.11627885485973,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 62.292958999983966,
+      "refreshMs": 815.4645829999936,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 16,
+          "searchMs": 3.017500000016298,
+          "endToEndMs": 28.299999952316284
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 14.899999976158142,
+          "searchMs": 4.062207999988459,
+          "endToEndMs": 32.800000071525574
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 11.099999904632568,
+          "searchMs": 2.3334580000082497,
+          "endToEndMs": 22.5
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.100000023841858,
+          "searchMs": 2.3496670000022277,
+          "endToEndMs": 17.799999952316284
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.200000047683716,
+          "searchMs": 2.386292000010144,
+          "endToEndMs": 16.899999976158142
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.900000095367432,
+          "searchMs": 2.409416999988025,
+          "endToEndMs": 15.600000023841858
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.799999952316284,
+          "searchMs": 2.9705419999954756,
+          "endToEndMs": 17.899999976158142
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 5.700000047683716,
+          "searchMs": 2.271459000010509,
+          "endToEndMs": 15.100000023841858
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 10.199999928474426,
+          "searchMs": 2.6438340000167955,
+          "endToEndMs": 27.200000047683716
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.200000047683716,
+          "searchMs": 3.1842909999832045,
+          "endToEndMs": 25.100000023841858
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.399999976158142,
+          "searchMs": 2.8288750000065193,
+          "endToEndMs": 18.5
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.700000047683716,
+          "searchMs": 2.9715000000142027,
+          "endToEndMs": 23.200000047683716
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "FP16 / WebGPU · batch 8",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "batchSize": 8
+      },
+      "repeat": 2,
+      "profile": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "backend": "webgpu",
+        "dtype": "fp16",
+        "reason": "",
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 1.2000000476837158,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 1.8000000715255737,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 1.1999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 27.5,
+            "transferBytes": 300,
+            "bodyBytes": 47497427
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": ""
+        },
+        "loadMs": 658.1999999284744
+      },
+      "loadMs": 658.1999999284744,
+      "firstInferenceMs": 60.199999928474426,
+      "documents": 24,
+      "documentEmbedMs": 54.40000009536743,
+      "documentsPerSecond": 441.17646981481863,
+      "imported": 24,
+      "count": 24,
+      "writeMs": 64.71254199999385,
+      "refreshMs": 617.8234170000069,
+      "ready": true,
+      "searches": [
+        {
+          "query": "如何把语义相似度和关键词匹配一起排序？",
+          "relevant": [
+            "hybrid.txt"
+          ],
+          "sources": [
+            "fulltext.txt",
+            "vector-index.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 14.899999976158142,
+          "searchMs": 2.572874999983469,
+          "endToEndMs": 26.90000009536743
+        },
+        {
+          "query": "GPU 不可用时应该用什么方式继续推理？",
+          "relevant": [
+            "wasm.txt"
+          ],
+          "sources": [
+            "webgpu.txt",
+            "batch.txt",
+            "cache.txt",
+            "wasm.txt",
+            "cold.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 0.43067655807339306,
+          "queryEmbedMs": 12.400000095367432,
+          "searchMs": 2.2472089999937452,
+          "endToEndMs": 23.799999952316284
+        },
+        {
+          "query": "怎样确认刚写入的文档已经能搜索到？",
+          "relevant": [
+            "refresh.txt"
+          ],
+          "sources": [
+            "refresh.txt",
+            "isolation.txt",
+            "hybrid.txt",
+            "vector-index.txt",
+            "metrics.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8.199999928474426,
+          "searchMs": 2.5039590000233147,
+          "endToEndMs": 19.799999952316284
+        },
+        {
+          "query": "量化前后应该比较哪些检索质量指标？",
+          "relevant": [
+            "metrics.txt"
+          ],
+          "sources": [
+            "metrics.txt",
+            "refresh.txt",
+            "normalization.txt",
+            "hybrid.txt",
+            "batch.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8,
+          "searchMs": 2.972875000006752,
+          "endToEndMs": 20.100000023841858
+        },
+        {
+          "query": "八位整数和半精度浮点数如何计算模型压缩比？",
+          "relevant": [
+            "quantization.txt"
+          ],
+          "sources": [
+            "quantization.txt",
+            "normalization.txt",
+            "cold.txt",
+            "cache.txt",
+            "privacy.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 8,
+          "searchMs": 2.1923750000132713,
+          "endToEndMs": 17.799999952316284
+        },
+        {
+          "query": "如何减少重复推理的调度成本？",
+          "relevant": [
+            "batch.txt"
+          ],
+          "sources": [
+            "batch.txt",
+            "cache.txt",
+            "cold.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.300000071525574,
+          "searchMs": 2.0884160000132397,
+          "endToEndMs": 19.600000023841858
+        },
+        {
+          "query": "刷新网页后知识库内容还在吗？",
+          "relevant": [
+            "persistence.txt"
+          ],
+          "sources": [
+            "persistence.txt",
+            "isolation.txt",
+            "refresh.txt",
+            "hybrid.txt",
+            "webgpu.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.799999952316284,
+          "searchMs": 2.5707920000131708,
+          "endToEndMs": 25.100000023841858
+        },
+        {
+          "query": "HNSW 是如何加速相似度检索的？",
+          "relevant": [
+            "vector-index.txt"
+          ],
+          "sources": [
+            "vector-index.txt",
+            "hybrid.txt",
+            "normalization.txt",
+            "refresh.txt",
+            "fulltext.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.899999976158142,
+          "searchMs": 2.2484999999869615,
+          "endToEndMs": 24.100000023841858
+        },
+        {
+          "query": "为什么长文档需要有重叠的分块？",
+          "relevant": [
+            "chunk.txt"
+          ],
+          "sources": [
+            "chunk.txt",
+            "incremental.txt",
+            "isolation.txt",
+            "fulltext.txt",
+            "normalization.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.200000047683716,
+          "searchMs": 2.2074589999974705,
+          "endToEndMs": 25.799999952316284
+        },
+        {
+          "query": "重新导入同名文件怎样避免重复记录？",
+          "relevant": [
+            "incremental.txt"
+          ],
+          "sources": [
+            "incremental.txt",
+            "chunk.txt",
+            "cache.txt",
+            "persistence.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 7.699999928474426,
+          "searchMs": 2.384874999988824,
+          "endToEndMs": 16.5
+        },
+        {
+          "query": "为什么冷启动和预热后耗时要分别报告？",
+          "relevant": [
+            "cold.txt"
+          ],
+          "sources": [
+            "cold.txt",
+            "chunk.txt",
+            "batch.txt",
+            "metrics.txt",
+            "backup.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.600000023841858,
+          "searchMs": 1.749500000005355,
+          "endToEndMs": 15.399999976158142
+        },
+        {
+          "query": "切换知识库时怎样避免出现其他集合的结果？",
+          "relevant": [
+            "isolation.txt"
+          ],
+          "sources": [
+            "isolation.txt",
+            "persistence.txt",
+            "chunk.txt",
+            "incremental.txt",
+            "sleep.txt"
+          ],
+          "recallAt5": 1,
+          "ndcgAt5": 1,
+          "queryEmbedMs": 6.399999976158142,
+          "searchMs": 1.893500000005588,
+          "endToEndMs": 14.399999976158142
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "summaries": [
+    {
+      "name": "FP32 / WASM · batch 1",
+      "backend": "wasm",
+      "dtype": "fp32",
+      "batchSize": 1,
+      "repeats": 3,
+      "loadMs": 497.5,
+      "firstInferenceMs": 155.10000002384186,
+      "documentsPerSecond": 10.543425734965844,
+      "documentEmbedMs": 2276.2999999523163,
+      "writeMs": 72.15062499999476,
+      "refreshMs": 524.5963340000017,
+      "queryEmbedMs": 56.25,
+      "searchMs": 2.4986250000001746,
+      "endToEndMs": 68.40000003576279,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "INT8 / WASM · batch 1",
+      "backend": "wasm",
+      "dtype": "q8",
+      "batchSize": 1,
+      "repeats": 3,
+      "loadMs": 722.6000000238419,
+      "firstInferenceMs": 192,
+      "documentsPerSecond": 9.808328906058216,
+      "documentEmbedMs": 2446.899999976158,
+      "writeMs": 76.35933300000033,
+      "refreshMs": 615.7302919999929,
+      "queryEmbedMs": 69.90000003576279,
+      "searchMs": 3.8219794999968144,
+      "endToEndMs": 84.64999997615814,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "INT8 / WASM · batch 8",
+      "backend": "wasm",
+      "dtype": "q8",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 778.4000000953674,
+      "firstInferenceMs": 195.29999995231628,
+      "documentsPerSecond": 10.466637592673353,
+      "documentEmbedMs": 2293,
+      "writeMs": 87.02120899999863,
+      "refreshMs": 721.9068330000155,
+      "queryEmbedMs": 64.20000004768372,
+      "searchMs": 3.3974374999816064,
+      "endToEndMs": 78.5,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "FP32 / WebGPU · batch 8",
+      "backend": "webgpu",
+      "dtype": "fp32",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 826.3999999761581,
+      "firstInferenceMs": 40.299999952316284,
+      "documentsPerSecond": 404.72175411970716,
+      "documentEmbedMs": 59.299999952316284,
+      "writeMs": 80.31191700001364,
+      "refreshMs": 714.9962079999968,
+      "queryEmbedMs": 7.050000011920929,
+      "searchMs": 1.9861664999916684,
+      "endToEndMs": 17.400000035762787,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    },
+    {
+      "name": "FP16 / WebGPU · batch 8",
+      "backend": "webgpu",
+      "dtype": "fp16",
+      "batchSize": 8,
+      "repeats": 3,
+      "loadMs": 658.1999999284744,
+      "firstInferenceMs": 60.199999928474426,
+      "documentsPerSecond": 441.17646981481863,
+      "documentEmbedMs": 54.40000009536743,
+      "writeMs": 64.71254199999385,
+      "refreshMs": 617.8234170000069,
+      "queryEmbedMs": 7.949999988079071,
+      "searchMs": 2.26202100001683,
+      "endToEndMs": 19.69999998807907,
+      "recallAt5": 1,
+      "ndcgAt5": 0.9051127596788989
+    }
+  ],
+  "model": {
+    "model": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "source": "https://huggingface.co/Xenova/bge-small-zh-v1.5/tree/75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "upstream": "https://huggingface.co/BAAI/bge-small-zh-v1.5",
+    "license": "MIT",
+    "dimension": 512,
+    "pooling": "cls",
+    "normalize": true,
+    "files": [
+      {
+        "path": "config.json",
+        "bytes": 716,
+        "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f",
+        "upstream_sha256": null
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 439125,
+        "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "upstream_sha256": null
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 367,
+        "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "upstream_sha256": null
+      },
+      {
+        "path": "special_tokens_map.json",
+        "bytes": 125,
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "upstream_sha256": null
+      },
+      {
+        "path": "onnx/model.onnx",
+        "bytes": 94851877,
+        "sha256": "69a0b846f4f116b5e6aabf9546ea6754d02264f3211a13a1bd69b31b8040749a",
+        "upstream_sha256": "69a0b846f4f116b5e6aabf9546ea6754d02264f3211a13a1bd69b31b8040749a"
+      },
+      {
+        "path": "onnx/model_fp16.onnx",
+        "bytes": 47497427,
+        "sha256": "60d0fe5eb8d4e251d4b24dff010a2625c10a013503f0d09f625e8a9b0311315f",
+        "upstream_sha256": "60d0fe5eb8d4e251d4b24dff010a2625c10a013503f0d09f625e8a9b0311315f"
+      },
+      {
+        "path": "onnx/model_quantized.onnx",
+        "bytes": 24010842,
+        "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+        "upstream_sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc"
+      }
+    ]
+  },
+  "health": {
+    "ok": true,
+    "testMode": null,
+    "dbVersion": "5.7.25-OceanBase seekdb-v1.4.0.0",
+    "model": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781"
+  },
+  "notes": [
+    "模型在浏览器 Worker 中运行。模型从本机 HTTP 加载，模型下载时间为本地传输，不能等同于互联网冷下载。",
+    "loadMs 包括本地模型读取与会话初始化，firstInferenceMs 单列，预热后三轮统计中位数。",
+    "本数据集是应用内公开的小型开发集，不代表通用中文检索水平。",
+    "实验临时知识库每配置独立，结束后清理。"
+  ]
+}

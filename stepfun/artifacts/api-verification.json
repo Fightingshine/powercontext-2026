@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-27T13:19:23.198Z",
+  "syntheticVectors": true,
+  "results": [
+    {
+      "name": "incremental import and refreshed index visibility",
+      "pass": true
+    },
+    {
+      "name": "database native hybrid search returns stored original",
+      "pass": true
+    },
+    {
+      "name": "identical reimport is idempotent",
+      "pass": true
+    },
+    {
+      "name": "continuous imports preserve independent files",
+      "pass": true
+    },
+    {
+      "name": "same filename replacement removes obsolete chunks",
+      "pass": true
+    },
+    {
+      "name": "collections are isolated",
+      "pass": true
+    },
+    {
+      "name": "malformed batch fails before any write",
+      "pass": true
+    },
+    {
+      "name": "wrong model version rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown collection rejected",
+      "pass": true
+    },
+    {
+      "name": "cross-origin mutation rejected",
+      "pass": true
+    }
+  ]
+}

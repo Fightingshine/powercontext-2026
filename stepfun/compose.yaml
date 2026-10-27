@@ -1,0 +1,20 @@
+services:
+  seekdb:
+    image: oceanbase/seekdb@sha256:4db4961869d554313520d6081fca29265ba6da6db7313311bd8acbed771a956b
+    environment:
+      ROOT_PASSWORD: ${SEEKDB_PASSWORD:?Run npm run db:up}
+      MEMORY_LIMIT: 2G
+      CPU_COUNT: 2
+    ports:
+      - '127.0.0.1:28813:2881'
+    volumes:
+      - stepfun-data:/var/lib/oceanbase
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$ROOT_PASSWORD" mysql -h127.0.0.1 -P2881 -uroot -e "SELECT 1" >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    mem_limit: 3g
+    restart: unless-stopped
+volumes:
+  stepfun-data:

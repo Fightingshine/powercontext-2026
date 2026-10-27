@@ -1,0 +1,15 @@
+{
+  "source": "https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/kw9wfx4bu9pyvat9",
+  "checked_at": "2026-10-27",
+  "score": 20,
+  "branch_base": "0571abedff3ffe1d98cbf49496e48fedd2f448a4",
+  "requirements": [
+    {"id":"browser-embedding","implementation":["src/embedding.worker.ts","src/engine.ts"],"behavior":"文档和查询 embedding 在浏览器 Worker 执行，不调用云端推理"},
+    {"id":"quantization","implementation":["model-manifest.json","scripts/download_models.py"],"behavior":"固定公开 BGE ONNX FP32、FP16、INT8 变体，校验上游 SHA-256，比较实际体积与质量"},
+    {"id":"backend-fallback","implementation":["src/backend.ts","tests/backend.test.mjs"],"behavior":"WebGPU 优先；无适配器、无 shader-f16 或初始化失败时自动使用 WASM，页面提示实际后端"},
+    {"id":"seekdb-hybrid","implementation":["server/database.mjs"],"behavior":"seekdb-js 原生 hybridSearch 通过 DBMS_HYBRID_SEARCH 在数据库融合排序"},
+    {"id":"incremental-state","implementation":["src/engine.ts","src/main.ts","server/database.mjs"],"behavior":"独立集合、稳定分块 ID、重复导入去重、同名文件替换、显式索引刷新与真实可见性检查"},
+    {"id":"reproducible-performance","implementation":["src/benchmark.ts","src/fixtures.ts"],"behavior":"固定语料与查询，五组配置，各三轮，输出阶段计时、质量、中位数及原始数据"},
+    {"id":"delivery","implementation":["README.md","compose.yaml","package-lock.json"],"behavior":"可本地运行应用、完整源码、一页技术说明、启动与测试复现步骤"}
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="automatic selection uses WebGPU FP16 when supported" time="0.000608" classname="test"/>
+	<testcase name="missing GPU API automatically selects real WASM provider configuration" time="0.000110" classname="test"/>
+	<testcase name="GPU without FP16 selects WASM and explains the reason" time="0.000051" classname="test"/>
+	<testcase name="initialization failure retries WASM, while explicit WebGPU reports failure" time="0.000199" classname="test"/>
+	<testcase name="rejects malformed, nonfinite, and non-normalized vectors" time="0.000687" classname="test"/>
+	<testcase name="requires exact pinned model, supported precision and actual backend" time="0.000079" classname="test"/>
+	<testcase name="validates every chunk before accepting a request" time="0.000385" classname="test"/>
+	<testcase name="library identifiers cannot alter SQL or point at arbitrary tables" time="0.000107" classname="test"/>
+	<!-- tests 8 -->
+	<!-- suites 0 -->
+	<!-- pass 8 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 49.783583 -->
+</testsuites>

@@ -1,0 +1,9 @@
+{
+  "method": "HTTP 503 fault injection on FP16 model HEAD, actual WASM inference thereafter",
+  "physicalGpuAbsent": false,
+  "mode": "auto",
+  "runtime": "WASM · INT8",
+  "reason": "WebGPU 初始化失败，已自动使用 WASM / INT8",
+  "status": "本地查询向量化 68 ms · seekdb 8 ms · 端到端 99 ms",
+  "results": "01\n浏览器增量.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0328\n\n流星协议是用于此次浏览器文件导入验收的虚构协议。它规定每周四下午三点，在本地知识库中记录一次索引刷新结果。检索验证码是 STARLENS-2026。此文本由测试作者编写，不含私人数据。\n\n02\nhybrid.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0320\n\n混合检索。混合检索结合向量语义搜索和全文关键词搜索。seekdb 的 DBMS_HYBRID_SEARCH 在数据库内部融合两路候选，并使用 RRF 倒数排名融合排序。\n\n03\nrefresh.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0318\n\n索引刷新。数据写入完成不一定代表向量索引立即可见。增量导入后应刷新索引，并通过实际的索引检索确认新增内容能够查到。\n\n04\nlatency.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0310\n\n端到端延迟。端到端查询延迟从用户提交查询开始，到排序结果可以展示为止。它包括查询向量化、网络通信、数据库检索及页面更新。\n\n05\nfulltext.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0310\n\n全文检索。全文索引先分词，再建立词项到文档的倒排关系。中文 ngram 分词器按相邻字符生成词项。关键词匹配适合精确术语、产品名称和错误码。"
+}

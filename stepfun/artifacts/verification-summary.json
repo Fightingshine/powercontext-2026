@@ -1,0 +1,24 @@
+{
+  "unitTests": 8,
+  "realDatabaseIntegrationChecks": 10,
+  "browserPerformanceConfigurations": 5,
+  "browserMeasuredRounds": 15,
+  "browserMeasuredQueries": 180,
+  "actualWebGpuInference": true,
+  "actualWasmInference": true,
+  "automaticFallbackFaultInjectionPassed": true,
+  "actualDatabaseAndAppRestartPassed": true,
+  "actualFileInputTest": "in-app browser",
+  "chromeVersion": "156.0.8078.47",
+  "edgeTested": false,
+  "physicalGpuAbsentBrowserTested": false,
+  "noGpuSelectionUnitTested": true,
+  "pdfPages": 1,
+  "pushed": false,
+  "platformSubmitted": false,
+  "limits": [
+    "自动降级端到端使用 FP16 模型 HTTP 503 故障注入；物理无 GPU 选择分支仅单元测试。",
+    "24 文本 / 12 查询的开发集；不作为通用质量或正式成绩。",
+    "FP16 WebGPU 吞吐提高，但本轮端到端查询延迟退化。"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "stepfun-local-lens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "dev": "node scripts/prepare_ort.mjs && node --env-file-if-exists=.env server/index.mjs --dev",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "build": "node scripts/prepare_ort.mjs && tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "models": "python3 scripts/download_models.py",
+    "db:up": "python3 scripts/runtime.py up",
+    "db:stop": "python3 scripts/runtime.py stop"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "express": "5.1.0",
+    "seekdb": "1.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "6.4.5"
+  }
+}
