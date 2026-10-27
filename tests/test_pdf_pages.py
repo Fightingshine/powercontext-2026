@@ -17,14 +17,25 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import hashlib
 import io
+import zlib
 from pathlib import Path
 from typing import Never
 
 import pytest
 from pypdf import PdfWriter
-from pypdf.generic import ContentStream, DecodedStreamObject, DictionaryObject, NameObject, NumberObject
+from pypdf.generic import (
+    ArrayObject,
+    ContentStream,
+    DecodedStreamObject,
+    DictionaryObject,
+    EncodedStreamObject,
+    NameObject,
+    NumberObject,
+    StreamObject,
+)
 
 from powercontext.builtin.artifacts.memory import MemoryEntryInput
 from powercontext.builtin.persistence.sqlite import SQLiteConfig
@@ -102,6 +113,61 @@ def test_corrupt_later_page_fails_instead_of_returning_a_partial_document() -> N
     writer.pages[1][NameObject("/Contents")] = NumberObject(42)
     with pytest.raises(ValueError):
         parse_pdf_document(PDFDocumentInput(document_id="broken", content=_bytes(writer)))
+
+
+@pytest.mark.parametrize("encoding", ["broken", "truncated", "chained", "unknown", "form"])
+def test_invalid_encoded_later_page_fails_atomically(encoding: str) -> None:
+    writer = _writer(["First page is readable", "Second page has financial evidence"])
+    data = zlib.compress(b"BT /F1 12 Tf 36 720 Td (Financial evidence 456) Tj ET")
+    stream = EncodedStreamObject()
+    stream[NameObject("/Filter")] = NameObject("/FlateDecode")
+    if encoding == "unknown":
+        stream[NameObject("/Filter")] = NameObject("/UnknownDecode")
+        data = b"undecodable evidence"
+    elif encoding == "chained":
+        stream[NameObject("/Filter")] = ArrayObject([NameObject("/ASCII85Decode"), NameObject("/FlateDecode")])
+        data = base64.a85encode(b"not compressed data") + b"~>"
+    else:
+        data = data[:-3] if encoding == "truncated" else b"not compressed data"
+    # The base accessor stores deliberately encoded fixture bytes unchanged.
+    StreamObject.set_data(stream, data)
+    if encoding == "form":
+        stream[NameObject("/Type")] = NameObject("/XObject")
+        stream[NameObject("/Subtype")] = NameObject("/Form")
+        writer.pages[1][NameObject("/Resources")] = DictionaryObject({
+            NameObject("/XObject"): DictionaryObject({NameObject("/Fm"): writer._add_object(stream)})
+        })
+        page_stream = DecodedStreamObject()
+        page_stream.set_data(b"q /Fm Do Q")
+        writer.pages[1].replace_contents(ContentStream(page_stream, writer))
+    else:
+        writer.pages[1][NameObject("/Contents")] = writer._add_object(stream)
+    with pytest.raises(ValueError):
+        parse_pdf_document(PDFDocumentInput(document_id="encoded-invalid", content=_bytes(writer)))
+
+
+@pytest.mark.parametrize("chained", [False, True])
+def test_valid_encoded_empty_page_and_predictor_preserve_text(chained: bool) -> None:
+    writer = _writer(["Income statement\nRevenue 123", None])
+    contents = writer.pages[0].get_contents()
+    assert contents is not None
+    original = contents.get_data() + b"\n%" + b" " * 200000 + b"\n"
+    for index, data in enumerate((original, b"")):
+        stream = EncodedStreamObject()
+        stream[NameObject("/Filter")] = NameObject("/FlateDecode")
+        stream[NameObject("/DecodeParms")] = DictionaryObject({NameObject("/Predictor"): NumberObject(1)})
+        encoded = zlib.compress(data) + b"\n"
+        if chained:
+            encoded = base64.a85encode(encoded, adobe=False) + b"~>"
+            stream[NameObject("/Filter")] = ArrayObject([NameObject("/ASCII85Decode"), NameObject("/FlateDecode")])
+            stream[NameObject("/DecodeParms")] = ArrayObject([
+                DictionaryObject(),
+                DictionaryObject({NameObject("/Predictor"): NumberObject(1)}),
+            ])
+        StreamObject.set_data(stream, encoded)
+        writer.pages[index][NameObject("/Contents")] = writer._add_object(stream)
+    pages = parse_pdf_document(PDFDocumentInput(document_id="encoded-valid", content=_bytes(writer)))
+    assert len(pages) == 2 and "Revenue 123" in pages[0].text and pages[1].text == ""
 
 
 @pytest.mark.parametrize(
@@ -254,6 +320,11 @@ def test_report_owner_beats_other_companies_repeating_the_question(tmp_path: Pat
                 "NORTHSTAR_FINANCE_2024",
                 "Northstar Finance (NF)\nConsolidated Statements of Operations\nNet revenue 90\nOperating income 30",
             ),
+            (
+                "NORTHSTAR_FINANCE_2023",
+                "Northstar Finance (NF)\nConsolidated Statements of Operations\n"
+                + "Net revenue operating margin 99. " * 10,
+            ),
             ("OTHER_2024", "Northstar Finance net revenue in 2024 analysis. " * 20),
         )
         observations = [
@@ -282,6 +353,61 @@ def test_report_owner_beats_other_companies_repeating_the_question(tmp_path: Pat
             assert len(citations) == 1
             entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
             assert tuple(reference.source_id for reference in entry.sources) == (observations[0].name,)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("question", "limit", "expected_pages"),
+    [
+        ("What is Northstar Finance's net revenue for FY2024?", 1, {1}),
+        ("Is Northstar Finance a capital-intensive business in FY2024?", 3, {1, 2, 3}),
+    ],
+)
+def test_wrapped_statement_titles_and_capital_intensity_retain_numeric_pages(
+    tmp_path: Path, question: str, limit: int, expected_pages: set[int]
+) -> None:
+    async def scenario() -> None:
+        config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{tmp_path / 'statements.db'}"))
+        registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+        bodies: list[str | None] = [
+            "Northstar Finance\nCONSOLIDATED STATEMENTS OF\n OPERATIONS(in millions)\nNet sales 90\nTotal costs 60",
+            "Northstar Finance\nConsolidated Balance Sheets\nProperty plant equipment 45\nTotal assets 60",
+            "Northstar Finance\nConsolidated Statements of Cash Flows\nPurchases of equipment 12\nCash 20",
+            *[
+                f"Northstar Finance net revenue capital-intensive business commentary {index}. " * 8
+                for index in range(30)
+            ],
+        ]
+        pages = parse_pdf_document(
+            PDFDocumentInput(document_id="NORTHSTAR_FINANCE_2024", content=_bytes(_writer(bodies)))
+        )
+        observations = [project_source_for_transport(registry, await registry.resolve(page)) for page in pages]
+        async with open_builtin_runtime(config, candidate_pipeline=_EvidencePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Statements", summary="Reports", idempotency_key="statements")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in observations:
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            while (await memory.flush()).processed:
+                pass
+        async with open_builtin_runtime(config) as runtime:
+            citations = await search_pdf_pages(runtime.memory.for_scope(scope.scope_id), question, limit=limit)
+            actual = set()
+            locations = {
+                observation.name: page.page_number for observation, page in zip(observations, pages, strict=True)
+            }
+            for citation in citations:
+                entry = (
+                    await runtime.memory.for_scope(scope.scope_id).get(GetMemoryEntryRequest(citation=citation))
+                ).entry
+                actual.update(locations[reference.source_id] for reference in entry.sources)
+            assert actual == expected_pages
 
     asyncio.run(scenario())
 
