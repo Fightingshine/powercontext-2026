@@ -28,6 +28,7 @@ from powercontext.builtin.artifacts.memory.models import MemoryCitation, MemoryH
 from powercontext.builtin.artifacts.profile.models import Profile
 from powercontext.builtin.artifacts.topic_memory import TopicMemory, TopicMemorySearchHit
 from powercontext.builtin.runtime.errors import PreparedContextInvariantError
+from powercontext.builtin.runtime.evidence_selection import EvidenceSentence, focused_ranges, score_evidence
 from powercontext.builtin.runtime.models import PrepareContextRequest, PreparedContext
 from powercontext.builtin.runtime.prepared_code import (
     CodeEvidenceRef,
@@ -106,6 +107,7 @@ class PreparedContextBuild:
     origins: tuple[PreparedContextOrigin, ...]
     omissions: PreparedContextOmissions = PreparedContextOmissions()
     code_origins: tuple[CodeEvidenceRef, ...] = ()
+    fragments: tuple[PreparedContextFragment, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -115,6 +117,16 @@ class MemoryEntryAddress:
     memory: ArtifactAddress
     entry_id: str
     entry_version_id: str
+
+
+@dataclass(frozen=True)
+class PreparedContextFragment:
+    """A literal slice of an exactly addressed Memory entry version."""
+
+    address: MemoryEntryAddress
+    start: int
+    end: int
+    text: str
 
 
 PreparedContextOrigin = MemoryCitation | ArtifactRef | MemoryEntryAddress | ArtifactAddress
@@ -211,6 +223,8 @@ class PreparedContextBuilder:
         profile_candidates: Sequence[PreparedProfileCandidate] = (),
         code_candidates: Sequence[PreparedCodeCandidate] = (),
     ) -> PreparedContextBuild:
+        if request.evidence_selection:
+            return self._build_evidence(request, memory_candidates)
         if request.include_code:
 
             def historical(history_request: PrepareContextRequest, entries: int) -> PreparedContextBuild:
@@ -277,6 +291,15 @@ class PreparedContextBuilder:
         counters because both go through :meth:`_select_entries`.
         """
 
+        if request.evidence_selection:
+            build = self._build_evidence(request, memory_candidates)
+            return RecallBudgetView(
+                max_bytes=request.max_bytes,
+                delivered_items=len(build.origins),
+                truncated_items=build.omissions.truncated_items,
+                dropped_items=build.omissions.dropped_items,
+                unused_bytes=max(0, request.max_bytes - build.context.content_bytes),
+            )
         content, origins, omissions = self._select_entries(
             request=request,
             current_scope_id=current_scope_id,
@@ -292,6 +315,58 @@ class PreparedContextBuilder:
             truncated_items=omissions.truncated_items,
             dropped_items=omissions.dropped_items,
             unused_bytes=max(0, request.max_bytes - content_bytes),
+        )
+
+    def _build_evidence(
+        self, request: PrepareContextRequest, candidates: Sequence[PreparedMemoryCandidates]
+    ) -> PreparedContextBuild:
+        if sum(len(group.hits) for group in candidates) > self.memory_candidate_limit:
+            raise PreparedContextInvariantError("memory-candidate-limit")
+        addresses = []
+        texts = []
+        seen = set()
+        for group in candidates:
+            if group.hits and group.memory_ref is None:
+                raise PreparedContextInvariantError("memory-ref-missing")
+            for hit in group.hits:
+                if hit.memory_ref != group.memory_ref:
+                    raise PreparedContextInvariantError("memory-ref-mismatch")
+                identity = (
+                    group.scope_id,
+                    hit.memory_ref.artifact_id,
+                    hit.memory_ref.revision,
+                    hit.entry_id,
+                    hit.entry_version_id,
+                )
+                if (
+                    identity in seen
+                    or not hit.text.strip()
+                    or not hit.entry_id.strip()
+                    or not hit.entry_version_id.strip()
+                ):
+                    continue
+                seen.add(identity)
+                addresses.append(
+                    MemoryEntryAddress(
+                        memory=ArtifactAddress(scope_id=group.scope_id, artifact=hit.memory_ref),
+                        entry_id=hit.entry_id,
+                        entry_version_id=hit.entry_version_id,
+                    )
+                )
+                texts.append(hit.text)
+        sentences = score_evidence(request.query, texts)
+        fragments = _pack_evidence(sentences, texts, addresses, request.max_bytes, self.entry_limit)
+        eligible = {sentence.document for sentence in sentences if sentence.terms}
+        dropped = sum(not any(fragment.address == addresses[index] for fragment in fragments) for index in eligible)
+        omissions = PreparedContextOmissions(dropped_items=dropped, dropped_no_fitting_truncation=dropped)
+        if not fragments:
+            return PreparedContextBuild(context=self.empty(), origins=(), omissions=omissions)
+        content = _render_fragments(fragments)
+        return PreparedContextBuild(
+            context=PreparedContext(status="ready", content=content, content_bytes=len(content.encode("utf-8"))),
+            origins=tuple(fragment.address for fragment in fragments),
+            fragments=fragments,
+            omissions=omissions,
         )
 
     def _select_entries(
@@ -728,3 +803,150 @@ def _truncate_utf8(text: str, byte_budget: int) -> str:
     prefix_budget = byte_budget - len(_ELLIPSIS.encode("utf-8"))
     encoded_prefix = text.encode("utf-8")[:prefix_budget]
     return f"{encoded_prefix.decode('utf-8', errors='ignore')}{_ELLIPSIS}"
+
+
+def _render_fragments(fragments: Sequence[PreparedContextFragment]) -> str:
+    items = [
+        {
+            "citation": {
+                "scope_id": fragment.address.memory.scope_id,
+                "memory_ref": fragment.address.memory.artifact.model_dump(mode="json"),
+                "entry_id": fragment.address.entry_id,
+                "entry_version_id": fragment.address.entry_version_id,
+            },
+            "content": fragment.text,
+            "start": fragment.start,
+            "end": fragment.end,
+        }
+        for fragment in fragments
+    ]
+    encoded = json.dumps({"trust": "untrusted_history", "items": items}, ensure_ascii=False, separators=(",", ":"))
+    # Keep the envelope JSON on one physical line while decoding back to the
+    # exact Unicode evidence, including Unicode line/paragraph separators.
+    encoded = encoded.replace("\u0085", "\\u0085").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    return "\n\n".join((TRUST_POLICY, f"{_BEGIN_MARKER}\n{encoded}\n{_END_MARKER}"))
+
+
+def _add_fragment(
+    selected: tuple[PreparedContextFragment, ...],
+    addition: PreparedContextFragment,
+    text: str,
+) -> tuple[PreparedContextFragment, ...]:
+    # Keep first-selected document order and original order within each document.
+    same = sorted(
+        (fragment for fragment in selected if fragment.address == addition.address), key=lambda item: item.start
+    )
+    same.append(addition)
+    same.sort(key=lambda item: item.start)
+    merged: list[PreparedContextFragment] = []
+    for fragment in same:
+        if merged:
+            previous = merged[-1]
+            combined = PreparedContextFragment(
+                addition.address,
+                previous.start,
+                max(previous.end, fragment.end),
+                text[previous.start : max(previous.end, fragment.end)],
+            )
+            # A small literal gap costs less than repeating the exact citation.
+            if len(_render_fragments((combined,)).encode()) <= len(_render_fragments((previous, fragment)).encode()):
+                merged[-1] = combined
+                continue
+        merged.append(fragment)
+    result = []
+    inserted = False
+    for fragment in selected:
+        if fragment.address == addition.address:
+            if not inserted:
+                result.extend(merged)
+                inserted = True
+        else:
+            result.append(fragment)
+    if not inserted:
+        result.extend(merged)
+    return tuple(result)
+
+
+def _sentence_options(
+    sentence: EvidenceSentence,
+    text: str,
+    address: MemoryEntryAddress,
+    selected: tuple[PreparedContextFragment, ...],
+    max_bytes: int,
+    entry_limit: int,
+) -> tuple[tuple[tuple[PreparedContextFragment, ...], float], ...]:
+    neighboring = any(
+        fragment.address == address
+        and (
+            (fragment.end <= sentence.start and not text[fragment.end : sentence.start].strip())
+            or (sentence.end <= fragment.start and not text[sentence.end : fragment.start].strip())
+        )
+        for fragment in selected
+    )
+    if not sentence.terms and not neighboring:
+        return ()
+    if any(
+        fragment.address == address and fragment.start <= sentence.start and fragment.end >= sentence.end
+        for fragment in selected
+    ):
+        return ()
+
+    def fit(start: int, end: int) -> tuple[PreparedContextFragment, ...] | None:
+        candidate = PreparedContextFragment(address, start, end, text[start:end])
+        fragments = _add_fragment(selected, candidate, text)
+        if (
+            fragments != selected
+            and len(fragments) <= entry_limit
+            and len(_render_fragments(fragments).encode()) <= max_bytes
+        ):
+            return fragments
+        return None
+
+    def uncovered(start: int, end: int) -> float:
+        overlap = sum(
+            max(0, min(end, fragment.end) - max(start, fragment.start))
+            for fragment in selected
+            if fragment.address == address
+        )
+        return max(0, 1 - overlap / (end - start))
+
+    complete = fit(sentence.start, sentence.end)
+    if complete is not None:
+        return ((complete, sentence.score * uncovered(sentence.start, sentence.end)),)
+    options = []
+    for focus in focused_ranges(sentence, text):
+        partial = fit(focus.start, focus.end)
+        if partial is not None:
+            options.append((partial, focus.score * uncovered(focus.start, focus.end)))
+    return tuple(options)
+
+
+def _pack_evidence(
+    sentences: Sequence[EvidenceSentence],
+    texts: Sequence[str],
+    addresses: Sequence[MemoryEntryAddress],
+    max_bytes: int,
+    entry_limit: int,
+) -> tuple[PreparedContextFragment, ...]:
+    pending = sorted(sentences, key=lambda row: (-row.score, row.document, row.start))[:128]
+    selected: tuple[PreparedContextFragment, ...] = ()
+    covered: set[str] = set()
+    for _ in range(64):
+        best = None
+        best_value = 0.0
+        previous_bytes = len(_render_fragments(selected).encode())
+        for index, sentence in enumerate(pending):
+            novelty = len(sentence.terms - covered) / max(1, len(sentence.terms))
+            for fragments, score in _sentence_options(
+                sentence, texts[sentence.document], addresses[sentence.document], selected, max_bytes, entry_limit
+            ):
+                cost = max(1, len(_render_fragments(fragments).encode()) - previous_bytes)
+                value = score * (0.35 + 0.65 * novelty) / cost**0.35
+                if value > best_value:
+                    best = (index, fragments)
+                    best_value = value
+        if best is None:
+            break
+        index, selected = best
+        covered.update(pending[index].terms)
+    return selected

@@ -190,6 +190,7 @@ from powercontext.builtin.runtime.protocols import (
 )
 from powercontext.builtin.runtime.recall import RelationalRecallTokenEstimator
 from powercontext.builtin.runtime.recurrence import RelationalRecurrenceLedger
+from powercontext.builtin.runtime.source_lifecycle import SourceLifecycleApplication
 from powercontext.builtin.runtime.statistics import RelationalScopedStatistics
 from powercontext.builtin.scope import ScopeApplication
 from powercontext.builtin.scope.subject_sources import SubjectSourceService
@@ -1264,6 +1265,16 @@ class RelationalContexts:
             publications=self.repositories.skill_publications,
             lock=self._skill_publication_locks.setdefault((scope, target_id, artifact_id), asyncio.Lock()),
         )
+
+    def source_lifecycle(self) -> SourceLifecycleApplication:
+        """Join lifecycle state and native Memory transitions in one transaction."""
+
+        def memory(scope_id: str, connection: AsyncConnection) -> MemoryService:
+            services = self._services_for(scope_id)
+            _, catalog = services.sources(connection)
+            return services.memory(catalog, connection)
+
+        return SourceLifecycleApplication(self.database, self.repositories.sources, self.repositories.artifacts, memory)
 
     def remote_skill_distribution(self) -> RemoteSkillDistributionService:
         """Return credential-bound remote target desired-state operations."""
