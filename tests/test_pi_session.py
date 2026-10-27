@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import pytest
@@ -50,11 +51,11 @@ from powercontext.sources.pi_session import (
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
 
 
-def _message(event_id: str, parent: str | None, text: str) -> dict:
+def _message(event_id: str, parent: str | None, text: str) -> dict[str, object]:
     return {"type": "message", "id": event_id, "parentId": parent, "message": {"role": "user", "content": text}}
 
 
-def _archive(records: list[dict], session_id: str = "session") -> bytes:
+def _archive(records: Sequence[Mapping[str, object]], session_id: str = "session") -> bytes:
     header = {"type": "session", "version": 3, "id": session_id}
     return ("\n".join(json.dumps(row, ensure_ascii=False) for row in [header, *records]) + "\n").encode()
 
@@ -94,6 +95,7 @@ class _RuntimeBridge:
 async def _run(path: Path, *, leaf: str | None = None, failure: str | None = None):
     config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{path.parent / 'pi.db'}"))
     async with open_builtin_runtime(config) as runtime:
+        assert runtime.scopes is not None
         scope = await runtime.scopes.create(ScopeDraft(title="Pi", summary="Pi archive", idempotency_key="pi-import"))
         binding = ConnectorBinding(
             scope_id=scope.scope_id,
@@ -113,7 +115,9 @@ def test_unicode_line_separators_are_preserved_inside_visible_text() -> None:
     text = "first\u2028second\u2029third\u0085fourth"
     events = parse_pi_session(PiSessionInput(content=_archive([_message("root", None, text)])))
     assert events[0].content == f"user: {text}"
-    assert events[0].record["message"]["content"] == text
+    message = events[0].record["message"]
+    assert isinstance(message, dict)
+    assert message["content"] == text
 
 
 def test_tool_arguments_are_canonical_and_hidden_only_messages_are_skipped() -> None:
