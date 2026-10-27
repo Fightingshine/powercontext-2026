@@ -63,6 +63,7 @@ def test_prepare_incremental_supports_ordinary_empty_results():
 
     async def scenario():
         async with open_builtin_runtime(BuiltinConfig()) as runtime:
+            assert runtime.scopes is not None
             scope = await runtime.scopes.create(
                 ScopeDraft(title="Empty", summary="Empty context", idempotency_key="empty-pack")
             )
@@ -86,6 +87,7 @@ def test_incremental_prepare_preserves_scope_authorization(use_base):
 
     async def scenario():
         async with open_builtin_runtime(BuiltinConfig()) as runtime:
+            assert runtime.scopes is not None
             shared = await runtime.scopes.create(
                 ScopeDraft(title="Shared", summary="Referenced scope", idempotency_key="pack-shared")
             )

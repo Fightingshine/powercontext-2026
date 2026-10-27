@@ -45,7 +45,7 @@ class _Embedding:
 
 @pytest.mark.asyncio
 async def test_native_hybrid_filters_before_channel_limits(tmp_path) -> None:
-    statements: list[tuple[str, object]] = []
+    statements: list[tuple[str, tuple[object, ...] | dict[str, object]]] = []
 
     def record(_connection, _cursor, statement, parameters, _context, _executemany) -> None:
         if "UNION ALL" in statement and "pc_memory_vector_entries" in statement:

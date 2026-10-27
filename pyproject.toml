@@ -140,6 +140,7 @@ dev = [
     "langgraph>=1.2,<2",
     "langchain-core>=1,<2",
     "pytest>=9.0.2",
+    "pytest-asyncio==1.4.0",
     "time-machine==3.5.0",
     "pytest-cov>=7,<8",
     "pyyaml>=6,<7",
@@ -212,6 +213,7 @@ include = ["tests/**"]
 missing-override-decorator = "ignore"
 
 [tool.pytest.ini_options]
+asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["integrations/pydantic-ai/src", "scripts"]
 markers = [

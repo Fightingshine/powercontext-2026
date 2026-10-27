@@ -1,8 +1,23 @@
+# Copyright (c) 2026 OceanBase.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """Native persistence, failure recovery and strict lifecycle input boundaries."""
 
 from __future__ import annotations
 
 import sqlite3
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -28,11 +43,19 @@ from powercontext.sources import SourceRef
 
 
 def event(node_id="left", *, sequence=1, available=False, **changes):
-    values = {"node_id": node_id, "revision": 3, "sequence": sequence, "available": available, "reason": "controlled"}
+    values: dict[str, Any] = {
+        "node_id": node_id,
+        "revision": 3,
+        "sequence": sequence,
+        "available": available,
+        "reason": "controlled",
+    }
     return SourceLifecycleEvent(**(values | changes))
 
 
 async def seed(runtime, name="graph"):
+    assert runtime.scopes is not None
+    assert runtime.lifecycle is not None
     sid = (await runtime.scopes.create(ScopeDraft(title=name, summary=name, idempotency_key=name))).scope_id
     service = runtime.lifecycle.for_scope(sid)
     refs = {}
@@ -48,6 +71,7 @@ async def seed(runtime, name="graph"):
         result = await runtime.memory.for_scope(sid).remember(
             RememberMemoryRequest(entries=(MemoryEntryInput(kind="fact", text=f"{node} precise evidence"),))
         )
+        assert result.entry is not None
         refs[node] = result.entry.citation
         await service.register_memory(node, refs[node], parents=parents, policy=policy)
     for node, parent in (("topicboth", "both"), ("topiceither", "either")):
@@ -65,6 +89,7 @@ async def test_native_write_failure_rolls_back_and_same_event_recovers_after_res
     async with open_builtin_runtime(config) as runtime:
         sid, service, refs = await seed(runtime)
         before = (await runtime.memory.for_scope(sid).list()).memory_ref
+        assert before is not None
         # This fires after the native Memory commit starts replacing projections.
         with sqlite3.connect(database) as connection:
             connection.execute(
@@ -80,14 +105,18 @@ async def test_native_write_failure_rolls_back_and_same_event_recovers_after_res
     with sqlite3.connect(database) as connection:
         connection.execute("DROP TRIGGER interrupt_lifecycle")
     async with open_builtin_runtime(config) as runtime:
+        assert runtime.lifecycle is not None
         service = runtime.lifecycle.for_scope(sid)
         assert await service.apply(event()) == ["either", "right", "topiceither"]
         current = (await runtime.memory.for_scope(sid).list()).memory_ref
+        assert current is not None
         assert current.revision == before.revision + 1
         assert await service.apply(event()) == ["either", "right", "topiceither"]
         assert (await runtime.memory.for_scope(sid).list()).memory_ref == current
         rejected = await runtime.topic_memory.for_scope(sid).search(SearchTopicMemoryRequest(query="topicboth"))
         assert not rejected.hits
+        assert rejected.admission is not None
+        assert rejected.admission.rejected is not None
         assert rejected.admission.rejected >= 1
         with pytest.raises(SourceLifecycleError):
             await service.apply(event(reason="conflicting reason"))
@@ -122,6 +151,7 @@ async def test_same_node_names_are_isolated_and_registration_replay_preserves_wi
             await service.resolve("both", purpose="generation")
         assert await untouched.resolve("both", purpose="generation") == right_refs["both"]
     async with open_builtin_runtime(config) as runtime:
+        assert runtime.lifecycle is not None
         assert len((await runtime.memory.for_scope(left).list()).entries) == 1
         assert len((await runtime.memory.for_scope(right).list()).entries) == 3
         assert await runtime.lifecycle.for_scope(right).resolve("left", purpose="generation") == right_refs["left"]
@@ -184,11 +214,13 @@ async def test_long_unicode_id_reason_and_large_sequence_are_preserved(tmp_path)
         created = await runtime.memory.for_scope(sid).remember(
             RememberMemoryRequest(entries=(MemoryEntryInput(kind="fact", text="Unicode supported evidence"),))
         )
+        assert created.entry is not None
         await service.register_memory("unicode-child", created.entry.citation, parents=(node_id,), policy="all")
         await service.apply(change)
         with pytest.raises(SourceLifecycleError):
             await service.resolve("unicode-child", purpose="generation")
     async with open_builtin_runtime(config) as runtime:
+        assert runtime.lifecycle is not None
         service = runtime.lifecycle.for_scope(sid)
         before = (await runtime.memory.for_scope(sid).list()).memory_ref
         await service.apply(change)
