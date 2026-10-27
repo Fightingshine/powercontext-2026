@@ -246,15 +246,21 @@ _PROBE_TOPIC_VECTOR_SQL = (
 _PROBE_CHUNK_VECTOR_SQL = (
     "SELECT rowid FROM pc_topic_memory_chunk_vec WHERE scope_id = ? AND embedding MATCH ? AND k = 1"
 )
+# Drive native distance evaluation from eligible metadata identities. sqlite-vec
+# can apply rowid filters after its KNN budget on supported older SQLite builds.
+# CROSS JOIN keeps the metadata scope/profile filter before vector row lookups.
 _TOPIC_VECTOR_SEARCH_SQL = text(
     """
     WITH nearest AS (
-        SELECT rowid, distance FROM pc_topic_memory_topic_vec
-        WHERE scope_id = :scope_id AND embedding MATCH :query_vector AND k = :neighbor_limit
-          AND rowid IN (
-              SELECT vector_id FROM pc_topic_memory_vector_topics
-              WHERE scope_id = :scope_id AND profile_fingerprint = :profile_fingerprint
-          )
+        SELECT eligible.vector_id AS rowid,
+               vec_distance_L2(embeddings.embedding, :query_vector) AS distance
+        FROM pc_topic_memory_vector_topics AS eligible
+        CROSS JOIN pc_topic_memory_topic_vec AS embeddings ON embeddings.rowid = eligible.vector_id
+        WHERE eligible.scope_id = :scope_id
+          AND eligible.profile_fingerprint = :profile_fingerprint
+          AND embeddings.scope_id = :scope_id
+        ORDER BY distance, eligible.vector_id
+        LIMIT :neighbor_limit
     )
     SELECT a.artifact_id, a.revision, a.title, a.summary, nearest.distance
     FROM nearest
@@ -269,12 +275,15 @@ _TOPIC_VECTOR_SEARCH_SQL = text(
 _CHUNK_VECTOR_SEARCH_SQL = text(
     """
     WITH nearest AS (
-        SELECT rowid, distance FROM pc_topic_memory_chunk_vec
-        WHERE scope_id = :scope_id AND embedding MATCH :query_vector AND k = :neighbor_limit
-          AND rowid IN (
-              SELECT vector_id FROM pc_topic_memory_vector_chunks
-              WHERE scope_id = :scope_id AND profile_fingerprint = :profile_fingerprint
-          )
+        SELECT eligible.vector_id AS rowid,
+               vec_distance_L2(embeddings.embedding, :query_vector) AS distance
+        FROM pc_topic_memory_vector_chunks AS eligible
+        CROSS JOIN pc_topic_memory_chunk_vec AS embeddings ON embeddings.rowid = eligible.vector_id
+        WHERE eligible.scope_id = :scope_id
+          AND eligible.profile_fingerprint = :profile_fingerprint
+          AND embeddings.scope_id = :scope_id
+        ORDER BY distance, eligible.vector_id
+        LIMIT :neighbor_limit
     ), ranked AS (
         SELECT a.artifact_id, a.revision, a.title, a.summary,
                c.chunk_ordinal, c.start_offset, c.chunk_text, nearest.distance,

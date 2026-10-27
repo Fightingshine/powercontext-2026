@@ -1,0 +1,45 @@
+name: Competition
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: competition-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify frozen baseline and competition assets
+        run: |
+          git merge-base --is-ancestor 9db1753434162c0aa7c9f1189a1722e617880a52 HEAD
+          git diff --exit-code dab240063bfcfa7917898dc44da4baadb3747bd0 HEAD -- competition/
+
+      - name: Build the official self-test environment
+        run: docker compose -f competition/compose.yaml build selftest
+
+      - name: Run all ten official public task suites
+        run: >-
+          docker compose -f competition/compose.yaml run --rm selftest
+          make -C /selftest test PYTHON=python PRODUCT=/candidate
+
+      - name: Run native hybrid tag-filter regression
+        run: >-
+          docker compose -f competition/compose.yaml run --rm
+          -e POWERCONTEXT_TEST_NATIVE_SEEKDB=1
+          -v "${{ github.workspace }}/tests/builtin/persistence/test_seekdb_memory_index.py:/tmp/test_native_hybrid_regression.py:ro"
+          selftest python -m pytest -q -c /selftest/pytest.ini --confcutdir=/selftest
+          /tmp/test_native_hybrid_regression.py
