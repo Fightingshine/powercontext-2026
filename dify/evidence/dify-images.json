@@ -1,0 +1,146 @@
+[
+  {
+    "ID": "sha256:d2482869a6b838d3b4c9cad0c8085c06277909482771eb525d298fc3a7d07927",
+    "ContainerName": "oceanbase2026-dify-init_permissions-1",
+    "Repository": "busybox",
+    "Tag": "latest",
+    "Platform": "linux/arm64/v8",
+    "Size": 4170774,
+    "Created": "2026-05-13T02:21:49Z"
+  },
+  {
+    "ID": "sha256:2e9deb274921dfd1ef4cfec79c88149764ab1e634ba960622d658587a2f1ea06",
+    "ContainerName": "oceanbase2026-dify-local_sandbox-1",
+    "Repository": "langgenius/dify-agent-local-sandbox",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 566902920,
+    "Created": "2026-10-23T03:15:04.52766768Z"
+  },
+  {
+    "ID": "sha256:f49c57d208193ab0d5468e8daedf2eb48d78b3a842bd1d9f8849db13d566b024",
+    "ContainerName": "oceanbase2026-dify-ssrf_proxy-1",
+    "Repository": "ubuntu/squid",
+    "Tag": "latest",
+    "Platform": "linux/amd64",
+    "Size": 205472662,
+    "Created": "2025-11-24T13:31:32.492524638Z"
+  },
+  {
+    "ID": "sha256:aad6289ca337b3ce76896f2e7e61480490152886c7828120371fb28e6b779e1d",
+    "ContainerName": "oceanbase2026-dify-db_postgres-1",
+    "Repository": "postgres",
+    "Tag": "15-alpine",
+    "Platform": "linux/amd64",
+    "Size": 292084759,
+    "Created": "2026-08-13T19:19:07.097478906Z"
+  },
+  {
+    "ID": "sha256:3ac7eb448994ae2a96090259d271707be4489d12ad7d5d236c89a619f7b4b23f",
+    "ContainerName": "oceanbase2026-dify-sandbox-1",
+    "Repository": "langgenius/dify-sandbox",
+    "Tag": "0.2.15",
+    "Platform": "linux/arm64",
+    "Size": 639485179,
+    "Created": "2026-04-27T02:04:35.70423544Z"
+  },
+  {
+    "ID": "sha256:b67a1850529b5778e9a0ac8deae0545fba62d16b133ffabf83de998d3782cfa8",
+    "ContainerName": "oceanbase2026-dify-plugin_daemon-1",
+    "Repository": "langgenius/dify-plugin-daemon",
+    "Tag": "0.6.10-local",
+    "Platform": "linux/arm64",
+    "Size": 1549751926,
+    "Created": "2026-08-07T05:55:12.337536824Z"
+  },
+  {
+    "ID": "sha256:3fa011d6fd018bf502deaa53387025d8425261e2afdfd33b64e12019f03c902a",
+    "ContainerName": "oceanbase2026-dify-api_websocket-1",
+    "Repository": "langgenius/dify-api",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 2841670928,
+    "Created": "2026-10-23T05:12:56.838041166Z"
+  },
+  {
+    "ID": "sha256:5f52b9aca7a79750b184f925afb376987f3101fe60b32356c19754bf504d1336",
+    "ContainerName": "oceanbase2026-dify-nginx-1",
+    "Repository": "nginx",
+    "Tag": "latest",
+    "Platform": "linux/amd64",
+    "Size": 170059427,
+    "Created": "2026-09-02T21:04:32.341062318Z"
+  },
+  {
+    "ID": "sha256:7826fae0be79e6d9060500d5ae748cdde789439441eadbf0db21dc458ca367e4",
+    "ContainerName": "oceanbase2026-dify-web-1",
+    "Repository": "langgenius/dify-web",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 638471590,
+    "Created": "2026-10-23T05:17:05.829375309Z"
+  },
+  {
+    "ID": "sha256:3fa011d6fd018bf502deaa53387025d8425261e2afdfd33b64e12019f03c902a",
+    "ContainerName": "oceanbase2026-dify-api-1",
+    "Repository": "langgenius/dify-api",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 2841670928,
+    "Created": "2026-10-23T05:12:56.838041166Z"
+  },
+  {
+    "ID": "sha256:3fa011d6fd018bf502deaa53387025d8425261e2afdfd33b64e12019f03c902a",
+    "ContainerName": "oceanbase2026-dify-worker-1",
+    "Repository": "langgenius/dify-api",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 2841670928,
+    "Created": "2026-10-23T05:12:56.838041166Z"
+  },
+  {
+    "ID": "sha256:230747c6e7997406741497c085ccbfd1bdddff5c9c478f1ad4c3d7bfbc5caedd",
+    "ContainerName": "oceanbase2026-dify-redis-1",
+    "Repository": "redis",
+    "Tag": "6-alpine",
+    "Platform": "linux/amd64",
+    "Size": 27855811,
+    "Created": "2026-08-18T16:58:05.660794029Z"
+  },
+  {
+    "ID": "sha256:f49c57d208193ab0d5468e8daedf2eb48d78b3a842bd1d9f8849db13d566b024",
+    "ContainerName": "oceanbase2026-dify-agent_ssrf_proxy-1",
+    "Repository": "ubuntu/squid",
+    "Tag": "latest",
+    "Platform": "linux/amd64",
+    "Size": 205472662,
+    "Created": "2025-11-24T13:31:32.492524638Z"
+  },
+  {
+    "ID": "sha256:2dbfde49c067cafff2a69e7019423181adca6328b94f197ac93fbb01a96a3a9d",
+    "ContainerName": "oceanbase2026-dify-pgvector-1",
+    "Repository": "pgvector/pgvector",
+    "Tag": "pg16",
+    "Platform": "linux/arm64",
+    "Size": 459180111,
+    "Created": "2026-08-13T21:25:06.877289053Z"
+  },
+  {
+    "ID": "sha256:3fa011d6fd018bf502deaa53387025d8425261e2afdfd33b64e12019f03c902a",
+    "ContainerName": "oceanbase2026-dify-worker_beat-1",
+    "Repository": "langgenius/dify-api",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 2841670928,
+    "Created": "2026-10-23T05:12:56.838041166Z"
+  },
+  {
+    "ID": "sha256:45d23d48cfa5dd5582319eceeadb38f36ed2b5caddf64fe32aebd5282e2f8f40",
+    "ContainerName": "oceanbase2026-dify-agent_backend-1",
+    "Repository": "langgenius/dify-agent-backend",
+    "Tag": "1.18.0",
+    "Platform": "linux/arm64",
+    "Size": 1117584625,
+    "Created": "2026-10-23T05:14:54.699104221Z"
+  }
+]

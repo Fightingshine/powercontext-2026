@@ -1,0 +1,19 @@
+{
+  "id": "echo-2317-v1",
+  "title": "回声档案：23:17",
+  "opening": "23:08，海岬博物馆。九分钟后，潮汐钟的核心藏品将被运走，警报才会响起。你的旧怀表能让时间回到此刻；身体回到门厅，记下的事实却会留下。你只有调查得到的证据，没有预知答案的特权。",
+  "minutes": 9,
+  "rooms": {"hall": "门厅", "gallery": "展厅", "archive": "档案室", "workshop": "机房"},
+  "people": {"lin": {"name": "林岚", "room": "hall"}, "su": {"name": "苏青", "room": "gallery"}, "zhou": {"name": "周航", "room": "workshop"}},
+  "evidence": [
+    {"id": "cabinet", "label": "展柜", "room": "gallery", "cost": 2, "requires": "", "text": "展柜的检修屏记录：封锁不会因照明断电解除，只有管理员卡能取消封锁。当前有效管理员卡仅由策展人苏青保管。"},
+    {"id": "camera", "label": "监控", "room": "gallery", "cost": 2, "requires": "", "text": "门口监控显示，周航把工具包留在机房后独自进入检修通道；这段画面没有记录展柜是否被打开，不能单凭它确定责任人。"},
+    {"id": "roster", "label": "值班表", "room": "hall", "cost": 2, "requires": "", "text": "值班表显示林岚守门、周航维护照明，苏青负责藏品出入库授权。职责分工只是线索，不能单独证明谁转移了藏品。"},
+    {"id": "transfer", "label": "调拨单", "room": "archive", "cost": 2, "requires": "access_code", "text": "档案室原始调拨单：苏青签发了23:17的藏品转移指令，接收方为空白，馆方批准栏为空白。单据编号与潮汐钟展柜一致。"},
+    {"id": "power_log", "label": "供电日志", "room": "workshop", "cost": 2, "requires": "", "text": "供电日志记录：23:17只会切断展厅照明，展柜锁由独立电路供电。所谓“停电导致展柜自动打开”的解释不成立。"},
+    {"id": "access_code", "label": "林岚的口令", "room": "hall", "cost": 1, "requires": "", "text": "林岚告诉你档案室的查阅口令是“潮落见石”。他要求你查原始调拨单，而不是仅凭谁看起来可疑就下结论。"},
+    {"id": "su_statement", "label": "苏青的陈述", "room": "gallery", "cost": 1, "requires": "", "text": "苏青声称：展厅一停电，展柜会自动解除封锁。这只是她的陈述，需要与设备和供电记录核对。"},
+    {"id": "zhou_statement", "label": "周航的陈述", "room": "workshop", "cost": 1, "requires": "", "text": "周航说他只负责展厅照明，展柜使用独立供电；他说档案室里可能有调拨记录。这是查证方向，不是免除嫌疑的证明。"}
+  ],
+  "solution": {"suspect": "su", "required": ["cabinet", "transfer", "power_log"], "ending": "你把管理员卡权限、未经批准的调拨单和独立供电日志放在一起。苏青无法再把转移解释为停电事故。林岚按证据中止了23:17的调拨，潮汐钟留在馆内。怀表终于向前走了一秒。"}
+}

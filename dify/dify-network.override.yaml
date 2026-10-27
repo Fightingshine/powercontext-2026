@@ -1,0 +1,23 @@
+services:
+  plugin_daemon:
+    ports: !override
+      - "127.0.0.1:8753:5003"
+  api:
+    networks:
+      - default
+      - ssrf_proxy_network
+      - echo_archive
+  worker:
+    networks:
+      - default
+      - ssrf_proxy_network
+      - echo_archive
+  ssrf_proxy:
+    networks:
+      - default
+      - ssrf_proxy_network
+      - echo_archive
+networks:
+  echo_archive:
+    external: true
+    name: oceanbase2026-echo

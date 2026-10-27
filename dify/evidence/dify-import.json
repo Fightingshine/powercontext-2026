@@ -1,0 +1,10 @@
+{
+  "dify_version": "1.18.0",
+  "app_id": "06c93023-6715-4701-9f7f-c64de2d950f5",
+  "import_status": "completed",
+  "publish_result": "success",
+  "local_play_url": "http://localhost:8780/chat/tM1ytS3ge3Fi7eOr",
+  "plugins": [],
+  "model": "Ollama/qwen3:0.6b",
+  "model_call_node": "HTTP Request"
+}

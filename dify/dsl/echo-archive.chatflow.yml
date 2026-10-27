@@ -1,0 +1,441 @@
+kind: app
+version: 0.7.0
+dependencies: []
+app:
+  name: 回声档案：23:17
+  description: 一场九分钟的雨夜调查。时间可以重来，亲自查到的事实会留下。Dify 编排行动与AI叙事，seekdb保存真实进度和证据。
+  mode: advanced-chat
+  icon: 🕰️
+  icon_background: '#E8E4DA'
+  use_icon_as_answer_icon: false
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - id: 81de42c0-e56f-5152-98bf-699afcdfb073
+    name: ECHO_API_URL
+    value: http://echo-api:8787
+    value_type: string
+    selector:
+    - env
+    - ECHO_API_URL
+    description: ''
+  - id: 12c78a53-0609-5f3a-bc1e-f66170d53570
+    name: ECHO_API_TOKEN
+    value: ''
+    value_type: secret
+    selector:
+    - env
+    - ECHO_API_TOKEN
+    description: ''
+  - id: fa83591a-ce9d-5464-834e-acad29241204
+    name: OLLAMA_URL
+    value: http://host.docker.internal:11434
+    value_type: string
+    selector:
+    - env
+    - OLLAMA_URL
+    description: ''
+  - id: ba321404-0afd-5199-9090-33264780093a
+    name: OLLAMA_MODEL
+    value: qwen3:0.6b
+    value_type: string
+    selector:
+    - env
+    - OLLAMA_MODEL
+    description: ''
+  features:
+    opening_statement: '23:08。海岬博物馆的雨夜，距离警报还有九分钟。
+
+
+      调查会消耗时间，怀表允许回溯，亲自查到的事实会留在笔记里。每次输入一条行动；你也可以随时查看地图、笔记或请求提示。
+
+
+      输入“开始”，建立你的调查档案。'
+    suggested_questions:
+    - 开始
+    - 帮助
+    - 地图
+    suggested_questions_after_answer:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    text_to_speech:
+      enabled: false
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    file_upload:
+      enabled: false
+  graph:
+    nodes:
+    - id: start
+      type: custom
+      position:
+        x: 0
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: 开始调查
+        desc: ''
+        variables:
+        - variable: archive_slot
+          label: 档案代号（同一玩家同代号可续玩）
+          type: text-input
+          required: false
+          max_length: 40
+          default: default
+          options: []
+    - id: command
+      type: custom
+      position:
+        x: 310
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: code
+        title: 理解行动与安全编码
+        desc: ''
+        code_language: python3
+        code: "\"\"\"Source embedded into Dify's input-processing Code node.\"\"\"\
+          \nimport json\nimport re\n\n\ndef main(query: str, user_id: str, request_id:\
+          \ str, slot: str = \"default\") -> dict:\n    text = query.strip().strip(\"\
+          。！？!?，,\")\n    text = re.sub(r\"^(?:我想要|我想|我要|请先|请|先)\", \"\", text).strip()\n\
+          \    rooms = {\"门厅\": \"hall\", \"大厅\": \"hall\", \"展厅\": \"gallery\", \"\
+          档案室\": \"archive\", \"机房\": \"workshop\"}\n    objects = {\"展柜\": \"cabinet\"\
+          , \"监控\": \"camera\", \"值班表\": \"roster\", \"调拨单\": \"transfer\", \"供电日志\"\
+          : \"power_log\"}\n    people = {\"林岚\": \"lin\", \"苏青\": \"su\", \"周航\"\
+          : \"zhou\"}\n    simple = {\"开始\": \"look\", \"开始调查\": \"look\", \"查看\"\
+          : \"look\", \"现场\": \"look\", \"笔记\": \"notes\", \"证据\": \"notes\",\n  \
+          \            \"地图\": \"map\", \"帮助\": \"help\", \"提示\": \"hint\", \"回溯\"\
+          : \"rewind\", \"时间回溯\": \"rewind\", \"重新开局\": \"restart\"}\n    action,\
+          \ target = simple.get(text, \"unknown\"), \"\"\n    for prefixes, candidates,\
+          \ kind in [((\"前往\", \"去\", \"进入\"), rooms, \"move\"),\n               \
+          \                         ((\"调查\", \"查看\", \"检查\"), objects, \"inspect\"\
+          ),\n                                        ((\"询问\", \"问\", \"对话\"), people,\
+          \ \"talk\"),\n                                        ((\"指认\", \"指控\"),\
+          \ people, \"accuse\")]:\n        for prefix in prefixes:\n            if\
+          \ text.startswith(prefix):\n                candidate = text[len(prefix):].strip(\"\
+          \ ：:\")\n                if candidate in candidates:\n                 \
+          \   action, target = kind, candidates[candidate]\n    if text in rooms:\n\
+          \        action, target = \"move\", rooms[text]\n    body = {\"user_id\"\
+          : user_id, \"slot\": slot.strip() or \"default\", \"request_id\": request_id,\
+          \ \"action\": action, \"target\": target}\n    return {\"body\": json.dumps(body,\
+          \ ensure_ascii=False), \"action\": action}\n"
+        variables:
+        - variable: query
+          value_selector:
+          - sys
+          - query
+          value_type: string
+        - variable: user_id
+          value_selector:
+          - sys
+          - user_id
+          value_type: string
+        - variable: request_id
+          value_selector:
+          - sys
+          - workflow_run_id
+          value_type: string
+        - variable: slot
+          value_selector:
+          - start
+          - archive_slot
+          value_type: string
+        outputs:
+          body:
+            type: string
+            children: null
+          action:
+            type: string
+            children: null
+    - id: engine
+      type: custom
+      position:
+        x: 620
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: http-request
+        title: seekdb · 执行行动并读取证据
+        desc: ''
+        method: post
+        url: '{{#env.ECHO_API_URL#}}/v1/turns'
+        headers: Content-Type:application/json
+        params: ''
+        authorization:
+          type: api-key
+          config:
+            type: bearer
+            api_key: '{{#env.ECHO_API_TOKEN#}}'
+        body:
+          type: raw-text
+          data:
+          - key: ''
+            type: text
+            value: '{{#command.body#}}'
+        timeout:
+          connect: 5
+          read: 45
+          write: 10
+        ssl_verify: true
+        retry_config:
+          retry_enabled: true
+          max_retries: 2
+          retry_interval: 1000
+        error_strategy: default-value
+        default_value:
+        - key: body
+          type: string
+          value: '{}'
+        - key: status_code
+          type: number
+          value: 0
+        - key: headers
+          type: object
+          value: {}
+    - id: facts
+      type: custom
+      position:
+        x: 930
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: code
+        title: 分离确定事实与叙事输入
+        desc: ''
+        code_language: python3
+        code: "import json\n\n\ndef main(body: str, status_code: int, model: str)\
+          \ -> dict:\n    if status_code != 200:\n        # A transport failure cannot\
+          \ be called a successful or rolled-back game action.\n        text = \"\
+          现场连接暂时中断，本次行动的提交结果尚未确认。请先输入“查看”核对进度，再决定下一步。\"\n        return {\"verified\"\
+          : text, \"model_body\": json.dumps({\"model\": model, \"messages\": [{\"\
+          role\": \"user\", \"content\": \"用一句中文描写雨夜的气氛，不涉及人物、事件或线索。\"}], \"stream\"\
+          : False, \"think\": False, \"options\": {\"num_predict\": 80}}), \"ok\"\
+          : False}\n    data = json.loads(body)\n    verified = \"**\" + data[\"dashboard\"\
+          ] + \"**\\n\\n\" + data[\"event\"] + \"\\n\\n\" + data[\"scene\"]\n    verified\
+          \ += \"\\n\\n可输入：\" + \" · \".join(\"`\" + x + \"`\" for x in data[\"suggestions\"\
+          ])\n    prompt = \"你为雨夜博物馆侦探游戏写一句15至40字的第二人称氛围描写。只写感官或心理感受，不提供线索，不出现人名、物件名、具体数字、行动建议、结局或因果判断。不要输出思考过程。\"\
+          \n    user = \"当前地点：\" + data[\"state\"][\"room\"] + \"。情绪基调：\" + (\"释然\"\
+          \ if data[\"state\"][\"status\"] == \"won\" else \"悬疑、克制\")\n    request\
+          \ = {\"model\": model, \"stream\": False, \"think\": False,\n          \
+          \     \"messages\": [{\"role\": \"system\", \"content\": prompt}, {\"role\"\
+          : \"user\", \"content\": user}],\n               \"options\": {\"temperature\"\
+          : 0.4, \"num_predict\": 110, \"num_ctx\": 2048}}\n    return {\"verified\"\
+          : verified, \"model_body\": json.dumps(request, ensure_ascii=False), \"\
+          ok\": True}\n"
+        variables:
+        - variable: body
+          value_selector:
+          - engine
+          - body
+          value_type: string
+        - variable: status_code
+          value_selector:
+          - engine
+          - status_code
+          value_type: string
+        - variable: model
+          value_selector:
+          - env
+          - OLLAMA_MODEL
+          value_type: string
+        outputs:
+          verified:
+            type: string
+            children: null
+          model_body:
+            type: string
+            children: null
+          ok:
+            type: boolean
+            children: null
+    - id: narrator
+      type: custom
+      position:
+        x: 1240
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: http-request
+        title: Ollama · 生成现场氛围
+        desc: ''
+        method: post
+        url: '{{#env.OLLAMA_URL#}}/api/chat'
+        headers: Content-Type:application/json
+        params: ''
+        authorization:
+          type: no-auth
+        body:
+          type: raw-text
+          data:
+          - key: ''
+            type: text
+            value: '{{#facts.model_body#}}'
+        timeout:
+          connect: 5
+          read: 45
+          write: 10
+        ssl_verify: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+        error_strategy: default-value
+        default_value:
+        - key: body
+          type: string
+          value: '{}'
+        - key: status_code
+          type: number
+          value: 0
+        - key: headers
+          type: object
+          value: {}
+    - id: render
+      type: custom
+      position:
+        x: 1550
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: code
+        title: 校验叙事并呈现调查结果
+        desc: ''
+        code_language: python3
+        code: "import json\nimport re\n\n\ndef main(verified: str, body: str, status_code:\
+          \ int, ok: bool) -> dict:\n    if not ok:\n        return {\"answer\": verified}\n\
+          \    atmosphere = \"雨声贴着玻璃滑落。你把呼吸放轻，重新看向眼前。\"\n    generated = False\n \
+          \   try:\n        if status_code == 200:\n            value = json.loads(body).get(\"\
+          message\", {}).get(\"content\", \"\")\n            value = re.sub(r\"<think>.*?</think>\"\
+          , \"\", value, flags=re.S).strip().strip('“”\"')\n            forbidden\
+          \ = r\"[0-9]|苏青|林岚|周航|调拨|供电|管理员|展柜|凶手|真相|指认|证据|答案|回溯|解锁|嫌疑|档案|凶案\"\n   \
+          \         if 8 <= len(value) <= 90 and not re.search(forbidden, value):\n\
+          \                atmosphere, generated = value, True\n    except (ValueError,\
+          \ TypeError, AttributeError):\n        pass\n    label = \"现场氛围 · AI\" if\
+          \ generated else \"现场氛围\"\n    return {\"answer\": \"> \" + label + \"：\"\
+          \ + atmosphere + \"\\n\\n\" + verified}\n"
+        variables:
+        - variable: verified
+          value_selector:
+          - facts
+          - verified
+          value_type: string
+        - variable: body
+          value_selector:
+          - narrator
+          - body
+          value_type: string
+        - variable: status_code
+          value_selector:
+          - narrator
+          - status_code
+          value_type: string
+        - variable: ok
+          value_selector:
+          - facts
+          - ok
+          value_type: string
+        outputs:
+          answer:
+            type: string
+            children: null
+    - id: answer
+      type: custom
+      position:
+        x: 1860
+        y: 200
+      width: 244
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: answer
+        title: 呈现现场
+        desc: ''
+        answer: '{{#render.answer#}}'
+        variables: []
+    edges:
+    - id: start-command
+      type: custom
+      source: start
+      target: command
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+    - id: command-engine
+      type: custom
+      source: command
+      target: engine
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: http-request
+        isInIteration: false
+        isInLoop: false
+    - id: engine-facts
+      type: custom
+      source: engine
+      target: facts
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: http-request
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+    - id: facts-narrator
+      type: custom
+      source: facts
+      target: narrator
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: http-request
+        isInIteration: false
+        isInLoop: false
+    - id: narrator-render
+      type: custom
+      source: narrator
+      target: render
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: http-request
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+    - id: render-answer
+      type: custom
+      source: render
+      target: answer
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: answer
+        isInIteration: false
+        isInLoop: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7

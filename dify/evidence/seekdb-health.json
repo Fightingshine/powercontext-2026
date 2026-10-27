@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "database": "seekdb",
+  "server_version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+  "seeded_records": 8,
+  "case_id": "echo-2317-v1"
+}
