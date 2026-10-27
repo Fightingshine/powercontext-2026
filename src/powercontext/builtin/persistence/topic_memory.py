@@ -40,6 +40,7 @@ from powercontext.builtin.artifacts.topic_memory import (
     TopicMemoryDraft,
     TopicMemoryProjection,
     TopicMemoryProjectionError,
+    TopicMemorySearchChannels,
     TopicMemorySearchMode,
     TopicMemorySearchRequest,
     TopicMemorySearchResult,
@@ -54,6 +55,7 @@ from powercontext.builtin.persistence.supervision import database_utc_now
 from powercontext.builtin.persistence.tables import (
     ARTIFACT_HEADS_TABLE,
     ARTIFACTS_TABLE,
+    SOURCE_LIFECYCLE_NODES_TABLE,
     TOPIC_MEMORY_ACTIVE_CHUNKS_TABLE,
     TOPIC_MEMORY_ACTIVE_TOPICS_TABLE,
     TOPIC_MEMORY_RETRIEVAL_SHAPE_TABLE,
@@ -379,6 +381,16 @@ class TopicMemoryRepository:
             .where(
                 TOPIC_MEMORY_ACTIVE_TOPICS_TABLE.c.scope_id == scope_id,
                 TOPIC_MEMORY_ACTIVE_TOPICS_TABLE.c.family == TopicMemory.family,
+                ~select(SOURCE_LIFECYCLE_NODES_TABLE.c.node_id)
+                .where(
+                    SOURCE_LIFECYCLE_NODES_TABLE.c.scope_id == scope_id,
+                    SOURCE_LIFECYCLE_NODES_TABLE.c.kind == "topic-memory",
+                    SOURCE_LIFECYCLE_NODES_TABLE.c.artifact_id == TOPIC_MEMORY_ACTIVE_TOPICS_TABLE.c.artifact_id,
+                    SOURCE_LIFECYCLE_NODES_TABLE.c.artifact_revision == TOPIC_MEMORY_ACTIVE_TOPICS_TABLE.c.revision,
+                    SOURCE_LIFECYCLE_NODES_TABLE.c.available.is_(False),
+                )
+                .correlate(TOPIC_MEMORY_ACTIVE_TOPICS_TABLE)
+                .exists(),
             )
         )
         if tag_filter is not None:
@@ -487,6 +499,7 @@ class TopicMemoryRepository:
             admission=admission,
         )
         channels = await self.index.search(connection, scope_id, request)
+        channels = await self._lifecycle_channels(connection, scope_id, channels)
         await self._check_retrieval_shape(connection)
         outcome = _fuse_topic_memory_rankings(query, channels, limit, mode=used_mode, admission=admission)
         return TopicMemorySearchResult(
@@ -500,6 +513,40 @@ class TopicMemoryRepository:
                 rejected=outcome.rejected,
             ),
         )
+
+    async def _lifecycle_channels(
+        self, connection: AsyncConnection, scope_id: str, channels: TopicMemorySearchChannels
+    ) -> TopicMemorySearchChannels:
+        """Exclude withdrawn exact Topic revisions before ranking and disclosure."""
+
+        table = SOURCE_LIFECYCLE_NODES_TABLE
+        unavailable = set(
+            (
+                await connection.execute(
+                    select(table.c.artifact_id, table.c.artifact_revision).where(
+                        table.c.scope_id == scope_id, table.c.kind == "topic-memory", table.c.available.is_(False)
+                    )
+                )
+            ).all()
+        )
+        if not unavailable:
+            return channels
+        values: dict[str, object] = {}
+        for channel in ("topic_fts", "topic_vector", "detail_fts", "detail_vector"):
+            hits = getattr(channels, channel)
+            kept = tuple(
+                hit for hit in hits if (hit.artifact_ref.artifact_id, hit.artifact_ref.revision) not in unavailable
+            )
+            values[channel] = kept
+            # Preserve retrieval effort and count lifecycle rejection in the
+            # recall gate, including adapters without explicit channel counts.
+            retrieved = getattr(channels, f"{channel}_retrieved")
+            eligible = getattr(channels, f"{channel}_eligible")
+            values[f"{channel}_retrieved"] = len(hits) if retrieved is None else retrieved
+            values[f"{channel}_eligible"] = max(
+                0, (len(hits) if eligible is None else eligible) - len(hits) + len(kept)
+            )
+        return channels.model_copy(update=values)
 
     async def _activate(
         self,
