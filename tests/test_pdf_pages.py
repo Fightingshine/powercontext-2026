@@ -20,10 +20,11 @@ import asyncio
 import hashlib
 import io
 from pathlib import Path
+from typing import Never
 
 import pytest
 from pypdf import PdfWriter
-from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject, NumberObject
+from pypdf.generic import ContentStream, DecodedStreamObject, DictionaryObject, NameObject, NumberObject
 
 from powercontext.builtin.artifacts.memory import MemoryEntryInput
 from powercontext.builtin.persistence.sqlite import SQLiteConfig
@@ -69,7 +70,7 @@ def _writer(texts: list[str | None]) -> PdfWriter:
         commands.append("ET")
         stream = DecodedStreamObject()
         stream.set_data("\n".join(commands).encode("ascii"))
-        page.replace_contents(stream)
+        page.replace_contents(ContentStream(stream, writer))
     return writer
 
 
@@ -114,7 +115,7 @@ def test_corrupt_later_page_fails_instead_of_returning_a_partial_document() -> N
         {"page_number": 1.0},
     ],
 )
-def test_invalid_page_identity_is_rejected(updates: dict) -> None:
+def test_invalid_page_identity_is_rejected(updates: dict[str, object]) -> None:
     data = {"document_id": "doc", "document_sha256": "a" * 64, "page_number": 1, "text": "text"}
     with pytest.raises(ValueError):
         PDFPageInput.model_validate(data | updates)
@@ -125,10 +126,10 @@ def test_source_identity_includes_document_revision_and_physical_page() -> None:
         registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
         common = {"document_id": "报表:/" * 300, "document_sha256": "a" * 64, "page_number": 1, "text": "123"}
         inputs = [
-            PDFPageInput(**common),
-            PDFPageInput(**(common | {"document_sha256": "b" * 64})),
-            PDFPageInput(**(common | {"page_number": 2})),
-            PDFPageInput(**(common | {"document_id": "other"})),
+            PDFPageInput.model_validate(common),
+            PDFPageInput.model_validate(common | {"document_sha256": "b" * 64}),
+            PDFPageInput.model_validate(common | {"page_number": 2}),
+            PDFPageInput.model_validate(common | {"document_id": "other"}),
         ]
         sources = [await registry.resolve(page) for page in inputs]
         assert len({source.name for source in sources}) == 4
@@ -136,6 +137,7 @@ def test_source_identity_includes_document_revision_and_physical_page() -> None:
         for page, source in zip(inputs, sources, strict=True):
             assert await registry.read(source) == page
             evidence = registry.project(source, TEXT_EVIDENCE_PROJECTION_KEY)
+            assert isinstance(evidence, dict)
             assert evidence["content"] == f"{page.document_id}\n{page.text}"
             assert evidence["metadata"] == {
                 "document_id": page.document_id,
@@ -172,6 +174,7 @@ def test_native_retrieval_is_nonempty_distinct_scoped_and_preserves_old_citation
         pages = parse_pdf_document(PDFDocumentInput(document_id="ACME_2024", content=raw))
         observations = [project_source_for_transport(registry, await registry.resolve(page)) for page in pages]
         async with open_builtin_runtime(config, candidate_pipeline=_EvidencePipeline()) as runtime:
+            assert runtime.scopes is not None
             scope = await runtime.scopes.create(ScopeDraft(title="Reports", summary="Reports", idempotency_key="pdf"))
             other = await runtime.scopes.create(ScopeDraft(title="Other", summary="Other", idempotency_key="other"))
             await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
@@ -234,10 +237,18 @@ def test_native_retrieval_is_nonempty_distinct_scoped_and_preserves_old_citation
     asyncio.run(scenario())
 
 
+class _UntouchedMemory:
+    async def search(self, _request: object, /) -> Never:
+        raise AssertionError("Invalid limits must fail before Memory search")  # noqa: TRY003
+
+    async def get(self, _request: object, /) -> Never:
+        raise AssertionError("Invalid limits must fail before Memory read")  # noqa: TRY003
+
+
 @pytest.mark.parametrize("limit", [0, -1, True, 1.5])
 def test_invalid_search_limit_fails_before_touching_memory(limit) -> None:
     async def scenario() -> None:
         with pytest.raises(ValueError):
-            await search_pdf_pages(None, "revenue", limit=limit)
+            await search_pdf_pages(_UntouchedMemory(), "revenue", limit=limit)
 
     asyncio.run(scenario())

@@ -1,3 +1,7 @@
+# Official competition assets have their own frozen checks and runtime environment.
+# Product hooks must not rewrite their fixtures or import other unsolved challenges.
+exclude: ^competition/
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: "v6.0.0"
