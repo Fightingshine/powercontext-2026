@@ -32,6 +32,7 @@ npm start
 - 同一知识库内按文件名更新，稳定分块 ID 防止重复导入；同名文件缩短后清理多余旧分块。不同路径的同名文件应先改名。
 - 写入后显式刷新索引，并经真实索引查询确认新内容可见；超时明确返回失败，不把未就绪当作导入成功。
 - 集合身份存于 seekdb，当前选择存于浏览器 localStorage。连续导入与切换期间控件锁定；异步查询回写前复核集合 ID。
+- 创建、切换或更新知识库时清除旧结果及旧查询计时，包括“试试示例知识库”入口。首次查询从模型准备之前开始计时，界面单列模型准备时间。
 - 服务使用同源检查、请求大小限制及参数校验。本作品面向单机使用，不提供公网多用户认证。
 
 ## 测试与实测复现
@@ -43,7 +44,7 @@ node scripts/verify_api.mjs
 
 前者校验输入契约，后者连接真实 seekdb，覆盖增量、去重、文件替换、索引可见性、原文回查与集合隔离。API 测试使用合成向量，只证明数据库行为；浏览器实际推理证据另行提供。
 
-在界面“性能实验”点击“运行完整实验”：固定 24 篇中文文本、12 条单相关文档标注查询，按五个配置顺序运行，每个配置预热后测量三轮。报告包含模型加载、首次推理、文档吞吐、数据库写入与刷新、查询向量化、seekdb 检索、结果展示的端到端延迟以及 Recall@5 / nDCG@5。显示重复测量中位数，质量指标对全部查询取均值；原始逐轮与逐查询数据保存到 `artifacts/raw/`，也可在界面下载 JSON。
+在界面“性能实验”点击“运行完整实验”，并保持该标签页位于前台：固定 24 篇中文文本、12 条单相关文档标注查询，按五个配置顺序运行，每个配置预热后测量三轮。报告包含资源请求/响应体传输、模型加载、首次推理、文档吞吐、数据库写入与刷新、查询向量化、seekdb 检索、结果展示的端到端延迟以及 Recall@5 / nDCG@5。`startupQuery` 另测新 Worker 首次查询，包含模型准备；常规 `endToEndMs` 为预热查询。显示重复测量中位数，质量指标对全部查询取均值；原始逐轮与逐查询数据保存到 `artifacts/raw/`，也可在界面下载 JSON。
 
 模型读取来自本机 HTTP 或浏览器缓存，因此不能把这里的模型加载时间当成互联网冷下载耗时。实验数据位于 `src/fixtures.ts`，没有模型答案回放，也不把小型公开开发集结果视为通用中文检索结论。性能受硬件、浏览器、后台负载和缓存状态影响。
 
@@ -80,6 +81,11 @@ PORT=8791 STEPFUN_TEST_BLOCK_FP16=1 npm start
 
 - `output/pdf/stepfun-technical-note.pdf`：一页技术说明。
 - `artifacts/browser-benchmark.json` / `performance-summary.json`：最终代码的完整五配置、三轮浏览器测量。
+- `artifacts/edge-browser-benchmark.json` / `edge-performance-summary.json`：真实 Edge 的完整五配置、三轮测量。
+- `artifacts/edge-no-webgpu-benchmark.json`：真实禁用 WebGPU 后的 Edge 三配置、三轮测量；两组 GPU 配置按预期报无 adapter 并跳过。
+- `artifacts/edge-gpu-disabled-diagnostics.txt` / `edge-webgpu-unavailable-verification.txt`：浏览器真实报告 WebGPU Disabled 后，以自动后端完成文档导入与查询；没有修改网页或 Worker 的 GPU API。`edge-gpu-restored-diagnostics.txt` 证明测试后已恢复图形设置。
+- `artifacts/chrome-cold-query-verification.json` / `chrome-sample-switch-verification.json` / `edge-sample-switch-verification.txt`：两处代码修复的真实浏览器回归。
+- `artifacts/clean-install-verification.json` / `model-hash-verification.json`：独立目录依赖安装、测试和构建；七个固定模型/配置资产重新校验。
 - `artifacts/session-isolation-benchmark.json`：独立 Worker、修复重复向量可见性之前的完整实测，单独保留。
 - `artifacts/initial-session-benchmark.json`：早期复用会话的测量，单独保留；不能与最终隔离 Worker 的测量混合作为公平对照。
 - `artifacts/precision-inspection.json`：直接解析 ONNX 元数据，确认 FP32 / FP16 / INT8 的实际张量类型；不是模型推理。
@@ -88,8 +94,10 @@ PORT=8791 STEPFUN_TEST_BLOCK_FP16=1 npm start
 - `artifacts/api-verification.json`、`persistence-verification.json`、`browser-state-verification.json`：集成、实际重启与界面集合隔离证据。
 - `artifacts/screenshots/`：WebGPU 原文检索、真实文件导入、自动 WASM 降级、性能表截图。
 
-最终测量中，FP16 / WebGPU 文档吞吐相对同后端 FP32 变化 +32.1%，端到端查询延迟变化 +2.8%（正值为变慢）；WASM INT8 的 batch 8 吞吐相对 batch 1 变化 -10.6%。质量均为 Recall@5=1.000、nDCG@5≈0.905。此前批大小对照存在波动，最终默认 WASM batch 1 控制单批内存；保留全部结果，不把小型开发集结果当作通用性能保证。
+本轮 Chrome 测量中，FP16 / WebGPU 文档吞吐相对同后端、同 batch 8 的 FP32 变化 +29.4%，预热端到端查询延迟变化 +0.6%（正值为变慢）；WASM INT8 的 batch 8 吞吐相对 batch 1 变化 -2.0%。Edge 的相同精度对照分别为吞吐 +46.0%、预热延迟 -18.6%。同一浏览器内部比较，不能把两次测试的跨浏览器差异归因于单项优化。所有配置质量均为 Recall@5=1.000、nDCG@5≈0.905；本开发集上量化前后变化为零。默认 WASM batch 1、WebGPU batch 8；保留所有原始数据，不把小型开发集当作通用保证。
 
 模型精度处理可复现为：下载固定上游 ONNX 变体并校验 SHA-256，运行时显式选择 `dtype: fp16` 或 `q8`，保持池化、维度和归一化一致。`python3 scripts/inspect_precision.py` 可确认 FP32 与 FP16 分别有 69 个对应类型的初始化张量；INT8 变体含 INT8/UINT8 张量及 DynamicQuantizeLinear/MatMulInteger 节点，同时保留部分 FP32 张量，不能称作全部参数均为八位。
 
-浏览器实测为 Chrome 156.0.8078.47；真实文件选择通过应用内浏览器验收。Chrome 扩展自动设置文件的接口需要额外本地文件权限，本轮没有更改该权限。Edge 未安装，尚未单独实测。
+浏览器实测为 Chrome 156.0.8078.47 与微软官方稳定 Edge 156.0.4314.50，均在 macOS 27.0.1 上完成完整矩阵。Edge 通过原生文件选择器导入公开验收 TXT。Edge 关闭图形加速并通过 `edge://restart` 重启后，在 `edge://gpu` 确认 WebGPU Disabled，再验证默认自动模式下的真实 WASM 导入和查询；测试后已恢复图形设置并重启。机器仍有物理 GPU，不能称作物理无 GPU 设备测试。
+
+本轮总计 39 个测量轮次、468 次预热查询与 13 次包含模型准备的首次查询。数据库和应用实际重启后，浏览器重新向量化查询找回原文。完整题面映射和已知边界见 [逐项验收](ACCEPTANCE.md)。`python3 scripts/verify_evidence.py` 只检查已保存证据的一致性，不会重新执行浏览器推理。源码、依赖和本地材料齐备，尚未推送或正式提测，不能据此保证 20 分。

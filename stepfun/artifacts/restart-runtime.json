@@ -1,0 +1,18 @@
+{
+  "container": "oceanbase2026-stepfun-seekdb-1",
+  "databaseStartedBefore": "2026-10-27T14:28:34.995382917Z",
+  "stoppedApplications": [
+    {
+      "port": 8790,
+      "pid": 21832,
+      "command": "node --env-file-if-exists=.env server/index.mjs"
+    },
+    {
+      "port": 8791,
+      "pid": 23144,
+      "command": "node --env-file-if-exists=.env server/index.mjs"
+    }
+  ],
+  "databaseStartedAfter": "2026-10-27T15:17:42.827614393Z",
+  "normalAppPidAfter": 23343
+}

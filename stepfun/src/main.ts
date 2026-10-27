@@ -99,6 +99,12 @@ async function load() {
 async function ensure() {
   if (!engine.profile) await load();
 }
+function clearResults(message: string) {
+  $("#results").className = "empty";
+  $("#results").replaceChildren();
+  $("#result-meta").textContent = message;
+  delete $("#result-meta").dataset.queryTiming;
+}
 async function refresh() {
   libraries = await api("/libraries");
   if (!libraries.some((l) => l.id === selected))
@@ -140,6 +146,7 @@ async function importDocuments(documents: { source: string; text: string }[]) {
     profile: embed.profile,
   });
   await refresh();
+  clearResults("知识库内容已更新，等待查询");
   status(
     `已导入 ${result.imported} 段 · 向量化 ${(embed.embedMs / 1000).toFixed(2)} s · 写入 ${result.writeMs.toFixed(0)} ms · 索引已就绪`,
     100,
@@ -153,15 +160,13 @@ $("#create-form").onsubmit = (e) => {
     await create($<HTMLInputElement>("#library-name").value);
     $<HTMLInputElement>("#library-name").value = "";
     status("知识库已创建。");
-    $("#results").innerHTML = "";
-    $("#result-meta").textContent = "等待查询";
+    clearResults("等待查询");
   });
 };
 $("#library-select").onchange = () => {
   selected = $<HTMLSelectElement>("#library-select").value;
   localStorage.setItem("local-lens-library", selected);
-  $("#results").innerHTML = "";
-  $("#result-meta").textContent = "已切换知识库，等待查询";
+  clearResults("已切换知识库，等待查询");
 };
 $("#files").onchange = () => {
   pendingFiles = Array.from($<HTMLInputElement>("#files").files || []);
@@ -190,6 +195,7 @@ $("#sample").onclick = () =>
     let sample = libraries.find((l) => l.name === "浏览器 AI 与检索 · 示例");
     if (!sample) sample = await create("浏览器 AI 与检索 · 示例");
     selected = sample.id;
+    clearResults("已切换示例知识库，等待导入完成后查询");
     await importDocuments(
       corpus.map((d) => ({ source: d.source, text: d.title + "。" + d.text })),
     );
@@ -197,11 +203,13 @@ $("#sample").onclick = () =>
       "如何把语义相似度和关键词匹配一起排序？";
   });
 async function search() {
+  const start = performance.now();
   if (!selected) throw new Error("请先创建知识库并导入文档");
+  const modelWasLoaded = Boolean(engine.profile);
   await ensure();
+  const modelReadyMs = performance.now() - start;
   const id = selected;
   const query = $<HTMLInputElement>("#query").value;
-  const start = performance.now();
   status("在本机生成查询向量…", 35);
   const q = await engine.embed([query], { query: true, batchSize: 1 });
   status("seekdb 正在执行混合检索…", 75);
@@ -223,10 +231,17 @@ async function search() {
     : '<div class="empty"><h3>没有找到相关内容</h3><p>换一种问法，或检查当前知识库是否已有文档。</p></div>';
   await new Promise<void>((r) => requestAnimationFrame(() => r()));
   const e2e = performance.now() - start;
+  $("#result-meta").dataset.queryTiming = JSON.stringify({
+    modelWasLoaded,
+    modelReadyMs,
+    queryEmbedMs: q.embedMs,
+    searchMs: found.searchMs,
+    endToEndMs: e2e,
+  });
   $("#result-meta").textContent =
     `${found.results.length} 条结果 · ${e2e.toFixed(0)} ms`;
   status(
-    `本地查询向量化 ${q.embedMs.toFixed(0)} ms · seekdb ${found.searchMs.toFixed(0)} ms · 端到端 ${e2e.toFixed(0)} ms`,
+    `${modelWasLoaded ? "" : `模型准备 ${modelReadyMs.toFixed(0)} ms · `}本地查询向量化 ${q.embedMs.toFixed(0)} ms · seekdb ${found.searchMs.toFixed(0)} ms · 端到端 ${e2e.toFixed(0)} ms`,
     100,
   );
 }

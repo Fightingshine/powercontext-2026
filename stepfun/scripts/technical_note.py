@@ -37,17 +37,18 @@ table(rows,[100,130,165,126])
 p('统一口径：ONNX + 同一组 tokenizer/config，不含运行时。压缩比 = FP32 资产字节数 / 对应精度资产字节数。模型与固定版本下载方法见 model-manifest.json。',small)
 p('同机性能与检索质量实测',head)
 p('Mac17,2 / arm64 / 32 GiB / 10 核；macOS 27.0.1；Chrome 156.0.8078.47。24 篇文本、12 条标注查询，每配置预热后三轮；吞吐和延迟为中位数，质量为查询均值。',small)
-rows=[['配置','文档 / 秒','seekdb / ms','端到端 / ms','R@5 / nDCG@5']]
+rows=[['配置','文档 / 秒','seekdb / ms','预热查询 / ms','R@5 / nDCG@5']]
 for s in d['summaries']:
  name=f"{s['dtype'].upper().replace('Q8','INT8')} / {s['backend'].upper()} / B{s['batchSize']}"
  rows.append([name,f"{s['documentsPerSecond']:.1f}",f"{s['searchMs']:.1f}",f"{s['endToEndMs']:.1f}",f"{s['recallAt5']:.3f} / {s['ndcgAt5']:.3f}"])
 table(rows,[177,75,75,80,114])
 g=d['comparisons']['fp16VsFp32SameGpuThroughputChangePercent'];b=d['comparisons']['wasmBatch8Vs1ThroughputChangePercent'];q=d['comparisons']['fp16VsFp32SameGpuEndToEndChangePercent']
 p(f'同 WebGPU、同 batch 8 下，FP16 吞吐相对 FP32 变化 {g:+.1f}%。WASM INT8 的 batch 8 相对 batch 1 变化 {b:+.1f}%；生产默认 WASM batch 1、WebGPU batch 8。FP16 单查询端到端延迟变化 {q:+.1f}%（正值为变慢）；全部配置检索质量在本开发集上相同。',small)
-p('资源本地读取、会话加载、首次推理与预热阶段在原始 JSON 中分列；本地读取不等于互联网冷下载。重复测量、逐查询结果和退化均保留；本开发集不能代表通用中文检索质量。',small)
+startup=[s['startupQuery']['endToEndMs'] for s in d['summaries']]
+p(f'资源响应体传输、模型加载、首次推理、新 Worker 首次查询与预热查询分别记录；首次查询包含模型准备，Chrome 五配置为 {min(startup):.1f}-{max(startup):.1f} ms。本地读取不等于互联网冷下载；原始结果及退化均保留，本开发集不能代表通用质量。',small)
 p('状态一致性、验收与复现',head)
-p('稳定文件/分块 ID 支持增量、去重和同名更新；写入后刷新索引并实际查询确认可见。知识库切换隔离、真实 TXT 上传、数据库与应用重启恢复均已验收。HTTP 503 故障注入后自动使用真实 WASM 完成导入和查询；物理无 GPU 分支由单元测试覆盖。',small)
-p('复现：npm ci → npm run models → npm run db:up → npm run build → npm start。打开 127.0.0.1:8790；性能实验一键重跑。8 项契约检查、11 项真实数据库集成检查通过。源码、数据、原始报告、执行计划及启动说明均在 stepfun/。Edge 尚未实测。',small)
+p('稳定分块 ID 支持增量、去重、同名更新；索引刷新后实际查询确认可见。切换或更新知识库会清除旧结果。Chrome 156.0.8078.47 与 Edge 156.0.4314.50 各完成五配置三轮；Edge 诊断页确认 WebGPU Disabled 后，自动 WASM 完成导入和检索并完成三配置三轮。另通过 HTTP 503 初始化失败降级验收。',small)
+p('复现：npm ci → npm run models → npm run db:up → npm run build → npm start；打开 127.0.0.1:8790。8 项单元、11 项真实数据库检查通过；独立目录依赖安装、测试、构建通过。真实 TXT 上传、切换回归及重启恢复证据见 artifacts/，逐项验收见 ACCEPTANCE.md；源码、数据、模型获取及索引配置均在 stepfun/。',small)
 p('模型：https://huggingface.co/Xenova/bge-small-zh-v1.5  |  详细说明：README.md',small)
 def footer(canvas,doc):
  canvas.setStrokeColor(colors.HexColor('#dce4ee'));canvas.line(36,32,A4[0]-36,32)

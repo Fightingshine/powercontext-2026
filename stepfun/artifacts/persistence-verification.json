@@ -1,45 +1,42 @@
 {
+  "capturedAt": "2026-10-27T15:18:48.038Z",
   "actual_database_container_restart": true,
   "actual_application_restart": true,
-  "before": [
-    {
-      "id": "946a30583e2940799da61e3512913816",
-      "name": "StepFun 联调",
-      "created_at": "2026-10-27T12:50:12.000Z",
-      "count": 0
-    },
-    {
-      "id": "f6e38f3502b94be78cb4fb464c925e69",
-      "name": "浏览器 AI 与检索 · 示例",
-      "created_at": "2026-10-27T12:56:24.000Z",
-      "count": 25
-    },
-    {
-      "id": "3973247a9c434cd38a3e885cee260662",
-      "name": "文件导入验收",
-      "created_at": "2026-10-27T12:59:56.000Z",
-      "count": 0
-    }
-  ],
-  "after": [
-    {
-      "id": "946a30583e2940799da61e3512913816",
-      "name": "StepFun 联调",
-      "created_at": "2026-10-27T12:50:12.000Z",
-      "count": 0
-    },
-    {
-      "id": "f6e38f3502b94be78cb4fb464c925e69",
-      "name": "浏览器 AI 与检索 · 示例",
-      "created_at": "2026-10-27T12:56:24.000Z",
-      "count": 25
-    },
-    {
-      "id": "3973247a9c434cd38a3e885cee260662",
-      "name": "文件导入验收",
-      "created_at": "2026-10-27T12:59:56.000Z",
-      "count": 0
-    }
-  ],
+  "queryVectorSynthetic": true,
+  "storedVectorsFromActualBrowserImport": true,
+  "before": {
+    "libraries": [
+      {
+        "id": "f6e38f3502b94be78cb4fb464c925e69",
+        "name": "浏览器 AI 与检索 · 示例",
+        "created_at": "2026-10-27T12:56:24.000Z",
+        "count": 25
+      },
+      {
+        "id": "ee7d457771cc4a8c83bea38d7dfe2acb",
+        "name": "Edge 完整验收",
+        "created_at": "2026-10-27T14:59:42.000Z",
+        "count": 1
+      }
+    ],
+    "storedOriginal": "流星协议是用于此次浏览器文件导入验收的虚构协议。它规定每周四下午三点，在本地知识库中记录一次索引刷新结果。检索验证码是 STARLENS-2026。此文本由测试作者编写，不含私人数据。"
+  },
+  "after": {
+    "libraries": [
+      {
+        "id": "f6e38f3502b94be78cb4fb464c925e69",
+        "name": "浏览器 AI 与检索 · 示例",
+        "created_at": "2026-10-27T12:56:24.000Z",
+        "count": 25
+      },
+      {
+        "id": "ee7d457771cc4a8c83bea38d7dfe2acb",
+        "name": "Edge 完整验收",
+        "created_at": "2026-10-27T14:59:42.000Z",
+        "count": 1
+      }
+    ],
+    "storedOriginal": "流星协议是用于此次浏览器文件导入验收的虚构协议。它规定每周四下午三点，在本地知识库中记录一次索引刷新结果。检索验证码是 STARLENS-2026。此文本由测试作者编写，不含私人数据。"
+  },
   "passed": true
 }

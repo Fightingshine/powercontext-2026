@@ -1,14 +1,274 @@
 {
-  "capturedAt": "2026-10-27T13:22:18.070Z",
+  "capturedAt": "2026-10-27T15:24:35.718Z",
   "sdk": "seekdb@1.4.0",
   "syntheticVectorForPlanOnly": true,
+  "planStatement": "DESC (EXPLAIN alias)",
   "parameters": [
     {
       "parameters": "{\"query\":{\"query_string\":{\"fields\":[\"document\"],\"query\":\"混合检索\"}},\"knn\":{\"field\":\"embedding\",\"k\":10,\"query_vector\":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},\"rank\":{\"rrf\":{\"rank_window_size\":50,\"rank_constant\":60}},\"size\":5}"
     }
   ],
   "sql": "SELECT ifnull(`_fts`.`_id`, `_vs`.`_id`) as `_id`, ifnull(`_fts`.`document`, `_vs`.`document`) as `document`, ifnull(`_fts`.`embedding`, `_vs`.`embedding`) as `embedding`, ifnull(`_fts`.`metadata`, `_vs`.`metadata`) as `metadata`, (ifnull(1 / (`_fts`.`_keyword_rank` + 60), 0) + ifnull(1 / (`_vs`.`_semantic_rank` + 60), 0)) as `_score` FROM ((SELECT *, RANK() over( ORDER BY `_keyword_score` DESC) as `_keyword_rank` FROM (SELECT /*+ opt_param('hidden_column_visible', 'true') */`__pk_increment`, `_id`, `document`, `embedding`, `metadata`, match(`document`) against('混合检索' in natural language mode) as `_keyword_score` FROM `stepfun_local_lens`.`c$v2$d0b75900d20511f19f570a403b20945f` WHERE match(`document`) against('混合检索' in natural language mode) ORDER BY `_keyword_score` DESC LIMIT 1000)) `_fts` full join (SELECT *, RANK() over( ORDER BY `_semantic_score` DESC) as `_semantic_rank` FROM (SELECT /*+ opt_param('hidden_column_visible', 'true') */cosine_distance(`embedding`, '[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]') as `_distance`, `__pk_increment`, `_id`, `document`, `embedding`, `metadata`, round(1 - cosine_distance(`embedding`, '[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]') / 2, 8) as `_semantic_score` FROM `stepfun_local_lens`.`c$v2$d0b75900d20511f19f570a403b20945f` ORDER BY `_distance` APPROXIMATE LIMIT 10)) `_vs` on `_fts`.`__pk_increment` = `_vs`.`__pk_increment`) ORDER BY `_score` DESC, ifnull(`_vs`.`__pk_increment`, `_fts`.`__pk_increment`) LIMIT 5",
-  "plan": null,
+  "plan": [
+    {
+      "Query Plan": "======================================================================================================="
+    },
+    {
+      "Query Plan": "|ID|OPERATOR                     |NAME                                          |EST.ROWS|EST.TIME(us)|"
+    },
+    {
+      "Query Plan": "-------------------------------------------------------------------------------------------------------"
+    },
+    {
+      "Query Plan": "|0 |TOP-N SORT                   |                                              |5       |5757        |"
+    },
+    {
+      "Query Plan": "|1 |└─HASH FULL OUTER JOIN       |                                              |7       |5751        |"
+    },
+    {
+      "Query Plan": "|2 |  ├─SUBPLAN SCAN             |_vs                                           |1       |72          |"
+    },
+    {
+      "Query Plan": "|3 |  │ └─WINDOW FUNCTION        |                                              |1       |72          |"
+    },
+    {
+      "Query Plan": "|4 |  │   └─SORT                 |                                              |1       |71          |"
+    },
+    {
+      "Query Plan": "|5 |  │     └─SUBPLAN SCAN       |ANONYMOUS_VIEW2                               |1       |70          |"
+    },
+    {
+      "Query Plan": "|6 |  │       └─VECTOR INDEX SCAN|c$v2$d0b75900d20511f19f570a403b20945f(idx_vec)|1       |70          |"
+    },
+    {
+      "Query Plan": "|7 |  └─SUBPLAN SCAN             |_fts                                          |7       |5678        |"
+    },
+    {
+      "Query Plan": "|8 |    └─WINDOW FUNCTION        |                                              |7       |5678        |"
+    },
+    {
+      "Query Plan": "|9 |      └─SUBPLAN SCAN         |ANONYMOUS_VIEW1                               |7       |5670        |"
+    },
+    {
+      "Query Plan": "|10|        └─TEXT RETRIEVAL SCAN|c$v2$d0b75900d20511f19f570a403b20945f(idx_fts)|7       |5670        |"
+    },
+    {
+      "Query Plan": "======================================================================================================="
+    },
+    {
+      "Query Plan": "Outputs & filters:"
+    },
+    {
+      "Query Plan": "-------------------------------------"
+    },
+    {
+      "Query Plan": "  0 - output([ifnull(_fts._id, _vs._id)], [ifnull(cast(_fts.document, LONGTEXT(536870911)), cast(_vs.document, LONGTEXT(536870911)))], [ifnull(_fts.embedding,"
+    },
+    {
+      "Query Plan": "       _vs.embedding)], [ifnull(_fts.metadata, _vs.metadata)], [ifnull(cast(1, DECIMAL_INT(37, 33)) / cast(_fts._keyword_rank + 60, DECIMAL_INT(21, 0)), cast(0,"
+    },
+    {
+      "Query Plan": "       DECIMAL(24, 4))) + ifnull(cast(1, DECIMAL_INT(37, 33)) / cast(_vs._semantic_rank + 60, DECIMAL_INT(21, 0)), cast(0, DECIMAL(24, 4)))]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      sort_keys([ifnull(cast(1, DECIMAL_INT(37, 33)) / cast(_fts._keyword_rank + 60, DECIMAL_INT(21, 0)), cast(0, DECIMAL(24, 4))) + ifnull(cast(1, DECIMAL_INT(37,"
+    },
+    {
+      "Query Plan": "       33)) / cast(_vs._semantic_rank + 60, DECIMAL_INT(21, 0)), cast(0, DECIMAL(24, 4))), DESC], [ifnull(_vs.__pk_increment, _fts.__pk_increment), ASC]), topn(5)"
+    },
+    {
+      "Query Plan": "  1 - output([_fts.__pk_increment], [_vs.__pk_increment], [_vs._id], [_vs.document], [_vs.embedding], [_vs.metadata], [_vs._semantic_rank], [_fts._id], "
+    },
+    {
+      "Query Plan": "      [_fts.document], [_fts.embedding], [_fts.metadata], [_fts._keyword_rank]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      equal_conds([_fts.__pk_increment = _vs.__pk_increment]), other_conds(nil)"
+    },
+    {
+      "Query Plan": "  2 - output([_vs.__pk_increment], [_vs._id], [_vs.document], [_vs.embedding], [_vs.metadata], [_vs._semantic_rank]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([_vs.__pk_increment], [_vs._id], [_vs.document], [_vs.embedding], [_vs.metadata], [_vs._semantic_rank])"
+    },
+    {
+      "Query Plan": "  3 - output([ANONYMOUS_VIEW2._distance], [ANONYMOUS_VIEW2.__pk_increment], [ANONYMOUS_VIEW2._id], [ANONYMOUS_VIEW2.document], [ANONYMOUS_VIEW2.embedding],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW2.metadata], [ANONYMOUS_VIEW2._semantic_score], [T_WIN_FUN_RANK()]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      win_expr(T_WIN_FUN_RANK()), partition_by(nil), order_by([ANONYMOUS_VIEW2._semantic_score, DESC]), window_type(RANGE), upper(UNBOUNDED PRECEDING), "
+    },
+    {
+      "Query Plan": "      lower(UNBOUNDED FOLLOWING)"
+    },
+    {
+      "Query Plan": "  4 - output([ANONYMOUS_VIEW2._distance], [ANONYMOUS_VIEW2.__pk_increment], [ANONYMOUS_VIEW2._id], [ANONYMOUS_VIEW2.document], [ANONYMOUS_VIEW2.embedding],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW2.metadata], [ANONYMOUS_VIEW2._semantic_score]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      sort_keys([ANONYMOUS_VIEW2._semantic_score, DESC])"
+    },
+    {
+      "Query Plan": "  5 - output([ANONYMOUS_VIEW2._distance], [ANONYMOUS_VIEW2.__pk_increment], [ANONYMOUS_VIEW2._id], [ANONYMOUS_VIEW2.document], [ANONYMOUS_VIEW2.embedding],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW2.metadata], [ANONYMOUS_VIEW2._semantic_score]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([ANONYMOUS_VIEW2._distance], [ANONYMOUS_VIEW2.__pk_increment], [ANONYMOUS_VIEW2._id], [ANONYMOUS_VIEW2.document], [ANONYMOUS_VIEW2.embedding],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW2.metadata], [ANONYMOUS_VIEW2._semantic_score])"
+    },
+    {
+      "Query Plan": "  6 - output([cosine_distance(c$v2$d0b75900d20511f19f570a403b20945f.embedding, cast('[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "
+    },
+    {
+      "Query Plan": "      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]', ARRAY(18, -1)))], [c$v2$d0b75900d20511f19f570a403b20945f.__pk_increment],"
+    },
+    {
+      "Query Plan": "       [c$v2$d0b75900d20511f19f570a403b20945f._id], [c$v2$d0b75900d20511f19f570a403b20945f.document], [c$v2$d0b75900d20511f19f570a403b20945f.embedding], [c$v2$d0b75900d20511f19f570a403b20945f.metadata],"
+    },
+    {
+      "Query Plan": "       [round(cast(1, DOUBLE(-1, -1)) - cosine_distance(c$v2$d0b75900d20511f19f570a403b20945f.embedding, cast('[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,"
+    },
+    {
+      "Query Plan": "       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]', ARRAY(18, -1))) / cast(2, DOUBLE(-1, -1)),"
+    },
+    {
+      "Query Plan": "       8)]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([c$v2$d0b75900d20511f19f570a403b20945f.__pk_increment], [c$v2$d0b75900d20511f19f570a403b20945f.embedding], [c$v2$d0b75900d20511f19f570a403b20945f._id],"
+    },
+    {
+      "Query Plan": "       [c$v2$d0b75900d20511f19f570a403b20945f.document], [c$v2$d0b75900d20511f19f570a403b20945f.metadata]), partitions(p0)"
+    },
+    {
+      "Query Plan": "      is_index_back=true, is_global_index=false, "
+    },
+    {
+      "Query Plan": "      range_key([c$v2$d0b75900d20511f19f570a403b20945f.__pk_increment], [c$v2$d0b75900d20511f19f570a403b20945f.__type_18_1793105784366843]), range(MIN,MIN "
+    },
+    {
+      "Query Plan": "      ; MAX,MAX)always true"
+    },
+    {
+      "Query Plan": "  7 - output([_fts.__pk_increment], [_fts._id], [_fts.document], [_fts.embedding], [_fts.metadata], [_fts._keyword_rank]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([_fts.__pk_increment], [_fts._id], [_fts.document], [_fts.embedding], [_fts.metadata], [_fts._keyword_rank])"
+    },
+    {
+      "Query Plan": "  8 - output([ANONYMOUS_VIEW1.__pk_increment], [ANONYMOUS_VIEW1._id], [ANONYMOUS_VIEW1.document], [ANONYMOUS_VIEW1.embedding], [ANONYMOUS_VIEW1.metadata],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW1._keyword_score], [T_WIN_FUN_RANK()]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      win_expr(T_WIN_FUN_RANK()), partition_by(nil), order_by([ANONYMOUS_VIEW1._keyword_score, DESC]), window_type(RANGE), upper(UNBOUNDED PRECEDING), lower(UNBOUNDED "
+    },
+    {
+      "Query Plan": "      FOLLOWING)"
+    },
+    {
+      "Query Plan": "  9 - output([ANONYMOUS_VIEW1.__pk_increment], [ANONYMOUS_VIEW1._id], [ANONYMOUS_VIEW1.document], [ANONYMOUS_VIEW1.embedding], [ANONYMOUS_VIEW1.metadata],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW1._keyword_score]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([ANONYMOUS_VIEW1.__pk_increment], [ANONYMOUS_VIEW1._id], [ANONYMOUS_VIEW1.document], [ANONYMOUS_VIEW1.embedding], [ANONYMOUS_VIEW1.metadata],"
+    },
+    {
+      "Query Plan": "       [ANONYMOUS_VIEW1._keyword_score])"
+    },
+    {
+      "Query Plan": " 10 - output([c$v2$d0b75900d20511f19f570a403b20945f.__pk_increment], [c$v2$d0b75900d20511f19f570a403b20945f._id], [c$v2$d0b75900d20511f19f570a403b20945f.document],"
+    },
+    {
+      "Query Plan": "       [c$v2$d0b75900d20511f19f570a403b20945f.embedding], [c$v2$d0b75900d20511f19f570a403b20945f.metadata], [MATCH(c$v2$d0b75900d20511f19f570a403b20945f.document) "
+    },
+    {
+      "Query Plan": "      AGAINST('混合检索')]), filter(nil), rowset=16"
+    },
+    {
+      "Query Plan": "      access([c$v2$d0b75900d20511f19f570a403b20945f.__pk_increment], [c$v2$d0b75900d20511f19f570a403b20945f.embedding], [c$v2$d0b75900d20511f19f570a403b20945f.document],"
+    },
+    {
+      "Query Plan": "       [c$v2$d0b75900d20511f19f570a403b20945f._id], [c$v2$d0b75900d20511f19f570a403b20945f.metadata]), partitions(p0)"
+    },
+    {
+      "Query Plan": "      is_index_back=true, is_global_index=false, "
+    },
+    {
+      "Query Plan": "      calc_relevance=true, match_expr(MATCH(c$v2$d0b75900d20511f19f570a403b20945f.document) AGAINST('混合检索')), "
+    },
+    {
+      "Query Plan": "      pushdown_match_filter(MATCH(c$v2$d0b75900d20511f19f570a403b20945f.document) AGAINST('混合检索')), "
+    },
+    {
+      "Query Plan": "      sort_keys([MATCH(c$v2$d0b75900d20511f19f570a403b20945f.document) AGAINST('混合检索'), DESC]), limit(1000), offset(nil), with_ties(false)"
+    }
+  ],
   "schema": [
     {
       "Table": "c$v2$d0b75900d20511f19f570a403b20945f",

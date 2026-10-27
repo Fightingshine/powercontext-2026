@@ -1,0 +1,98 @@
+Window: "Local Lens · 本地知镜", App: Microsoft Edge.
+0 标准窗口 Local Lens · 本地知镜 - Microsoft Edge, URL: 127.0.0.1:8790/, Secondary Actions: Raise
+	1 container Local Lens · 本地知镜 - Microsoft Edge, URL: 127.0.0.1:8790/
+		2 container
+			3 container
+				4 工具栏 应用栏
+					5 按钮 返回
+					6 按钮 刷新
+					7 container
+						8 弹出式按钮 查看站点信息
+						9 文本栏 (settable) 地址和搜索栏, Value: 127.0.0.1:8790, Placeholder: 搜索或输入 Web 地址
+						10 按钮 Summarize
+						11 按钮 将此页面添加到收藏夹(⌘D)
+					12 按钮 收藏夹
+					13 按钮 用户配置 1 个人资料，请登录
+					14 按钮 设置及其他
+				15 container
+					16 滚动区
+						17 HTML 内容 Local Lens · 本地知镜, URL: 127.0.0.1:8790/
+							18 link 跳至主要内容, Value: 127.0.0.1:8790/#main
+							19 container
+								20 link Local Lens 本地知镜, Value: 127.0.0.1:8790/
+								21 文本 你的工作空间
+								22 按钮 知识库
+								23 按钮 性能实验
+								24 text 你的设备，负责理解 seekdb，负责找回
+								25 文本 OceanBase 2026 · StepFun
+								26 text 工作空间  /
+								27 文本 知识库
+								28 文本 seekdb 已连接
+								29 container
+									30 文本 KNOWLEDGE, WITHIN REACH
+									31 标题 让知识，回到手边。, Value: 1
+										32 文本 让知识，回到手边。
+									33 text 导入你的文档，找回相关的每一段。向量化在浏览器中完成。 本地优先
+									34 标题 我的知识库, Value: 2
+										35 文本 我的知识库
+									36 文本 2
+									37 文本 当前知识库
+									38 弹出式按钮 当前知识库, Value: 浏览器 AI 与检索 · 示例 · 25 段
+										39 (selected) 浏览器 AI 与检索 · 示例 · 25 段
+									40 container
+										41 文本栏 (settable) 新知识库名称
+										42 按钮 创建知识库
+									43 标题 添加文档, Value: 3
+										44 文本 添加文档
+									45 container
+										46 text 选择文本文件 TXT / Markdown · UTF-8
+										47 按钮 选择文本文件 TXT / Markdown · UTF-8: 未选择文件
+									48 文本 导入完成，可继续选择文件
+									49 按钮 (disabled) 向量化并导入
+									50 按钮 试试示例知识库
+									51 container
+										52 text 原文和向量仅写入本机 seekdb。 可连续导入；同名文件会更新。
+									53 标题 从问题开始, Value: 2
+										54 文本 从问题开始
+									55 文本 语义 + 关键词
+									56 container
+										57 文本 搜索知识库
+										58 文本栏 (settable) 搜索知识库, Value: 如何把语义相似度和关键词匹配一起排序？, Placeholder: 例如：GPU 不可用时，如何继续推理？
+										59 按钮 检索
+									60 文本 试着问
+									61 按钮 混合检索如何工作
+									62 按钮 浏览器兼容模式
+									63 标题 检索结果, Value: 2
+										64 文本 检索结果
+									65 文本 知识库内容已更新，等待查询
+								66 container
+									67 text WEBGPU · FP16 BGE small zh · 512 维 · 浏览器本地推理 推理后端
+									68 弹出式按钮 推理后端, Value: 自动 · WebGPU 优先
+										69 (selected) 自动 · WebGPU 优先
+									70 按钮 加载模型
+								71 进度指示器 任务进度, Value: 100
+								72 文本 已导入 24 段 · 向量化 0.11 s · 写入 106 ms · 索引已就绪
+				73 标签页组 标签页栏
+					74 弹出式按钮 搜索标签页
+					75 container
+						76 标签页组
+							77 标签 (selected, settable, boolean) Local Lens · 本地知镜 - 内存使用率 - 160 MB, Value: on
+								78 按钮 关闭标签页
+							79 滚动区
+					80 按钮 新建标签页
+	81 关闭按钮
+	82 全屏幕按钮 Help: 此按钮也可以执行缩放窗口的操作, Secondary Actions: 缩放窗口
+	83 最小化按钮
+84 menu bar
+	85 Edge
+	86 文件
+	87 编辑
+	88 查看
+	89 历史记录
+	90 收藏夹
+	91 个人资料
+	92 标签页
+	93 窗口
+	94 帮助
+
+The focused UI element is 17 HTML 内容 Local Lens · 本地知镜, URL: 127.0.0.1:8790/

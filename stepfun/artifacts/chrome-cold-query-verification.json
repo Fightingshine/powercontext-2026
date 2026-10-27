@@ -1,0 +1,12 @@
+{
+  "results": "01\n浏览器增量.txt\n第 1 段 · seekdb 混合检索\nRRF 0.0328\n\n流星协议是用于此次浏览器文件导入验收的虚构协议。它规定每周四下午三点，在本地知识库中记录一次索引刷新结果。检索验证码是 STARLENS-2026。此文本由测试作者编写，不含私人数据。",
+  "runtime": "WEBGPU · FP16",
+  "status": "模型准备 863 ms · 本地查询向量化 57 ms · seekdb 13 ms · 端到端 947 ms",
+  "timing": {
+    "endToEndMs": 946.6999999284744,
+    "modelReadyMs": 862.7999999523163,
+    "modelWasLoaded": false,
+    "queryEmbedMs": 56.5,
+    "searchMs": 12.803125000093132
+  }
+}

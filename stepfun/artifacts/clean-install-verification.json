@@ -1,0 +1,46 @@
+{
+  "isolatedDirectory": "/private/tmp/stepfun-clean-7eg92d8r",
+  "commands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline"
+      ],
+      "exitCode": 0,
+      "seconds": 3.566082541,
+      "output": "npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\n\nadded 144 packages, and audited 145 packages in 3s\n\n46 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 0.15798345900000044,
+      "output": "\n> stepfun-local-lens@1.0.0 test\n> node --test tests/*.test.mjs\n\nTAP version 13\n# Subtest: automatic selection uses WebGPU FP16 when supported\nok 1 - automatic selection uses WebGPU FP16 when supported\n  ---\n  duration_ms: 0.619084\n  type: 'test'\n  ...\n# Subtest: missing GPU API automatically selects real WASM provider configuration\nok 2 - missing GPU API automatically selects real WASM provider configuration\n  ---\n  duration_ms: 0.1015\n  type: 'test'\n  ...\n# Subtest: GPU without FP16 selects WASM and explains the reason\nok 3 - GPU without FP16 selects WASM and explains the reason\n  ---\n  duration_ms: 0.053958\n  type: 'test'\n  ...\n# Subtest: initialization failure retries WASM, while explicit WebGPU reports failure\nok 4 - initialization failure retries WASM, while explicit WebGPU reports failure\n  ---\n  duration_ms: 0.207791\n  type: 'test'\n  ...\n# Subtest: rejects malformed, nonfinite, and non-normalized vectors\nok 5 - rejects malformed, nonfinite, and non-normalized vectors\n  ---\n  duration_ms: 0.842208\n  type: 'test'\n  ...\n# Subtest: requires exact pinned model, supported precision and actual backend\nok 6 - requires exact pinned model, supported precision and actual backend\n  ---\n  duration_ms: 0.103542\n  type: 'test'\n  ...\n# Subtest: validates every chunk before accepting a request\nok 7 - validates every chunk before accepting a request\n  ---\n  duration_ms: 0.749291\n  type: 'test'\n  ...\n# Subtest: library identifiers cannot alter SQL or point at arbitrary tables\nok 8 - library identifiers cannot alter SQL or point at arbitrary tables\n  ---\n  duration_ms: 0.138916\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.731792\n"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 3.333633166,
+      "output": "\n> stepfun-local-lens@1.0.0 build\n> node scripts/prepare_ort.mjs && tsc --noEmit && vite build\n\nONNX Runtime browser assets ready.\nvite v6.4.5 building for production...\ntransforming...\n✓ 7 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                             0.52 kB │ gzip:     0.42 kB\ndist/assets/embedding.worker-CNck1vL8.js                  871.98 kB\ndist/assets/ort-wasm-simd-threaded.jsep-B0T3yYHD.wasm  21,596.02 kB │ gzip: 5,087.10 kB\ndist/assets/index-DFUa7oJ5.css                             10.49 kB │ gzip:     3.12 kB\ndist/assets/index-CemuX2r2.js                              25.45 kB │ gzip:    11.42 kB\n✓ built in 1.08s\n"
+    }
+  ],
+  "sourceHashes": {
+    "src/backend.ts": "8e46fa78b7bad130e81c75a9f4a5912f6c9f035f74e70b5eebf899ed25b95f5f",
+    "src/benchmark.ts": "ae3a8647842d8ae4096363a164a9dd149526dc32d5bfbb69e21bed8bdeee0376",
+    "src/embedding.worker.ts": "b4c7cde9a2257e085988efa3e185058711c6ac78a7590b39e9d5316f6bfc41df",
+    "src/engine.ts": "165874f5a28af030040680903b6f05b4cf0fa1047ed30a22ad3b6f31c12c0bad",
+    "src/fixtures.ts": "31c30bc69f29fd6432a84b1aafddf609d31d38c34182ac75a440bfd37e54ec80",
+    "src/main.ts": "80fd9344a377fc07fa15d898da7f4a2ea5709d70d4346ce5cb48a73279f0f983",
+    "src/style.css": "e4d19b5da0bdbb96d367e46db43f8693629e87b4e554d8b917f9957203c522dd",
+    "server/database.mjs": "239f00635a86a11946a6290e06b5db81ccdb90007a92e7252d64ff3e2102127f",
+    "server/index.mjs": "2ed70d0c885ef4907b47e1aea621a6a10e882aaeefd394ffadc8fb0e9ee31092",
+    "server/validation.mjs": "893d4b24c0f42b20dbfb0388ba5d6e198c239d2d23c9ceb5362aa0934f916add"
+  }
+}

@@ -1,0 +1,1051 @@
+Window: "GPU Internals", App: Microsoft Edge.
+0 标准窗口 GPU Internals - Microsoft Edge, URL: edge://gpu/, Secondary Actions: Raise
+	1 container GPU Internals - Microsoft Edge, URL: edge://gpu/
+		2 container
+			3 container
+				4 工具栏 应用栏
+					5 按钮 返回
+					6 按钮 刷新
+					7 container
+						8 弹出式按钮 查看站点信息
+						9 文本栏 (settable) 地址和搜索栏, Value: edge://gpu, Placeholder: 搜索或输入 Web 地址
+						10 按钮 将此页面添加到收藏夹(⌘D)
+					11 按钮 收藏夹
+					12 按钮 用户配置 1 个人资料，请登录
+					13 按钮 设置及其他
+					14 按钮 聊天
+				15 container
+					16 滚动区
+						17 HTML 内容 GPU Internals, URL: edge://gpu/
+							18 按钮 Download Report to File
+							19 标题 Graphics Feature Status, Value: 3
+								20 文本 Graphics Feature Status
+							21 内容列表
+								22 container
+									23 AXListMarker •
+									24 text Canvas:  Software only. Hardware acceleration disabled
+								25 container
+									26 AXListMarker •
+									27 text Direct Rendering Display Compositor:  Disabled
+								28 container
+									29 AXListMarker •
+									30 text Compositing:  Software only. Hardware acceleration disabled
+								31 container
+									32 AXListMarker •
+									33 text Multiple Raster Threads:  Disabled
+								34 container
+									35 AXListMarker •
+									36 text OpenGL:  Disabled
+								37 container
+									38 AXListMarker •
+									39 text Rasterization:  Software only. Hardware acceleration disabled
+								40 container
+									41 AXListMarker •
+									42 text Raw Draw:  Disabled
+								43 container
+									44 AXListMarker •
+									45 text Skia Graphite:  Disabled
+								46 container
+									47 AXListMarker •
+									48 text TreesInViz:  Disabled
+								49 container
+									50 AXListMarker •
+									51 text Video Decode:  Software only. Hardware acceleration disabled
+								52 container
+									53 AXListMarker •
+									54 text Video Encode:  Software only. Hardware acceleration disabled
+								55 container
+									56 AXListMarker •
+									57 text WebGL:  Disabled
+								58 container
+									59 AXListMarker •
+									60 text WebGPU:  Disabled
+								61 container
+									62 AXListMarker •
+									63 text WebNN:  Disabled
+							64 标题 Version Information, Value: 3
+								65 文本 Version Information
+							66 表格
+								67 row
+									68 单元格
+										69 文本 Data exported
+									70 单元格
+										71 文本 2026-10-27T15:08:03.043Z
+								72 row
+									73 单元格
+										74 文本 Chrome version
+									75 单元格
+										76 文本 Edg/156.0.4314.50
+								77 row
+									78 单元格
+										79 文本 Operating system
+									80 单元格
+										81 文本 Mac OS X 27.0.1
+								82 row
+									83 单元格
+										84 文本 Software rendering list URL
+									85 单元格
+										86 文本 https://chromium.googlesource.com/chromium/src/+/29eb03535d5f2f4f899b95f22a92413ffde5284e/gpu/config/software_rendering_list.json
+								87 row
+									88 单元格
+										89 文本 Driver bug list URL
+									90 单元格
+										91 文本 https://chromium.googlesource.com/chromium/src/+/29eb03535d5f2f4f899b95f22a92413ffde5284e/gpu/config/gpu_driver_bug_list.json
+								92 row
+									93 单元格
+										94 文本 ANGLE commit id
+									95 单元格
+										96 文本 09dc4bea9c40
+								97 row
+									98 单元格
+										99 文本 2D graphics backend
+									100 单元格
+										101 文本 Skia/156 886e42fda11610a56dd1b22e8697e27f9d1e34f2
+								102 row
+									103 单元格
+										104 文本 Command Line
+									105 单元格
+										106 文本 /private/tmp/stepfun-edge-expanded/MicrosoftEdge-156.0.4314.50.pkg/Payload/Microsoft Edge.app/Contents/MacOS/Microsoft Edge --restart --flag-switches-begin --flag-switches-end
+							107 标题 Driver Information, Value: 3
+								108 文本 Driver Information
+							109 表格
+								110 row
+									111 单元格
+										112 文本 Initialization time
+									113 单元格
+										114 文本 0
+								115 row
+									116 单元格
+										117 文本 In-process GPU
+									118 单元格
+										119 文本 false
+								120 row
+									121 单元格
+										122 文本 Skia Backend
+									123 单元格
+										124 文本 None
+								125 row
+									126 单元格
+										127 文本 Passthrough Command Decoder
+									128 单元格
+										129 文本 true
+								130 row
+									131 单元格
+										132 文本 Sandboxed
+									133 单元格
+										134 文本 true
+								135 row
+									136 单元格
+										137 文本 GPU0
+									138 单元格
+										139 文本 VENDOR= 0x0000, DEVICE=0x0000
+								140 row
+									141 单元格
+										142 文本 Optimus
+									143 单元格
+										144 文本 false
+								145 row
+									146 单元格
+										147 文本 AMD switchable
+									148 单元格
+										149 文本 false
+								150 row
+									151 单元格
+										152 文本 Pixel shader version
+								153 row
+									154 单元格
+										155 文本 Vertex shader version
+								156 row
+									157 单元格
+										158 文本 Max. MSAA samples
+								159 row
+									160 单元格
+										161 文本 Machine model name
+								162 row
+									163 单元格
+										164 文本 Machine model version
+								165 row
+									166 单元格
+										167 文本 GL implementation parts
+									168 单元格
+										169 文本 (gl=disabled,angle=none)
+								170 row
+									171 单元格
+										172 文本 Display type
+								173 row
+									174 单元格
+										175 文本 GL_VENDOR
+									176 单元格
+										177 文本 Disabled
+								178 row
+									179 单元格
+										180 文本 GL_RENDERER
+									181 单元格
+										182 文本 Disabled
+								183 row
+									184 单元格
+										185 文本 GL_VERSION
+									186 单元格
+										187 文本 Disabled
+								188 row
+									189 单元格
+										190 文本 GL_EXTENSIONS
+								191 row
+									192 单元格
+										193 文本 Disabled Extensions
+								194 row
+									195 单元格
+										196 文本 Disabled WebGL Extensions
+								197 row
+									198 单元格
+										199 文本 Window system binding vendor
+								200 row
+									201 单元格
+										202 文本 Window system binding version
+								203 row
+									204 单元格
+										205 文本 Window system binding extensions
+								206 row
+									207 单元格
+										208 文本 Direct rendering version
+									209 单元格
+										210 文本 unknown
+								211 row
+									212 单元格
+										213 文本 Reset notification strategy
+									214 单元格
+										215 文本 0x0000
+								216 row
+									217 单元格
+										218 文本 GPU process crash count
+									219 单元格
+										220 文本 0
+							221 标题 Problems Detected, Value: 3
+								222 文本 Problems Detected
+							223 内容列表
+								224 container
+									225 AXListMarker •
+									226 text WebGPU has been disabled via blocklist or the command line. Disabled Features:  webgpu
+								227 container
+									228 AXListMarker •
+									229 text Accelerated rasterization has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  rasterization
+								230 container
+									231 AXListMarker •
+									232 text Accelerated video encode has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  video_encode
+								233 container
+									234 AXListMarker •
+									235 text Accelerated video decode has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  video_decode
+								236 container
+									237 AXListMarker •
+									238 text WebGL has been disabled via blocklist or the command line. Disabled Features:  webgl
+								239 container
+									240 AXListMarker •
+									241 text Gpu compositing has been disabled, either via blocklist, about:flags or the command line. The browser will fall back to software compositing and hardware acceleration will be unavailable. Disabled Features:  gpu_compositing
+								242 container
+									243 AXListMarker •
+									244 text Accelerated 2D canvas is unavailable: either disabled via blocklist or the command line. Disabled Features:  2d_canvas
+								245 container
+									246 AXListMarker •
+									247 text GPU process was unable to boot: GPU access is disabled in chrome://settings. Disabled Features:  all
+							248 标题 Dawn Info, Value: 3
+								249 文本 Dawn Info
+							250 内容列表
+								251 标题 <Integrated GPU> Metal backend - Apple M5, Value: 3
+									252 文本 <Integrated GPU> Metal backend - Apple M5
+								253 标题 [WebGPU Status], Value: 4
+									254 文本 [WebGPU Status]
+								255 container
+									256 AXListMarker •
+									257 文本 Available
+								258 标题 [Adapter Supported Features], Value: 4
+									259 文本 [Adapter Supported Features]
+								260 container
+									261 AXListMarker •
+									262 文本 core-features-and-limits
+								263 container
+									264 AXListMarker •
+									265 文本 depth-clip-control
+								266 container
+									267 AXListMarker •
+									268 文本 depth32float-stencil8
+								269 container
+									270 AXListMarker •
+									271 文本 texture-compression-bc
+								272 container
+									273 AXListMarker •
+									274 文本 texture-compression-bc-sliced-3d
+								275 container
+									276 AXListMarker •
+									277 文本 texture-compression-etc2
+								278 container
+									279 AXListMarker •
+									280 文本 texture-compression-astc
+								281 container
+									282 AXListMarker •
+									283 文本 texture-compression-astc-sliced-3d
+								284 container
+									285 AXListMarker •
+									286 文本 timestamp-query
+								287 container
+									288 AXListMarker •
+									289 文本 indirect-first-instance
+								290 container
+									291 AXListMarker •
+									292 文本 shader-f16
+								293 container
+									294 AXListMarker •
+									295 文本 rg11b10ufloat-renderable
+								296 container
+									297 AXListMarker •
+									298 文本 bgra8unorm-storage
+								299 container
+									300 AXListMarker •
+									301 文本 float32filterable
+								302 container
+									303 AXListMarker •
+									304 文本 float32blendable
+								305 container
+									306 AXListMarker •
+									307 文本 clip-distances
+								308 container
+									309 AXListMarker •
+									310 文本 dual-source-blending
+								311 container
+									312 AXListMarker •
+									313 文本 subgroups
+								314 container
+									315 AXListMarker •
+									316 文本 texture-formats-tier1
+								317 container
+									318 AXListMarker •
+									319 文本 texture-formats-tier2
+								320 container
+									321 AXListMarker •
+									322 文本 primitive-index
+								323 container
+									324 AXListMarker •
+									325 文本 texture-component-swizzle
+								326 container
+									327 AXListMarker •
+									328 文本 subgroup-size-control
+								329 container
+									330 AXListMarker •
+									331 文本 texture-compression-unaligned
+								332 container
+									333 AXListMarker •
+									334 文本 dawn-internal-usages
+								335 container
+									336 AXListMarker •
+									337 文本 dawn-multi-planar-formats
+								338 container
+									339 AXListMarker •
+									340 文本 dawn-native
+								341 container
+									342 AXListMarker •
+									343 文本 implicit-device-synchronization
+								344 container
+									345 AXListMarker •
+									346 文本 transient-attachments
+								347 container
+									348 AXListMarker •
+									349 文本 unorm16texture-formats
+								350 container
+									351 AXListMarker •
+									352 文本 multi-planar-format-p010
+								353 container
+									354 AXListMarker •
+									355 文本 multi-planar-render-targets
+								356 container
+									357 AXListMarker •
+									358 文本 adapter-properties-memory-heaps
+								359 container
+									360 AXListMarker •
+									361 文本 dawn-format-capabilities
+								362 container
+									363 AXListMarker •
+									364 文本 shared-texture-memory-io-surface
+								365 container
+									366 AXListMarker •
+									367 文本 shared-fence-mtl-shared-event
+								368 container
+									369 AXListMarker •
+									370 文本 shader-module-compilation-options
+								371 container
+									372 AXListMarker •
+									373 文本 dawn-load-resolve-texture
+								374 container
+									375 AXListMarker •
+									376 文本 flexible-texture-views
+								377 container
+									378 AXListMarker •
+									379 文本 unorm16formats-for-external-texture
+								380 container
+									381 AXListMarker •
+									382 文本 dawn-allow-undefined-load-store-op
+								383 标题 [Enabled Toggle Names], Value: 4
+									384 文本 [Enabled Toggle Names]
+								385 container
+									386 AXListMarker •
+									387 文本 always_resolve_into_zero_level_and_layer:
+									388 link https://crbug.com/dawn/56, Value: crbug.com/dawn/56
+									389 文本 : When the resolve target is a texture view that is created on the non-zero level or layer of a texture, we first resolve into a temporarily 2D texture with only one mipmap level and one array layer, and copy the result of MSAA resolve into the true resolve target. This workaround is enabled by default on the Metal drivers that have bugs when setting non-zero resolveLevel or resolveSlice. It is also enabled by default on Qualcomm Vulkan drivers, which have similar bugs.
+								390 container
+									391 AXListMarker •
+									392 文本 lazy_clear_resource_on_first_use:
+									393 link https://crbug.com/dawn/145, Value: crbug.com/dawn/145
+									394 文本 : Clears resource to zero on first usage. This initializes the resource so that no dirty bits from recycled memory is present in the new resource.
+								395 container
+									396 AXListMarker •
+									397 文本 metal_enable_vertex_pulling:
+									398 link https://crbug.com/dawn/480, Value: crbug.com/dawn/480
+									399 文本 : Uses vertex pulling to protect out-of-bounds reads on Metal
+								400 container
+									401 AXListMarker •
+									402 文本 disallow_spirv:
+									403 link https://crbug.com/1214923, Value: crbug.com/1214923
+									404 文本 : Disallow usage of SPIR-V completely so that only WGSL is used for shader modules. This is useful to prevent a Chromium renderer process from successfully sending SPIR-V code to be compiled in the GPU process.
+								405 container
+									406 AXListMarker •
+									407 文本 disable_demote_to_helper:
+									408 link https://crbug.com/42250787, Value: crbug.com/42250787
+									409 文本 : Disables the conversion of discard to demote to helper thread in the IR transform
+								410 container
+									411 AXListMarker •
+									412 文本 timestamp_quantization:
+									413 link https://crbug.com/dawn/1800, Value: crbug.com/dawn/1800
+									414 文本 : Enable timestamp queries quantization to reduce the precision of timers that can be created with timestamp queries.
+								415 container
+									416 AXListMarker •
+									417 文本 metal_use_mock_blit_encoder_for_write_timestamp:
+									418 link https://crbug.com/dawn/1473, Value: crbug.com/dawn/1473
+									419 文本 : Add mock blit command to blit encoder when encoding writeTimestamp as workaround on Metal.This toggle is enabled by default on Metal backend where GPU counters cannot be stored tosampleBufferAttachments on empty blit encoder.
+								420 container
+									421 AXListMarker •
+									422 文本 metal_polyfill_unpack_2x16_snorm:
+									423 link https://crbug.com/407109055, Value: crbug.com/407109055
+									424 文本 : Polyfill unpack2x16snorm for MSL due to CTS failures on Mac AMD and M3+ devices.
+								425 container
+									426 AXListMarker •
+									427 文本 metal_polyfill_unpack_2x16_unorm:
+									428 link https://crbug.com/449576833, Value: crbug.com/449576833
+									429 文本 : Polyfill unpack2x16unorm for MSL due to CTS failures on Mac M3+ devices.
+								430 container
+									431 AXListMarker •
+									432 文本 metal_fill_empty_occlusion_queries_with_zero:
+									433 link https://crbug.com/dawn/1707, Value: crbug.com/dawn/1707
+									434 文本 : Apple GPUs leave stale results in the visibility result buffer instead of writing zero if an occlusion query is empty. Workaround this by explicitly filling it with zero if there are no draw calls.
+								435 container
+									436 AXListMarker •
+									437 文本 metal_serialize_timestamp_generation_and_resolution:
+									438 link crbug.com/372698905, Value: edge://gpu/crbug.com/372698905
+									439 文本 : Newer Apple GPUs can race on query set resolution with timestamp writing from earlier compute passes. This can be worked around by signaling and waiting for a shared event in between timestamp generation and resolution.
+								440 container
+									441 AXListMarker •
+									442 文本 enable_integer_range_analysis_in_robustness:
+									443 link https://crbug.com/348701956, Value: crbug.com/348701956
+									444 文本 : Compute the range of the index with Integer Range Analysis in the robustness transform and skip doing index clamping when the out of bound access cannot happen.
+								445 container
+									446 AXListMarker •
+									447 文本 blob_cache_hash_validation:
+									448 link https://crbug.com/429938352, Value: crbug.com/429938352
+									449 文本 : Enable hash validation when loading/storing from/to the blob cache
+								450 container
+									451 AXListMarker •
+									452 文本 wait_is_thread_safe:
+									453 link https://crbug.com/412761228, Value: crbug.com/412761228
+									454 文本 : WaitFor* functions are thread-safe and can be called without the device-lock if implicit synchronization is enabled.
+								455 container
+									456 AXListMarker •
+									457 文本 spontaneous_queue_events:
+									458 link https://crbug.com/412761228, Value: crbug.com/412761228
+									459 文本 : Queue events spontaneously complete, either via a dedicated Dawn owned thread, or backend specific implementations.
+								460 标题 [WebGPU Required Toggles - enabled], Value: 4
+									461 文本 [WebGPU Required Toggles - enabled]
+								462 container
+									463 AXListMarker •
+									464 文本 disallow_spirv:
+									465 link https://crbug.com/1214923, Value: crbug.com/1214923
+									466 文本 : Disallow usage of SPIR-V completely so that only WGSL is used for shader modules. This is useful to prevent a Chromium renderer process from successfully sending SPIR-V code to be compiled in the GPU process.
+								467 container
+									468 AXListMarker •
+									469 文本 timestamp_quantization:
+									470 link https://crbug.com/dawn/1800, Value: crbug.com/dawn/1800
+									471 文本 : Enable timestamp queries quantization to reduce the precision of timers that can be created with timestamp queries.
+								472 标题 <CPU> Vulkan backend - SwiftShader Device (LLVM 10.0.0), Value: 3
+									473 文本 <CPU> Vulkan backend - SwiftShader Device (LLVM 10.0.0)
+								474 标题 [WebGPU Status], Value: 4
+									475 文本 [WebGPU Status]
+								476 container
+									477 AXListMarker •
+									478 文本 Blocklisted - crbug.com/40057808: CPU adapters not fully tested or conformant. |
+								479 标题 [Adapter Supported Features], Value: 4
+									480 文本 [Adapter Supported Features]
+								481 container
+									482 AXListMarker •
+									483 文本 core-features-and-limits
+								484 container
+									485 AXListMarker •
+									486 文本 depth-clip-control
+								487 container
+									488 AXListMarker •
+									489 文本 depth32float-stencil8
+								490 container
+									491 AXListMarker •
+									492 文本 texture-compression-bc
+								493 container
+									494 AXListMarker •
+									495 文本 texture-compression-bc-sliced-3d
+								496 container
+									497 AXListMarker •
+									498 文本 texture-compression-etc2
+								499 container
+									500 AXListMarker •
+									501 文本 texture-compression-astc
+								502 container
+									503 AXListMarker •
+									504 文本 texture-compression-astc-sliced-3d
+								505 container
+									506 AXListMarker •
+									507 文本 timestamp-query
+								508 container
+									509 AXListMarker •
+									510 文本 indirect-first-instance
+								511 container
+									512 AXListMarker •
+									513 文本 rg11b10ufloat-renderable
+								514 container
+									515 AXListMarker •
+									516 文本 bgra8unorm-storage
+								517 container
+									518 AXListMarker •
+									519 文本 float32filterable
+								520 container
+									521 AXListMarker •
+									522 文本 float32blendable
+								523 container
+									524 AXListMarker •
+									525 文本 clip-distances
+								526 container
+									527 AXListMarker •
+									528 文本 subgroups
+								529 container
+									530 AXListMarker •
+									531 文本 texture-component-swizzle
+								532 container
+									533 AXListMarker •
+									534 文本 subgroup-size-control
+								535 container
+									536 AXListMarker •
+									537 文本 texture-compression-unaligned
+								538 container
+									539 AXListMarker •
+									540 文本 dawn-internal-usages
+								541 container
+									542 AXListMarker •
+									543 文本 dawn-multi-planar-formats
+								544 container
+									545 AXListMarker •
+									546 文本 dawn-native
+								547 container
+									548 AXListMarker •
+									549 文本 implicit-device-synchronization
+								550 container
+									551 AXListMarker •
+									552 文本 transient-attachments
+								553 container
+									554 AXListMarker •
+									555 文本 unorm16texture-formats
+								556 container
+									557 AXListMarker •
+									558 文本 adapter-properties-memory-heaps
+								559 container
+									560 AXListMarker •
+									561 文本 adapter-properties-vk
+								562 container
+									563 AXListMarker •
+									564 文本 dawn-format-capabilities
+								565 container
+									566 AXListMarker •
+									567 文本 shared-texture-memory-opaque-fd
+								568 container
+									569 AXListMarker •
+									570 文本 dawn-load-resolve-texture
+								571 container
+									572 AXListMarker •
+									573 文本 flexible-texture-views
+								574 container
+									575 AXListMarker •
+									576 文本 unorm16formats-for-external-texture
+								577 container
+									578 AXListMarker •
+									579 文本 dawn-allow-undefined-load-store-op
+								580 标题 [Enabled Toggle Names], Value: 4
+									581 文本 [Enabled Toggle Names]
+								582 container
+									583 AXListMarker •
+									584 文本 lazy_clear_resource_on_first_use:
+									585 link https://crbug.com/dawn/145, Value: crbug.com/dawn/145
+									586 文本 : Clears resource to zero on first usage. This initializes the resource so that no dirty bits from recycled memory is present in the new resource.
+								587 container
+									588 AXListMarker •
+									589 文本 use_temporary_buffer_in_texture_to_texture_copy:
+									590 link https://crbug.com/dawn/42, Value: crbug.com/dawn/42
+									591 文本 : Split texture-to-texture copy into two copies: copy from source texture into a temporary buffer, and copy from the temporary buffer into the destination texture when copying between compressed textures that don't have block-aligned sizes. This workaround is enabled by default on all Vulkan drivers to solve an issue in the Vulkan SPEC about the texture-to-texture copies with compressed formats. See #1005 (https://github.com/KhronosGroup/Vulkan-Docs/issues/1005) for more details.
+								592 container
+									593 AXListMarker •
+									594 文本 vulkan_use_d32s8:
+									595 link https://crbug.com/dawn/286, Value: crbug.com/dawn/286
+									596 文本 : Vulkan mandates support of either D32_FLOAT_S8 or D24_UNORM_S8. When available the backend will use D32S8 (toggle to on) but setting the toggle to off will make it use the D24S8 format when possible.
+								597 container
+									598 AXListMarker •
+									599 文本 vulkan_use_s8:
+									600 link https://crbug.com/dawn/666, Value: crbug.com/dawn/666
+									601 文本 : Vulkan has a pure stencil8 format but it is not universally available. When this toggle is on, the backend will use S8 for the stencil8 format, otherwise it will fallback to D32S8 or D24S8.
+								602 container
+									603 AXListMarker •
+									604 文本 disallow_spirv:
+									605 link https://crbug.com/1214923, Value: crbug.com/1214923
+									606 文本 : Disallow usage of SPIR-V completely so that only WGSL is used for shader modules. This is useful to prevent a Chromium renderer process from successfully sending SPIR-V code to be compiled in the GPU process.
+								607 container
+									608 AXListMarker •
+									609 文本 vulkan_use_demote_to_helper_invocation_extension:
+									610 link https://crbug.com/42250787, Value: crbug.com/42250787
+									611 文本 : Sets the use of the vulkan demote to helper extension
+								612 container
+									613 AXListMarker •
+									614 文本 use_placeholder_fragment_in_vertex_only_pipeline:
+									615 link https://crbug.com/dawn/136, Value: crbug.com/dawn/136
+									616 文本 : Use a placeholder empty fragment shader in vertex only render pipeline. This toggle must be enabled for OpenGL ES backend, the Vulkan Backend, and serves as a workaround by default enabled on some Metal devices with Intel GPU to ensure the depth result is correct.
+								617 container
+									618 AXListMarker •
+									619 文本 timestamp_quantization:
+									620 link https://crbug.com/dawn/1800, Value: crbug.com/dawn/1800
+									621 文本 : Enable timestamp queries quantization to reduce the precision of timers that can be created with timestamp queries.
+								622 container
+									623 AXListMarker •
+									624 文本 use_vulkan_zero_initialize_workgroup_memory_extension:
+									625 link https://crbug.com/dawn/1302, Value: crbug.com/dawn/1302
+									626 文本 : Initialize workgroup memory with OpConstantNull on Vulkan when the Vulkan extension VK_KHR_zero_initialize_workgroup_memory is supported.
+								627 container
+									628 AXListMarker •
+									629 文本 use_vulkan_memory_model:
+									630 link https://crbug.com/392606604, Value: crbug.com/392606604
+									631 文本 : Use the Vulkan Memory Model if available.
+								632 container
+									633 AXListMarker •
+									634 文本 vulkan_direct_variable_access_transform_handle:
+									635 link https://crbug.com/387000529, Value: crbug.com/387000529
+									636 文本 : Transform handles using direct variable access.
+								637 container
+									638 AXListMarker •
+									639 文本 enable_integer_range_analysis_in_robustness:
+									640 link https://crbug.com/348701956, Value: crbug.com/348701956
+									641 文本 : Compute the range of the index with Integer Range Analysis in the robustness transform and skip doing index clamping when the out of bound access cannot happen.
+								642 container
+									643 AXListMarker •
+									644 文本 use_spirv_1_4:
+									645 link https://crbug.com/422421915, Value: crbug.com/422421915
+									646 文本 : Use SPIR-V 1.4 if available
+								647 container
+									648 AXListMarker •
+									649 文本 blob_cache_hash_validation:
+									650 link https://crbug.com/429938352, Value: crbug.com/429938352
+									651 文本 : Enable hash validation when loading/storing from/to the blob cache
+								652 container
+									653 AXListMarker •
+									654 文本 decompose_uniform_buffers:
+									655 link https://crbug.com/448452698, Value: crbug.com/448452698
+									656 文本 : Decompose uniform buffers into arrays of vec4<u32> on backends for Vulkan and OpenGL.
+								657 container
+									658 AXListMarker •
+									659 文本 vulkan_use_dynamic_rendering:
+									660 link https://crbug.com/dawn/463893794, Value: crbug.com/dawn/463893794
+									661 文本 : Makes use of VK_KHR_dynamic_rendering to implement WebGPU RenderPass.
+								662 container
+									663 AXListMarker •
+									664 文本 enable_spirv_validation:
+									665 link https://crbug.com/473526415, Value: crbug.com/473526415
+									666 文本 : Enable validation of SPIR-V generated by Tint.
+								667 container
+									668 AXListMarker •
+									669 文本 vulkan_use_create_render_pass_2:
+									670 link https://crbug.com/chromium/463893793, Value: crbug.com/chromium/463893793
+									671 文本 : Makes use of VK_KHR_create_renderpass2 when creating VkRenderPass objects. Ignored when vulkan_use_dynamic_rendering is enabled.
+								672 container
+									673 AXListMarker •
+									674 文本 vulkan_use_rasterization_order_attachment_access:
+									675 link https://crbug.com/42241389, Value: crbug.com/42241389
+									676 文本 : Use VK_EXT_rasterization_order_attachment_access when it is available.
+								677 container
+									678 AXListMarker •
+									679 文本 wait_is_thread_safe:
+									680 link https://crbug.com/412761228, Value: crbug.com/412761228
+									681 文本 : WaitFor* functions are thread-safe and can be called without the device-lock if implicit synchronization is enabled.
+								682 标题 [WebGPU Required Toggles - enabled], Value: 4
+									683 文本 [WebGPU Required Toggles - enabled]
+								684 container
+									685 AXListMarker •
+									686 文本 disallow_spirv:
+									687 link https://crbug.com/1214923, Value: crbug.com/1214923
+									688 文本 : Disallow usage of SPIR-V completely so that only WGSL is used for shader modules. This is useful to prevent a Chromium renderer process from successfully sending SPIR-V code to be compiled in the GPU process.
+								689 container
+									690 AXListMarker •
+									691 文本 timestamp_quantization:
+									692 link https://crbug.com/dawn/1800, Value: crbug.com/dawn/1800
+									693 文本 : Enable timestamp queries quantization to reduce the precision of timers that can be created with timestamp queries.
+							694 标题 Compositor Information, Value: 3
+								695 文本 Compositor Information
+							696 表格
+								697 row
+									698 单元格
+										699 文本 Tile Update Mode
+									700 单元格
+										701 文本 Zero-copy
+								702 row
+									703 单元格
+										704 文本 Partial Raster
+									705 单元格
+										706 文本 Enabled
+							707 标题 Display(s) Information, Value: 3
+								708 文本 Display(s) Information
+							709 表格
+								710 row
+									711 单元格
+										712 文本 Info
+									713 单元格
+										714 文本 Display[1] bounds=[0,0 1512x982], workarea=[0,33 1512x877], scale=2, rotation=0, panel_rotation=0 internal detected
+								715 row
+									716 单元格
+										717 文本 Color space (SDR)
+									718 单元格
+										719 文本 {primaries:P3, transfer:SRGB, matrix:RGB, range:FULL}
+								720 row
+									721 单元格
+										722 文本 Buffer format (SDR)
+									723 单元格
+										724 文本 BGRA_8888
+								725 row
+									726 单元格
+										727 文本 Color space (HDR)
+									728 单元格
+										729 文本 {primaries:BT709, transfer:SRGB_HDR, matrix:RGB, range:FULL}
+								730 row
+									731 单元格
+										732 文本 Buffer format (HDR)
+									733 单元格
+										734 文本 RGBA_F16
+								735 row
+									736 单元格
+										737 文本 Color volume
+									738 单元格
+										739 文本 {name:'p3', r:[0.6800, 0.3200], g:[0.2650, 0.6900], b:[0.1500, 0.0600], w:[0.3127, 0.3290]}
+								740 row
+									741 单元格
+										742 文本 SDR white level in nits
+									743 单元格
+										744 文本 203
+								745 row
+									746 单元格
+										747 文本 HDR relative maximum luminance
+									748 单元格
+										749 文本 1.2000000476837158
+								750 row
+									751 单元格
+										752 文本 Bits per color component
+									753 单元格
+										754 文本 10
+								755 row
+									756 单元格
+										757 文本 Bits per pixel
+									758 单元格
+										759 文本 30
+								760 row
+									761 单元格
+										762 文本 Refresh Rate in Hz
+									763 单元格
+										764 文本 120.0006103515625
+							765 标题 Video Acceleration Information, Value: 3
+								766 文本 Video Acceleration Information
+							767 表格
+								768 row
+									769 单元格
+										770 文本 Decoding
+								771 row
+									772 单元格
+										773 文本 Encoding
+								774 row
+									775 单元格
+										776 文本 Encode h264 baseline
+									777 单元格
+										778 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps.
+								779 row
+									780 单元格
+										781 文本 Encode h264 baseline
+									782 单元格
+										783 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps.
+								784 row
+									785 单元格
+										786 文本 Encode h264 baseline
+									787 单元格
+										788 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).
+								789 row
+									790 单元格
+										791 文本 Encode h264 baseline
+									792 单元格
+										793 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).
+								794 row
+									795 单元格
+										796 文本 Encode h264 main
+									797 单元格
+										798 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps.
+								799 row
+									800 单元格
+										801 文本 Encode h264 main
+									802 单元格
+										803 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps.
+								804 row
+									805 单元格
+										806 文本 Encode h264 main
+									807 单元格
+										808 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).
+								809 row
+									810 单元格
+										811 文本 Encode h264 main
+									812 单元格
+										813 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).
+								814 row
+									815 单元格
+										816 文本 Encode h264 high
+									817 单元格
+										818 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps.
+								819 row
+									820 单元格
+										821 文本 Encode h264 high
+									822 单元格
+										823 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps.
+								824 row
+									825 单元格
+										826 文本 Encode h264 high
+									827 单元格
+										828 文本 16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).
+								829 row
+									830 单元格
+										831 文本 Encode h264 high
+									832 单元格
+										833 文本 16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).
+							834 标题 Vulkan Information, Value: 3
+								835 文本 Vulkan Information
+							836 标题 Device Performance Information, Value: 3
+								837 文本 Device Performance Information
+							838 标题 Driver Information for Hardware GPU, Value: 3
+								839 文本 Driver Information for Hardware GPU
+							840 表格
+								841 row
+									842 单元格
+										843 文本 Initialization time
+									844 单元格
+										845 文本 0
+								846 row
+									847 单元格
+										848 文本 In-process GPU
+									849 单元格
+										850 文本 false
+								851 row
+									852 单元格
+										853 文本 Skia Backend
+									854 单元格
+										855 文本 None
+								856 row
+									857 单元格
+										858 文本 Passthrough Command Decoder
+									859 单元格
+										860 文本 true
+								861 row
+									862 单元格
+										863 文本 Sandboxed
+									864 单元格
+										865 文本 true
+								866 row
+									867 单元格
+										868 文本 GPU0
+									869 单元格
+										870 文本 VENDOR= 0x0000, DEVICE=0x0000
+								871 row
+									872 单元格
+										873 文本 Optimus
+									874 单元格
+										875 文本 false
+								876 row
+									877 单元格
+										878 文本 AMD switchable
+									879 单元格
+										880 文本 false
+								881 row
+									882 单元格
+										883 文本 Pixel shader version
+								884 row
+									885 单元格
+										886 文本 Vertex shader version
+								887 row
+									888 单元格
+										889 文本 Max. MSAA samples
+								890 row
+									891 单元格
+										892 文本 Machine model name
+								893 row
+									894 单元格
+										895 文本 Machine model version
+								896 row
+									897 单元格
+										898 文本 GL implementation parts
+									899 单元格
+										900 文本 (gl=disabled,angle=none)
+								901 row
+									902 单元格
+										903 文本 Display type
+								904 row
+									905 单元格
+										906 文本 GL_VENDOR
+									907 单元格
+										908 文本 Disabled
+								909 row
+									910 单元格
+										911 文本 GL_RENDERER
+									912 单元格
+										913 文本 Disabled
+								914 row
+									915 单元格
+										916 文本 GL_VERSION
+									917 单元格
+										918 文本 Disabled
+								919 row
+									920 单元格
+										921 文本 GL_EXTENSIONS
+								922 row
+									923 单元格
+										924 文本 Disabled Extensions
+								925 row
+									926 单元格
+										927 文本 Disabled WebGL Extensions
+								928 row
+									929 单元格
+										930 文本 Window system binding vendor
+								931 row
+									932 单元格
+										933 文本 Window system binding version
+								934 row
+									935 单元格
+										936 文本 Window system binding extensions
+								937 row
+									938 单元格
+										939 文本 Direct rendering version
+									940 单元格
+										941 文本 unknown
+								942 row
+									943 单元格
+										944 文本 Reset notification strategy
+									945 单元格
+										946 文本 0x0000
+								947 row
+									948 单元格
+										949 文本 GPU process crash count
+									950 单元格
+										951 文本 0
+							952 标题 Graphics Feature Status for Hardware GPU, Value: 3
+								953 文本 Graphics Feature Status for Hardware GPU
+							954 内容列表
+								955 container
+									956 AXListMarker •
+									957 text Canvas:  Software only. Hardware acceleration disabled
+								958 container
+									959 AXListMarker •
+									960 text Direct Rendering Display Compositor:  Disabled
+								961 container
+									962 AXListMarker •
+									963 text Compositing:  Software only. Hardware acceleration disabled
+								964 container
+									965 AXListMarker •
+									966 text Multiple Raster Threads:  Disabled
+								967 container
+									968 AXListMarker •
+									969 text OpenGL:  Disabled
+								970 container
+									971 AXListMarker •
+									972 text Rasterization:  Software only. Hardware acceleration disabled
+								973 container
+									974 AXListMarker •
+									975 text Raw Draw:  Disabled
+								976 container
+									977 AXListMarker •
+									978 text Skia Graphite:  Disabled
+								979 container
+									980 AXListMarker •
+									981 text TreesInViz:  Disabled
+								982 container
+									983 AXListMarker •
+									984 text Video Decode:  Software only. Hardware acceleration disabled
+								985 container
+									986 AXListMarker •
+									987 text Video Encode:  Software only. Hardware acceleration disabled
+								988 container
+									989 AXListMarker •
+									990 text WebGL:  Disabled
+								991 container
+									992 AXListMarker •
+									993 text WebGPU:  Disabled
+								994 container
+									995 AXListMarker •
+									996 text WebNN:  Disabled
+							997 标题 Problems Detected for Hardware GPU, Value: 3
+								998 文本 Problems Detected for Hardware GPU
+							999 内容列表
+								1000 container
+									1001 AXListMarker •
+									1002 text WebGPU has been disabled via blocklist or the command line. Disabled Features:  webgpu
+								1003 container
+									1004 AXListMarker •
+									1005 text Accelerated rasterization has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  rasterization
+								1006 container
+									1007 AXListMarker •
+									1008 text Accelerated video encode has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  video_encode
+								1009 container
+									1010 AXListMarker •
+									1011 text Accelerated video decode has been disabled, either via blocklist, about:flags or the command line. Disabled Features:  video_decode
+								1012 container
+									1013 AXListMarker •
+									1014 text WebGL has been disabled via blocklist or the command line. Disabled Features:  webgl
+								1015 container
+									1016 AXListMarker •
+									1017 text Gpu compositing has been disabled, either via blocklist, about:flags or the command line. The browser will fall back to software compositing and hardware acceleration will be unavailable. Disabled Features:  gpu_compositing
+								1018 container
+									1019 AXListMarker •
+									1020 text Accelerated 2D canvas is unavailable: either disabled via blocklist or the command line. Disabled Features:  2d_canvas
+								1021 container
+									1022 AXListMarker •
+									1023 text GPU process was unable to boot: GPU access is disabled in chrome://settings. Disabled Features:  all
+							1024 标题 Log Messages, Value: 3
+								1025 文本 Log Messages
+				1026 标签页组 标签页栏
+					1027 弹出式按钮 搜索标签页
+					1028 container
+						1029 标签页组
+							1030 标签 (selected, settable, boolean) GPU Internals, Value: on
+								1031 按钮 关闭标签页
+							1032 滚动区
+					1033 按钮 新建标签页
+	1034 关闭按钮
+	1035 全屏幕按钮 Help: 此按钮也可以执行缩放窗口的操作, Secondary Actions: 缩放窗口
+	1036 最小化按钮
+1037 menu bar
+	1038 Edge
+	1039 文件
+	1040 编辑
+	1041 查看
+	1042 历史记录
+	1043 收藏夹
+	1044 个人资料
+	1045 标签页
+	1046 窗口
+	1047 帮助
+
+The focused UI element is 17 HTML 内容 GPU Internals, URL: edge://gpu/

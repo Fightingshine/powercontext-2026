@@ -79,6 +79,10 @@ self.onmessage = async ({ data }) => {
           .map((e: any) => ({
             url: e.name,
             durationMs: e.duration,
+            requestStart: e.requestStart,
+            responseStart: e.responseStart,
+            responseEnd: e.responseEnd,
+            transferMs: Math.max(0, e.responseEnd - e.responseStart),
             transferBytes: e.transferSize,
             bodyBytes: e.decodedBodySize,
           })),

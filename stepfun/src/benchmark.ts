@@ -78,6 +78,33 @@ export async function benchmark(
           chunks,
           profile,
         });
+        let startupQuery;
+        if (repeat === 0) {
+          // Existing indexed documents, but a new model Worker: include model readiness
+          // in the first query, just as the app does after a page reload.
+          const started = performance.now();
+          const startupProfile = await engine.load(config);
+          const modelReadyMs = performance.now() - started;
+          const item = queries[0];
+          const q = await engine.embed([item.query], { query: true, batchSize: 1 });
+          const found = await api(`/libraries/${library.id}/search`, {
+            query: item.query,
+            embedding: q.embeddings[0],
+            profile: startupProfile,
+            k: 5,
+          });
+          document.querySelector("#benchmark-live")!.textContent = JSON.stringify(found.results);
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+          startupQuery = {
+            query: item.query,
+            modelReadyMs,
+            queryEmbedMs: q.embedMs,
+            searchMs: found.searchMs,
+            endToEndMs: performance.now() - started,
+            resourceTimings: (startupProfile as any).resourceTimings,
+            note: "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。",
+          };
+        }
         const searches: any[] = [];
         for (const item of queries) {
           const started = performance.now();
@@ -134,6 +161,7 @@ export async function benchmark(
           profile,
           loadMs: profile.loadMs,
           firstInferenceMs: cold.embedMs,
+          startupQuery,
           documents: baseChunks.length,
           documentEmbedMs: docs.embedMs,
           documentsPerSecond: baseChunks.length / (docs.embedMs / 1000),
@@ -158,6 +186,7 @@ export async function benchmark(
         repeats: selected.length,
         loadMs: selected[0].loadMs,
         firstInferenceMs: selected[0].firstInferenceMs,
+        startupQuery: selected[0].startupQuery,
         documentsPerSecond: median(selected.map((r) => r.documentsPerSecond)),
         documentEmbedMs: median(selected.map((r) => r.documentEmbedMs)),
         writeMs: median(selected.map((r) => r.writeMs)),
@@ -178,6 +207,7 @@ export async function benchmark(
       platform: navigator.platform,
       cores: navigator.hardwareConcurrency,
       secureContext: isSecureContext,
+      browserVersions: await (navigator as any).userAgentData?.getHighEntropyValues?.(["fullVersionList"]),
     },
     dataset: {
       documents: corpus.length,
@@ -192,6 +222,7 @@ export async function benchmark(
     notes: [
       "模型在浏览器 Worker 中运行。模型从本机 HTTP 加载，模型下载时间为本地传输，不能等同于互联网冷下载。",
       "loadMs 包括本地模型读取与会话初始化，firstInferenceMs 单列，预热后三轮统计中位数。",
+      "startupQuery 是新 Worker 的首次查询完整延迟，包含模型准备；常规 endToEndMs 为预热查询，二者分别报告。",
       "本数据集是应用内公开的小型开发集，不代表通用中文检索水平。",
       "实验临时知识库每配置独立，结束后清理。",
     ],

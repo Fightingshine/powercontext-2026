@@ -1,5 +1,6 @@
 import { SeekdbClient } from "seekdb";
 import { writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
 const client = new SeekdbClient({
   host: process.env.SEEKDB_HOST,
   port: Number(process.env.SEEKDB_PORT),
@@ -28,7 +29,10 @@ try {
     [table],
   );
   const sql = generated[0].query_sql.trim().replace(/^['"]|['"]$/g, "");
-  const plan = await client.execute("EXPLAIN " + sql);
+  // seekdb@1.4.0's execute() discards rows for commands beginning EXPLAIN.
+  // DESC is the database's EXPLAIN alias and is recognized as row-returning.
+  const plan = await client.execute("DESC " + sql);
+  assert.ok(plan?.length, "The database must return an actual execution plan");
   const schema = await client.execute("SHOW CREATE TABLE `" + table + "`");
   await writeFile(
     "artifacts/database-native-hybrid.json",
@@ -37,6 +41,7 @@ try {
         capturedAt: new Date().toISOString(),
         sdk: "seekdb@1.4.0",
         syntheticVectorForPlanOnly: true,
+        planStatement: "DESC (EXPLAIN alias)",
         parameters,
         sql,
         plan,

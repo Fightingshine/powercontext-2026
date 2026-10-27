@@ -1,0 +1,16 @@
+{
+  "source": "https://edgeupdates.microsoft.com/api/products?view=enterprise",
+  "version": "156.0.4314.50",
+  "publishedTime": "2026-10-26T18:39:00",
+  "package": {
+    "ArtifactName": "pkg",
+    "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/78eb886e-d4b1-4efe-a623-075a0e576c65/MicrosoftEdge-156.0.4314.50.pkg",
+    "Hash": "B296B943BA258A8F678A6DC57A5D0F8889929480CB28808738947DEB417AB94A",
+    "HashAlgorithm": "SHA256",
+    "SizeInBytes": 435521890
+  },
+  "packageHashVerified": true,
+  "installation": "官方 PKG 解包至 /private/tmp；未运行系统安装器。",
+  "appleNotarizationVerified": true,
+  "note": "受限环境初次证书检查失败；允许系统联网验证后确认微软签名和 Apple 公证可信。"
+}

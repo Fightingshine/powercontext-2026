@@ -1,0 +1,124 @@
+Window: "Local Lens · 本地知镜", App: Microsoft Edge.
+0 标准窗口 Local Lens · 本地知镜 - Microsoft Edge, URL: 127.0.0.1:8790/, Secondary Actions: Raise
+	1 container Local Lens · 本地知镜 - Microsoft Edge, URL: 127.0.0.1:8790/
+		2 container
+			3 container
+				4 工具栏 应用栏
+					5 按钮 返回
+					6 按钮 刷新
+					7 container
+						8 弹出式按钮 查看站点信息
+						9 文本栏 (settable) 地址和搜索栏, Value: 127.0.0.1:8790, Placeholder: 搜索或输入 Web 地址
+						10 按钮 将此页面添加到收藏夹(⌘D)
+					11 按钮 收藏夹
+					12 按钮 用户配置 1 个人资料，请登录
+					13 按钮 设置及其他
+					14 按钮 聊天
+				15 container
+					16 滚动区
+						17 HTML 内容 Local Lens · 本地知镜, URL: 127.0.0.1:8790/
+							18 link 跳至主要内容, Value: 127.0.0.1:8790/#main
+							19 container
+								20 link Local Lens 本地知镜, Value: 127.0.0.1:8790/
+								21 文本 你的工作空间
+								22 按钮 知识库
+								23 按钮 性能实验
+								24 text 你的设备，负责理解 seekdb，负责找回
+								25 文本 OceanBase 2026 · StepFun
+								26 text 工作空间  /
+								27 文本 知识库
+								28 文本 seekdb 已连接
+								29 container
+									30 文本 KNOWLEDGE, WITHIN REACH
+									31 标题 让知识，回到手边。, Value: 1
+										32 文本 让知识，回到手边。
+									33 text 导入你的文档，找回相关的每一段。向量化在浏览器中完成。 本地优先
+									34 标题 我的知识库, Value: 2
+										35 文本 我的知识库
+									36 文本 2
+									37 文本 当前知识库
+									38 弹出式按钮 当前知识库, Value: 浏览器 AI 与检索 · 示例 · 25 段
+										39 (selected) 浏览器 AI 与检索 · 示例 · 25 段
+									40 container
+										41 文本栏 (settable) 新知识库名称
+										42 按钮 创建知识库
+									43 标题 添加文档, Value: 3
+										44 文本 添加文档
+									45 container
+										46 text 选择文本文件 TXT / Markdown · UTF-8
+										47 按钮 选择文本文件 TXT / Markdown · UTF-8: 未选择文件
+									48 文本 尚未选择文件
+									49 按钮 (disabled) 向量化并导入
+									50 按钮 试试示例知识库
+									51 container
+										52 text 原文和向量仅写入本机 seekdb。 可连续导入；同名文件会更新。
+									53 标题 从问题开始, Value: 2
+										54 文本 从问题开始
+									55 文本 语义 + 关键词
+									56 container
+										57 文本 搜索知识库
+										58 文本栏 (settable) 搜索知识库, Value: 如何把语义相似度和关键词匹配一起排序？, Placeholder: 例如：GPU 不可用时，如何继续推理？
+										59 按钮 检索
+									60 文本 试着问
+									61 按钮 混合检索如何工作
+									62 按钮 浏览器兼容模式
+									63 标题 检索结果, Value: 2
+										64 文本 检索结果
+									65 文本 5 条结果 · 62 ms
+									66 container
+										67 文本 01
+										68 标题 fulltext.txt, Value: 3
+											69 文本 fulltext.txt
+										70 text 第 1 段 · seekdb 混合检索 RRF 0.0328
+										71 文本 全文检索。全文索引先分词，再建立词项到文档的倒排关系。中文 ngram 分词器按相邻字符生成词项。关键词匹配适合精确术语、产品名称和错误码。
+										72 文本 02
+										73 标题 vector-index.txt, Value: 3
+											74 文本 vector-index.txt
+										75 text 第 1 段 · seekdb 混合检索 RRF 0.0320
+										76 文本 向量索引。HNSW 向量索引通过多层近邻图加速语义相似度搜索。索引维度必须与 embedding 输出维度一致。余弦距离通常用于归一化的文本向量。
+										77 文本 03
+										78 标题 normalization.txt, Value: 3
+											79 文本 normalization.txt
+										80 text 第 1 段 · seekdb 混合检索 RRF 0.0320
+										81 文本 向量归一化。L2 归一化将向量长度缩放为一。文档与查询必须使用相同模型版本、相同池化策略和归一化方式，才能比较语义相似度。
+										82 文本 04
+										83 标题 hybrid.txt, Value: 3
+											84 文本 hybrid.txt
+										85 text 第 1 段 · seekdb 混合检索 RRF 0.0313
+										86 文本 混合检索。混合检索结合向量语义搜索和全文关键词搜索。seekdb 的 DBMS_HYBRID_SEARCH 在数据库内部融合两路候选，并使用 RRF 倒数排名融合排序。
+										87 文本 05
+										88 标题 metrics.txt, Value: 3
+											89 文本 metrics.txt
+										90 text 第 1 段 · seekdb 混合检索 RRF 0.0154
+										91 文本 质量指标。Recall@K 表示前 K 个结果覆盖相关文档的比例。nDCG@K 还考虑相关文档所在的排名。量化前后的质量应在相同语料和查询集上比较。
+								92 container
+									93 text WASM · INT8 WebGPU 不可用，已自动使用 WASM / INT8 推理后端
+									94 弹出式按钮 推理后端, Value: 自动 · WebGPU 优先
+										95 (selected) 自动 · WebGPU 优先
+									96 按钮 加载模型
+								97 进度指示器 任务进度, Value: 100
+								98 文本 本地查询向量化 28 ms · seekdb 23 ms · 端到端 62 ms
+				99 标签页组 标签页栏
+					100 弹出式按钮 搜索标签页
+					101 container
+						102 标签页组
+							103 标签 (selected, settable, boolean) Local Lens · 本地知镜 - 内存使用率 - 116 MB, Value: on
+								104 按钮 关闭标签页
+							105 滚动区
+					106 按钮 新建标签页
+	107 关闭按钮
+	108 全屏幕按钮 Help: 此按钮也可以执行缩放窗口的操作, Secondary Actions: 缩放窗口
+	109 最小化按钮
+110 menu bar
+	111 Edge
+	112 文件
+	113 编辑
+	114 查看
+	115 历史记录
+	116 收藏夹
+	117 个人资料
+	118 标签页
+	119 窗口
+	120 帮助
+
+The focused UI element is 17 HTML 内容 Local Lens · 本地知镜, URL: 127.0.0.1:8790/

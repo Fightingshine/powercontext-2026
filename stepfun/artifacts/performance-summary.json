@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-10-27T13:44:43.029Z",
+  "measuredAt": "2026-10-27T15:05:32.661Z",
   "device": {
     "model": "Mac17,2",
     "architecture": "arm64",
@@ -36,15 +36,95 @@
       "dtype": "fp32",
       "batchSize": 1,
       "repeats": 3,
-      "loadMs": 848.2000000476837,
-      "firstInferenceMs": 143.10000002384186,
-      "documentsPerSecond": 14.456089628378496,
-      "documentEmbedMs": 1660.1999999284744,
-      "writeMs": 80.10333399999945,
-      "refreshMs": 610.8205000000016,
-      "queryEmbedMs": 44.84999996423721,
-      "searchMs": 2.5055834999984654,
-      "endToEndMs": 55.64999997615814,
+      "loadMs": 965.2999999523163,
+      "firstInferenceMs": 133.5,
+      "startupQuery": {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "modelReadyMs": 472.59999990463257,
+        "queryEmbedMs": 49,
+        "searchMs": 29.313458999968134,
+        "endToEndMs": 565.5999999046326,
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.6999999284744263,
+            "requestStart": 57.5,
+            "responseStart": 58.200000047683716,
+            "responseEnd": 58.5,
+            "transferMs": 0.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 2.799999952316284,
+            "requestStart": 61,
+            "responseStart": 61.800000071525574,
+            "responseEnd": 62.700000047683716,
+            "transferMs": 0.8999999761581421,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.200000047683716,
+            "requestStart": 61.200000047683716,
+            "responseStart": 61.90000009536743,
+            "responseEnd": 62.40000009536743,
+            "transferMs": 0.5,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.9000000953674316,
+            "requestStart": 61.200000047683716,
+            "responseStart": 62,
+            "responseEnd": 62.40000009536743,
+            "transferMs": 0.40000009536743164,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 59.799999952316284,
+            "requestStart": 79.30000007152557,
+            "responseStart": 79.80000007152557,
+            "responseEnd": 138.20000004768372,
+            "transferMs": 58.39999997615814,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.7000000476837158,
+            "requestStart": 153.5,
+            "responseStart": 154.10000002384186,
+            "responseEnd": 154.40000009536743,
+            "transferMs": 0.30000007152557373,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 9.700000047683716,
+            "requestStart": 160.30000007152557,
+            "responseStart": 161,
+            "responseEnd": 169.40000009536743,
+            "transferMs": 8.400000095367432,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "note": "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。"
+      },
+      "documentsPerSecond": 15.887726730849469,
+      "documentEmbedMs": 1510.6000000238419,
+      "writeMs": 58.44579100003466,
+      "refreshMs": 509.1319580000127,
+      "queryEmbedMs": 40.35000002384186,
+      "searchMs": 3.473437500069849,
+      "endToEndMs": 48.549999952316284,
       "recallAt5": 1,
       "ndcgAt5": 0.9051127596788989
     },
@@ -54,15 +134,95 @@
       "dtype": "q8",
       "batchSize": 1,
       "repeats": 3,
-      "loadMs": 290.8000000715256,
-      "firstInferenceMs": 94.30000007152557,
-      "documentsPerSecond": 14.580801944106927,
-      "documentEmbedMs": 1646,
-      "writeMs": 76.16654199999175,
-      "refreshMs": 512.3087920000107,
-      "queryEmbedMs": 46.90000003576279,
-      "searchMs": 2.3490420000016456,
-      "endToEndMs": 58.15000003576279,
+      "loadMs": 738.5,
+      "firstInferenceMs": 223.39999997615814,
+      "startupQuery": {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "modelReadyMs": 595.6000000238419,
+        "queryEmbedMs": 141,
+        "searchMs": 8.352040999918245,
+        "endToEndMs": 754,
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.399999976158142,
+            "requestStart": 44.200000047683716,
+            "responseStart": 44.700000047683716,
+            "responseEnd": 45,
+            "transferMs": 0.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 2.200000047683716,
+            "requestStart": 47.10000002384186,
+            "responseStart": 47.700000047683716,
+            "responseEnd": 48.5,
+            "transferMs": 0.7999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 1.7000000476837158,
+            "requestStart": 47.10000002384186,
+            "responseStart": 48,
+            "responseEnd": 48.10000002384186,
+            "transferMs": 0.10000002384185791,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.1999999284744263,
+            "requestStart": 47.60000002384186,
+            "responseStart": 48.60000002384186,
+            "responseEnd": 48.799999952316284,
+            "transferMs": 0.19999992847442627,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 12.300000071525574,
+            "requestStart": 64.60000002384186,
+            "responseStart": 65,
+            "responseEnd": 76.10000002384186,
+            "transferMs": 11.100000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "requestStart": 80.79999995231628,
+            "responseStart": 81.39999997615814,
+            "responseEnd": 81.60000002384186,
+            "transferMs": 0.20000004768371582,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.5,
+            "requestStart": 83.29999995231628,
+            "responseStart": 83.79999995231628,
+            "responseEnd": 98.39999997615814,
+            "transferMs": 14.600000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "note": "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。"
+      },
+      "documentsPerSecond": 14.977533699673671,
+      "documentEmbedMs": 1602.3999999761581,
+      "writeMs": 74.1617499999702,
+      "refreshMs": 718.2696669999277,
+      "queryEmbedMs": 42,
+      "searchMs": 3.5653749999473803,
+      "endToEndMs": 51.05000001192093,
       "recallAt5": 1,
       "ndcgAt5": 0.9051127596788989
     },
@@ -72,15 +232,95 @@
       "dtype": "q8",
       "batchSize": 8,
       "repeats": 3,
-      "loadMs": 558.8000000715256,
-      "firstInferenceMs": 155.89999997615814,
-      "documentsPerSecond": 13.034269265772942,
-      "documentEmbedMs": 1841.3000000715256,
-      "writeMs": 93.38175000000047,
-      "refreshMs": 811.1867910000001,
-      "queryEmbedMs": 46.249999940395355,
-      "searchMs": 2.1870419999977457,
-      "endToEndMs": 57.35000002384186,
+      "loadMs": 491.2000000476837,
+      "firstInferenceMs": 137.39999997615814,
+      "startupQuery": {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "modelReadyMs": 594.3999999761581,
+        "queryEmbedMs": 125,
+        "searchMs": 7.692999999970198,
+        "endToEndMs": 736.1999999284744,
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 1.5,
+            "requestStart": 57.199999928474426,
+            "responseStart": 57.799999952316284,
+            "responseEnd": 58.10000002384186,
+            "transferMs": 0.30000007152557373,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 2.5,
+            "requestStart": 60.89999997615814,
+            "responseStart": 61.39999997615814,
+            "responseEnd": 62.199999928474426,
+            "transferMs": 0.7999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 1.899999976158142,
+            "requestStart": 61,
+            "responseStart": 61.39999997615814,
+            "responseEnd": 61.799999952316284,
+            "transferMs": 0.3999999761581421,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.9000000953674316,
+            "requestStart": 61.5,
+            "responseStart": 61.699999928474426,
+            "responseEnd": 62.10000002384186,
+            "transferMs": 0.40000009536743164,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_quantized.onnx",
+            "durationMs": 16.699999928474426,
+            "requestStart": 79.39999997615814,
+            "responseStart": 79.89999997615814,
+            "responseEnd": 95.19999992847443,
+            "transferMs": 15.299999952316284,
+            "transferBytes": 300,
+            "bodyBytes": 24010842
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.399999976158142,
+            "requestStart": 97.10000002384186,
+            "responseStart": 97.60000002384186,
+            "responseEnd": 97.79999995231628,
+            "transferMs": 0.19999992847442627,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 23.100000023841858,
+            "requestStart": 100.79999995231628,
+            "responseStart": 101.29999995231628,
+            "responseEnd": 123,
+            "transferMs": 21.700000047683716,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "note": "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。"
+      },
+      "documentsPerSecond": 14.676206200055203,
+      "documentEmbedMs": 1635.3000000715256,
+      "writeMs": 62.2105000000447,
+      "refreshMs": 611.8939580000006,
+      "queryEmbedMs": 42.14999997615814,
+      "searchMs": 3.5464369999826886,
+      "endToEndMs": 51.30000001192093,
       "recallAt5": 1,
       "ndcgAt5": 0.9051127596788989
     },
@@ -90,15 +330,95 @@
       "dtype": "fp32",
       "batchSize": 8,
       "repeats": 3,
-      "loadMs": 770,
-      "firstInferenceMs": 41.199999928474426,
-      "documentsPerSecond": 385.85209047585676,
-      "documentEmbedMs": 62.199999928474426,
-      "writeMs": 89.36958400000003,
-      "refreshMs": 608.6294590000034,
-      "queryEmbedMs": 9.149999976158142,
-      "searchMs": 2.690395500001614,
-      "endToEndMs": 21.150000035762787,
+      "loadMs": 794.6999999284744,
+      "firstInferenceMs": 43.300000071525574,
+      "startupQuery": {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "modelReadyMs": 762.2000000476837,
+        "queryEmbedMs": 54.700000047683716,
+        "searchMs": 10.21999999997206,
+        "endToEndMs": 838.7000000476837,
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 1.5,
+            "requestStart": 49.699999928474426,
+            "responseStart": 50.39999997615814,
+            "responseEnd": 50.60000002384186,
+            "transferMs": 0.20000004768371582,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 2.6999999284744263,
+            "requestStart": 53.199999928474426,
+            "responseStart": 53.60000002384186,
+            "responseEnd": 54.699999928474426,
+            "transferMs": 1.0999999046325684,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.100000023841858,
+            "requestStart": 53.199999928474426,
+            "responseStart": 53.89999997615814,
+            "responseEnd": 54.5,
+            "transferMs": 0.6000000238418579,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 1.7000000476837158,
+            "requestStart": 53.5,
+            "responseStart": 54.10000002384186,
+            "responseEnd": 54.5,
+            "transferMs": 0.3999999761581421,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model.onnx",
+            "durationMs": 57,
+            "requestStart": 74.69999992847443,
+            "responseStart": 75.19999992847443,
+            "responseEnd": 130.79999995231628,
+            "transferMs": 55.60000002384186,
+            "transferBytes": 300,
+            "bodyBytes": 94851877
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 1.3000000715255737,
+            "requestStart": 142.79999995231628,
+            "responseStart": 143.39999997615814,
+            "responseEnd": 143.60000002384186,
+            "transferMs": 0.20000004768371582,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 15.399999976158142,
+            "requestStart": 146.60000002384186,
+            "responseStart": 147,
+            "responseEnd": 161.69999992847443,
+            "transferMs": 14.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "note": "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。"
+      },
+      "documentsPerSecond": 353.9823005115223,
+      "documentEmbedMs": 67.80000007152557,
+      "writeMs": 89.18037499999627,
+      "refreshMs": 516.0902090000454,
+      "queryEmbedMs": 8.199999988079071,
+      "searchMs": 4.8078954999218695,
+      "endToEndMs": 24.75,
       "recallAt5": 1,
       "ndcgAt5": 0.9051127596788989
     },
@@ -108,29 +428,110 @@
       "dtype": "fp16",
       "batchSize": 8,
       "repeats": 3,
-      "loadMs": 723.6000000238419,
-      "firstInferenceMs": 60.299999952316284,
-      "documentsPerSecond": 509.554139869454,
-      "documentEmbedMs": 47.10000002384186,
-      "writeMs": 79.38470800001232,
-      "refreshMs": 605.7823329999956,
-      "queryEmbedMs": 9.25,
-      "searchMs": 2.6576459999996587,
-      "endToEndMs": 21.75,
+      "loadMs": 605.3000000715256,
+      "firstInferenceMs": 56.60000002384186,
+      "startupQuery": {
+        "query": "如何把语义相似度和关键词匹配一起排序？",
+        "modelReadyMs": 793.5,
+        "queryEmbedMs": 52.5,
+        "searchMs": 9.132209000061266,
+        "endToEndMs": 865.6999999284744,
+        "resourceTimings": [
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 2.399999976158142,
+            "requestStart": 62.60000002384186,
+            "responseStart": 63.5,
+            "responseEnd": 63.89999997615814,
+            "transferMs": 0.3999999761581421,
+            "transferBytes": 300,
+            "bodyBytes": 0
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer.json",
+            "durationMs": 3.700000047683716,
+            "requestStart": 67,
+            "responseStart": 68,
+            "responseEnd": 69.39999997615814,
+            "transferMs": 1.399999976158142,
+            "transferBytes": 300,
+            "bodyBytes": 439125
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/tokenizer_config.json",
+            "durationMs": 2.799999952316284,
+            "requestStart": 67,
+            "responseStart": 68.10000002384186,
+            "responseEnd": 68.79999995231628,
+            "transferMs": 0.6999999284744263,
+            "transferBytes": 300,
+            "bodyBytes": 367
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/config.json",
+            "durationMs": 2.899999976158142,
+            "requestStart": 67.19999992847443,
+            "responseStart": 68.29999995231628,
+            "responseEnd": 69.19999992847443,
+            "transferMs": 0.8999999761581421,
+            "transferBytes": 300,
+            "bodyBytes": 716
+          },
+          {
+            "url": "http://127.0.0.1:8790/models/75c43b069aac4d136ba6bc1122f995fedcfd2781/Xenova/bge-small-zh-v1.5/onnx/model_fp16.onnx",
+            "durationMs": 42.10000002384186,
+            "requestStart": 90.10000002384186,
+            "responseStart": 91.10000002384186,
+            "responseEnd": 130.79999995231628,
+            "transferMs": 39.699999928474426,
+            "transferBytes": 300,
+            "bodyBytes": 47497427
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.mjs",
+            "durationMs": 2,
+            "requestStart": 133.39999997615814,
+            "responseStart": 134.39999997615814,
+            "responseEnd": 134.69999992847443,
+            "transferMs": 0.2999999523162842,
+            "transferBytes": 300,
+            "bodyBytes": 44484
+          },
+          {
+            "url": "http://127.0.0.1:8790/ort/ort-wasm-simd-threaded.jsep.wasm",
+            "durationMs": 19.200000047683716,
+            "requestStart": 136.79999995231628,
+            "responseStart": 137.29999995231628,
+            "responseEnd": 155.39999997615814,
+            "transferMs": 18.100000023841858,
+            "transferBytes": 300,
+            "bodyBytes": 21596019
+          }
+        ],
+        "note": "新 Worker；计时包含本地模型读取与初始化，HTTP/shader 缓存不保证为空。"
+      },
+      "documentsPerSecond": 458.0152673839682,
+      "documentEmbedMs": 52.39999997615814,
+      "writeMs": 68.878083000076,
+      "refreshMs": 717.8852079999633,
+      "queryEmbedMs": 8.650000035762787,
+      "searchMs": 4.950125500035938,
+      "endToEndMs": 24.900000035762787,
       "recallAt5": 1,
       "ndcgAt5": 0.9051127596788989
     }
   ],
   "comparisons": {
-    "fp16VsFp32SameGpuEndToEndChangePercent": 2.8368792587360137,
-    "fp16VsFp32SameGpuThroughputChangePercent": 32.05944776430787,
-    "wasmBatch8Vs1ThroughputChangePercent": -10.60663661890725
+    "fp16VsFp32SameGpuEndToEndChangePercent": 0.6060607505567139,
+    "fp16VsFp32SameGpuThroughputChangePercent": 29.38931317247022,
+    "wasmBatch8Vs1ThroughputChangePercent": -2.0118632724227092
   },
   "limits": [
     "24 篇公开开发文本、12 条单相关文档查询，每配置三轮；不代表通用中文检索水平。",
     "吞吐按轮次中位数，查询延迟按所有预热查询中位数，质量按所有查询平均。",
     "loadMs 含模型本地读取和会话初始化，resourceTimings 记录实际资源传输；没有把本地 HTTP 误记为互联网下载。",
     "所有原始结果保留；分别报告吞吐和端到端查询延迟，不声称所有指标或所有设备均有改善。",
-    "首次请求受运行时与 shader 缓存状态影响，报告首次测量但不声称跨配置冷启动条件完全相同。"
+    "首次请求受运行时与 shader 缓存状态影响，报告首次测量但不声称跨配置冷启动条件完全相同。",
+    "startupQuery 单列包含模型准备的新 Worker 首次查询；常规端到端为预热后的查询。"
   ]
 }
