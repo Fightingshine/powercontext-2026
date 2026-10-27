@@ -1,6 +1,6 @@
 {
   "unitTests": 8,
-  "realDatabaseIntegrationChecks": 10,
+  "realDatabaseIntegrationChecks": 11,
   "browserPerformanceConfigurations": 5,
   "browserMeasuredRounds": 15,
   "browserMeasuredQueries": 180,
@@ -18,7 +18,7 @@
   "platformSubmitted": false,
   "limits": [
     "自动降级端到端使用 FP16 模型 HTTP 503 故障注入；物理无 GPU 选择分支仅单元测试。",
-    "24 文本 / 12 查询的开发集；不作为通用质量或正式成绩。",
-    "FP16 WebGPU 吞吐提高，但本轮端到端查询延迟退化。"
-  ]
+    "24 文本 / 12 查询的开发集；不作为通用质量或正式成绩。"
+  ],
+  "duplicateVectorReadinessRegressionPassed": true
 }

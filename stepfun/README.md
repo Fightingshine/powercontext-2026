@@ -25,7 +25,7 @@ npm start
 
 - 文档向量、查询向量都在浏览器 Web Worker 中计算。Node 服务不导入推理运行时、不调用云端推理，也不生成预计算答案。
 - 仅模型首次获取需要访问公开 Hugging Face；下载后模型与 ONNX Runtime 资产均由本机服务提供。页面运行不依赖 CDN。
-- 模型为固定提交的 `Xenova/bge-small-zh-v1.5`，512 维、CLS 池化、L2 归一化。查询添加 BGE 中文检索指令；文档不加指令。生产默认 WebGPU 和 WASM 批大小均为 8；选择依据是附带实测中的同精度批处理对照。来源、版本、实际字节数、SHA-256 见 `model-manifest.json`。
+- 模型为固定提交的 `Xenova/bge-small-zh-v1.5`，512 维、CLS 池化、L2 归一化。查询添加 BGE 中文检索指令；文档不加指令。生产默认 WebGPU 批大小 8，WASM 批大小 1；选择依据是附带实测中的同精度批处理对照。来源、版本、实际字节数、SHA-256 见 `model-manifest.json`。
 - INT8 与 FP16 是上游公开 ONNX 变体；本项目选择并验证上游变体，不声称自行训练或量化模型。下载脚本固定 revision，支持分段续传，并对模型校验上游 LFS SHA-256。
 - 每个知识库对应独立 seekdb 集合，含 512 维余弦距离 HNSW 索引和中文 ngram 全文索引。通过 `seekdb@1.4.0` 的 `hybridSearch()` 调用数据库 `DBMS_HYBRID_SEARCH.GET_SQL` 与 RRF；不在浏览器或 Node 中拼接两路排名。
 - 文本按 420 个字符分块、60 字符重叠。每批最多 500 段，单文件最多 300,000 字节。导入必须为严格 UTF-8，拒绝空文本与包含 NUL 的二进制数据。
@@ -80,13 +80,15 @@ PORT=8791 STEPFUN_TEST_BLOCK_FP16=1 npm start
 
 - `output/pdf/stepfun-technical-note.pdf`：一页技术说明。
 - `artifacts/browser-benchmark.json` / `performance-summary.json`：最终代码的完整五配置、三轮浏览器测量。
+- `artifacts/session-isolation-benchmark.json`：独立 Worker、修复重复向量可见性之前的完整实测，单独保留。
 - `artifacts/initial-session-benchmark.json`：早期复用会话的测量，单独保留；不能与最终隔离 Worker 的测量混合作为公平对照。
 - `artifacts/precision-inspection.json`：直接解析 ONNX 元数据，确认 FP32 / FP16 / INT8 的实际张量类型；不是模型推理。
 - `artifacts/database-native-hybrid.json`：真实数据库生成的 SQL、EXPLAIN、索引结构。
+- `artifacts/duplicate-vector-before-fix.txt`：14 个相同向量分块在修复前触发 HTTP 503，修复后新增回归检查通过。
 - `artifacts/api-verification.json`、`persistence-verification.json`、`browser-state-verification.json`：集成、实际重启与界面集合隔离证据。
 - `artifacts/screenshots/`：WebGPU 原文检索、真实文件导入、自动 WASM 降级、性能表截图。
 
-最终测量中，FP16 / WebGPU 文档吞吐相对同后端 FP32 提高约 9.0%，端到端查询延迟反而增加约 13.2%；WASM INT8 的 batch 8 吞吐比 batch 1 提高约 6.7%。质量均为 Recall@5=1.000、nDCG@5≈0.905。保留所有退化，不把小型开发集结果当作通用性能保证。
+最终测量中，FP16 / WebGPU 文档吞吐相对同后端 FP32 变化 +32.1%，端到端查询延迟变化 +2.8%（正值为变慢）；WASM INT8 的 batch 8 吞吐相对 batch 1 变化 -10.6%。质量均为 Recall@5=1.000、nDCG@5≈0.905。此前批大小对照存在波动，最终默认 WASM batch 1 控制单批内存；保留全部结果，不把小型开发集结果当作通用性能保证。
 
 模型精度处理可复现为：下载固定上游 ONNX 变体并校验 SHA-256，运行时显式选择 `dtype: fp16` 或 `q8`，保持池化、维度和归一化一致。`python3 scripts/inspect_precision.py` 可确认 FP32 与 FP16 分别有 69 个对应类型的初始化张量；INT8 变体含 INT8/UINT8 张量及 DynamicQuantizeLinear/MatMulInteger 节点，同时保留部分 FP32 张量，不能称作全部参数均为八位。
 

@@ -130,7 +130,7 @@ async function importDocuments(documents: { source: string; text: string }[]) {
   status(`准备向量化 ${chunks.length} 段文本…`, 30);
   const embed = await engine.embed(
     chunks.map((c) => c.text),
-    { batchSize: 8 },
+    { batchSize: engine.profile?.backend === "wasm" ? 1 : 8 },
     (p) =>
       status(`本地向量化 ${p.done}/${p.total}`, 30 + (50 * p.done) / p.total),
   );

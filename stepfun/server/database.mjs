@@ -109,8 +109,13 @@ export async function importChunks(id, chunks, profile) {
   while (performance.now() < deadline) {
     const found = await c.query({
       queryEmbeddings: [last.embedding],
-      nResults: 10,
-      where: { source: { $eq: last.source } },
+      nResults: 1,
+      where: {
+        $and: [
+          { source: { $eq: last.source } },
+          { chunk: { $eq: last.index } },
+        ],
+      },
       include: ["metadatas"],
     });
     if (found.ids[0].includes(last.id)) {

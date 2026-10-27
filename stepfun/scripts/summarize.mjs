@@ -48,7 +48,7 @@ const report = {
     "24 篇公开开发文本、12 条单相关文档查询，每配置三轮；不代表通用中文检索水平。",
     "吞吐按轮次中位数，查询延迟按所有预热查询中位数，质量按所有查询平均。",
     "loadMs 含模型本地读取和会话初始化，resourceTimings 记录实际资源传输；没有把本地 HTTP 误记为互联网下载。",
-    "所有原始结果保留；WASM INT8 的吞吐没有优于 FP32。FP16 WebGPU 的查询端到端延迟出现退化，不声称所有指标改善。",
+    "所有原始结果保留；分别报告吞吐和端到端查询延迟，不声称所有指标或所有设备均有改善。",
     "首次请求受运行时与 shader 缓存状态影响，报告首次测量但不声称跨配置冷启动条件完全相同。",
   ],
 };
@@ -64,8 +64,8 @@ md +=
   "\n| 配置 | 文档/s | 查询向量 ms | seekdb ms | 端到端 ms | Recall@5 | nDCG@5 |\n|---|---:|---:|---:|---:|---:|---:|\n";
 for (const x of s)
   md += `| ${x.name} | ${x.documentsPerSecond.toFixed(1)} | ${x.queryEmbedMs.toFixed(1)} | ${x.searchMs.toFixed(1)} | ${x.endToEndMs.toFixed(1)} | ${x.recallAt5.toFixed(3)} | ${x.ndcgAt5.toFixed(3)} |\n`;
-md += `\n同 WebGPU、同 batch 8 的精度对照：FP16 文档吞吐提高 ${report.comparisons.fp16VsFp32SameGpuThroughputChangePercent.toFixed(1)}%。WASM INT8 的 batch 8 相对 batch 1 吞吐变化 ${report.comparisons.wasmBatch8Vs1ThroughputChangePercent.toFixed(1)}%，因此生产默认使用 batch 8。\n\n`;
-md += `\nFP16 相对 FP32（同 WebGPU、同 batch 8）的端到端延迟变化 ${report.comparisons.fp16VsFp32SameGpuEndToEndChangePercent.toFixed(1)}%，此轮存在退化。\n\n`;
+md += `\n同 WebGPU、同 batch 8 的精度对照：FP16 文档吞吐提高 ${report.comparisons.fp16VsFp32SameGpuThroughputChangePercent.toFixed(1)}%。WASM INT8 的 batch 8 相对 batch 1 吞吐变化 ${report.comparisons.wasmBatch8Vs1ThroughputChangePercent.toFixed(1)}%，生产默认 WASM batch 1、WebGPU batch 8；批大小表现曾有波动，不能保证所有设备都相同。\n\n`;
+md += `\nFP16 相对 FP32（同 WebGPU、同 batch 8）的端到端延迟变化 ${report.comparisons.fp16VsFp32SameGpuEndToEndChangePercent.toFixed(1)}%（正值为变慢、负值为变快）。\n\n`;
 md += report.limits.map((x) => "- " + x).join("\n") + "\n";
 await writeFile("artifacts/performance-summary.md", md);
 console.log(JSON.stringify(report.comparisons));

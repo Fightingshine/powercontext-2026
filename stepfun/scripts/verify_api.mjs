@@ -142,6 +142,17 @@ try {
     });
     assert.equal(r.status, 403);
   });
+  await check("identical vectors beyond top-k remain importable", async () => {
+    const duplicateChunks = Array.from({ length: 14 }, (_, i) =>
+      row("duplicate-" + String(i).padStart(3, "0"), "重复向量.txt", i),
+    );
+    const r = await request(`/libraries/${a.id}/import`, {
+      chunks: duplicateChunks,
+      profile,
+    });
+    assert.equal(r.ready, true);
+    assert.equal(r.count, 16);
+  });
 } finally {
   for (const id of libraries)
     await request("/libraries/" + id, undefined, "DELETE");

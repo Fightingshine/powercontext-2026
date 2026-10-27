@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-27T13:19:23.198Z",
+  "date": "2026-10-27T13:43:11.962Z",
   "syntheticVectors": true,
   "results": [
     {
@@ -40,6 +40,10 @@
     },
     {
       "name": "cross-origin mutation rejected",
+      "pass": true
+    },
+    {
+      "name": "identical vectors beyond top-k remain importable",
       "pass": true
     }
   ]
