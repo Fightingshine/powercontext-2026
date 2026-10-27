@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--import-mode=importlib",
+    "--rootdir=/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/local-context/sample-tests/before",
+    "--junitxml=/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/local-context/sample-tests/logs/before-regression/junit.xml",
+    "tests/test_regression.py"
+  ],
+  "cwd": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/local-context/sample-tests/before",
+  "exit_code": 0,
+  "code_sha256": "c4418ed57f7c2389dae2540401bb41f1b3984373a1f5083d515d293710d3c293",
+  "test_sha256": "7f004bb33de592fb850f9b425adf15ba6a9900dfb11a357c939f0066671a1e4d",
+  "cases": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_ids": [
+    "tests.test_regression::test_unfiltered_order",
+    "tests.test_regression::test_single_status[open-expected0]",
+    "tests.test_regression::test_single_status[done-expected1]",
+    "tests.test_regression::test_single_status[in_progress-expected2]",
+    "tests.test_regression::test_pagination",
+    "tests.test_regression::test_empty_and_out_of_range",
+    "tests.test_regression::test_input_and_output_are_independent",
+    "tests.test_regression::test_invalid_pagination[kwargs0]",
+    "tests.test_regression::test_invalid_pagination[kwargs1]",
+    "tests.test_regression::test_invalid_pagination[kwargs2]",
+    "tests.test_regression::test_invalid_pagination[kwargs3]",
+    "tests.test_regression::test_invalid_pagination[kwargs4]",
+    "tests.test_regression::test_invalid_pagination[kwargs5]",
+    "tests.test_regression::test_invalid_pagination[kwargs6]"
+  ]
+}

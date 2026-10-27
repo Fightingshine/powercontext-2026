@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "model_called": false,
+  "database_isolation": "fresh_schema_on_dedicated_minimax_seekdb",
+  "commands": [
+    {
+      "name": "install",
+      "command": [
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--frozen",
+        "--python",
+        "3.12"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "tests",
+      "command": [
+        "/private/tmp/minimax-clean-jzskb_2s/minimax/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=/private/tmp/minimax-clean-jzskb_2s/pytest-temp",
+        "--junitxml=/private/tmp/minimax-clean-jzskb_2s/module-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "walkthrough",
+      "command": [
+        "/private/tmp/minimax-clean-jzskb_2s/minimax/.venv/bin/python",
+        "scripts/verify_context.py",
+        "--output",
+        "/private/tmp/minimax-clean-jzskb_2s/clean-context"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lock_sha256": "317c3e0d55b08e6694c9a73595f3863337a31b392c43e53c09dc05f1854243be",
+  "copied_secrets": false,
+  "reused_virtualenv": false
+}

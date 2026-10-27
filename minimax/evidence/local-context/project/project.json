@@ -1,0 +1,29 @@
+{
+  "project_id": "demo-d0979de5aa1e46908a69c14471142955",
+  "sources": [
+    {
+      "kind": "spec",
+      "path": "specs/tickets.md"
+    },
+    {
+      "kind": "code",
+      "path": "ticket_app/service.py"
+    },
+    {
+      "kind": "code",
+      "path": "ticket_app/__main__.py"
+    },
+    {
+      "kind": "code",
+      "path": "data/tickets.json"
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_target.py"
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_regression.py"
+    }
+  ]
+}

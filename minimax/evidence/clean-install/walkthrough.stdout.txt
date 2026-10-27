@@ -1,0 +1,1 @@
+{"passed": true, "output": "/private/tmp/minimax-clean-jzskb_2s/clean-context", "minimax_status": "pending_credentials_and_real_generation"}

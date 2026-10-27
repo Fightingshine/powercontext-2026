@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.venv/bin/python",
+    "-m",
+    "sdd_context.cli",
+    "--env-file",
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.env",
+    "init-db"
+  ],
+  "exit_code": 0
+}

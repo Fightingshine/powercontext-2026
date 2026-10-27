@@ -1,0 +1,26 @@
+{
+  "done": [
+    "规格、代码和测试已导入 seekdb",
+    "目标测试已证实单状态基线缺少多状态功能"
+  ],
+  "todo": [
+    "配置 MiniMax，将当前上下文交给模型并获得实际 service.py 修改",
+    "用同一套测试验证 MiniMax 产物"
+  ],
+  "verification": [
+    {
+      "command": [
+        "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--import-mode=importlib",
+        "--rootdir=/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/local-context/sample-tests/before",
+        "--junitxml=/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/local-context/sample-tests/logs/before-target/junit.xml",
+        "tests/test_target.py"
+      ],
+      "exit_code": 1,
+      "code_sha256": "c4418ed57f7c2389dae2540401bb41f1b3984373a1f5083d515d293710d3c293"
+    }
+  ]
+}
