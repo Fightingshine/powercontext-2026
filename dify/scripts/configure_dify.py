@@ -13,6 +13,7 @@ import httpx
 import yaml
 
 from prepare_runtime import ROOT, read_env, write_private
+from deepseek_config import load_deepseek_config
 
 
 def checked(response):
@@ -25,6 +26,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--runtime-dir", type=Path, default=ROOT / ".runtime")
     args = parser.parse_args()
+    backend = read_env(ROOT / ".env")
+    deepseek = load_deepseek_config(backend)
     access_path = args.runtime_dir / "access.local.json"
     access = json.loads(access_path.read_text())
     base = access["base_url"]
@@ -53,10 +56,15 @@ def main():
             if "csrf" in cookie.name.lower():
                 client.headers["X-CSRF-Token"] = cookie.value
         document = yaml.safe_load((ROOT / "dsl" / "echo-archive.chatflow.yml").read_text())
-        backend = read_env(ROOT / ".env")
         for variable in document["workflow"]["environment_variables"]:
             if variable["name"] == "ECHO_API_TOKEN":
                 variable["value"] = backend["ECHO_API_TOKEN"]
+            elif variable["name"] == "DEEPSEEK_API_KEY":
+                variable["value"] = deepseek["key"]
+            elif variable["name"] == "DEEPSEEK_BASE_URL":
+                variable["value"] = deepseek["base_url"]
+            elif variable["name"] == "DEEPSEEK_MODEL":
+                variable["value"] = deepseek["model"]
         payload = {"mode": "yaml-content", "yaml_content": yaml.safe_dump(document, allow_unicode=True, sort_keys=False)}
         if access.get("app_id"):
             payload["app_id"] = access["app_id"]
@@ -79,10 +87,13 @@ def main():
         write_private(access_path, json.dumps(access, ensure_ascii=False, indent=2))
         public = {"dify_version": "1.18.0", "app_id": app_id, "import_status": imported["status"],
                   "publish_result": published.get("result"), "local_play_url": access["play_url"],
-                  "plugins": [], "model": "Ollama/qwen3:0.6b", "model_call_node": "HTTP Request"}
+                  "plugins": [], "model": "DeepSeek/" + deepseek["model"], "model_base_url": deepseek["base_url"], "model_call_node": "HTTP Request"}
         (ROOT / "evidence" / "dify-import.json").write_text(json.dumps(public, ensure_ascii=False, indent=2))
         print(json.dumps(public, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None

@@ -5,6 +5,7 @@
   "publish_result": "success",
   "local_play_url": "http://localhost:8780/chat/tM1ytS3ge3Fi7eOr",
   "plugins": [],
-  "model": "Ollama/qwen3:0.6b",
+  "model": "DeepSeek/deepseek-flash",
+  "model_base_url": "https://api.deepseek.com",
   "model_call_node": "HTTP Request"
 }

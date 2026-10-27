@@ -31,7 +31,8 @@ def main():
     if not env.exists():
         values = {"ECHO_API_TOKEN": secrets.token_urlsafe(36), "SEEKDB_HOST": "seekdb", "SEEKDB_PORT": "2881",
                   "SEEKDB_USER": "root", "SEEKDB_PASSWORD": "", "SEEKDB_DATABASE": "echo_archive",
-                  "SEEKDB_ROOT_PASSWORD": secrets.token_urlsafe(30)}
+                  "SEEKDB_ROOT_PASSWORD": secrets.token_urlsafe(30), "DEEPSEEK_API_KEY": "",
+                  "DEEPSEEK_BASE_URL": "https://api.deepseek.com", "DEEPSEEK_MODEL": "deepseek-flash"}
         write_private(env, "\n".join(k + "=" + v for k, v in values.items()) + "\n")
     source = runtime / ("dify-" + VERSION)
     archive = runtime / ("dify-" + VERSION + ".tar.gz")
@@ -56,7 +57,7 @@ def main():
                 "EXPOSE_NGINX_PORT": "127.0.0.1:8780", "EXPOSE_NGINX_SSL_PORT": "127.0.0.1:8743",
                 "EXPOSE_PLUGIN_DEBUGGING_PORT": "8753", "NEXT_PUBLIC_SOCKET_URL": "ws://localhost:8780",
                 "CELERY_WORKER_AMOUNT": "1", "NEXT_TELEMETRY_DISABLED": "1", "LOG_TZ": "Asia/Shanghai",
-                "SSRF_PROXY_ALLOW_PRIVATE_DOMAINS": "echo-api,host.docker.internal"}
+                "SSRF_PROXY_ALLOW_PRIVATE_DOMAINS": "echo-api"}
     for name in ["DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN", "DIFY_AGENT_API_TOKEN", "SECRET_KEY"]:
         if not current.get(name):
             current[name] = secrets.token_urlsafe(42)

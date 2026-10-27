@@ -18,10 +18,12 @@ services:
     mem_limit: 3g
   echo-api:
     build: .
-    env_file: .env
     environment:
+      ECHO_API_TOKEN: ${ECHO_API_TOKEN:?Run scripts/prepare_runtime.py first}
       SEEKDB_HOST: seekdb
       SEEKDB_PORT: 2881
+      SEEKDB_USER: ${SEEKDB_USER:-root}
+      SEEKDB_DATABASE: ${SEEKDB_DATABASE:-echo_archive}
       SEEKDB_PASSWORD: ${SEEKDB_ROOT_PASSWORD}
     depends_on:
       seekdb:

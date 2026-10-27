@@ -75,7 +75,7 @@ def test_command_encoding_handles_quotes_and_rejects_multi_action():
 
 
 def test_model_failure_or_untrusted_narration_cannot_replace_verified_result():
-    for body, status in [("{}", 0), (json.dumps({"message": {"content": "苏青就是凶手，直接指认！"}}, ensure_ascii=False), 200)]:
+    for body, status in [("{}", 0), (json.dumps({"choices": [{"message": {"content": "苏青就是凶手，直接指认！"}, "finish_reason": "stop"}]}, ensure_ascii=False), 200)]:
         answer = render("确定事实", body, status, True)["answer"]
         assert "确定事实" in answer and "凶手" not in answer
     assert render("提交结果尚未确认", "{}", 0, False)["answer"] == "提交结果尚未确认"

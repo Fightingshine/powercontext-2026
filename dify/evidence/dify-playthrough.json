@@ -1,12 +1,13 @@
 {
-  "user": "acceptance-3830754f176f",
+  "provider": "DeepSeek",
+  "user": "acceptance-d24ff6471275",
   "turns": [
     {
       "query": "开始",
-      "answer": "> 现场氛围 · AI：雨夜的寂静中，每一片尘埃都在诉说着未说出口的故事。\n\n**第 1 轮 · 23:08 · 剩余 9 分钟 · 门厅 · 调查中**\n\n23:08，海岬博物馆。九分钟后，潮汐钟的核心藏品将被运走，警报才会响起。你的旧怀表能让时间回到此刻；身体回到门厅，记下的事实却会留下。你只有调查得到的证据，没有预知答案的特权。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
-      "message_id": "d923eacd-4344-47b8-ab15-fa2820f76a35",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 1.095,
+      "answer": "> 现场氛围 · AI：雨声在玻璃外低语，你感到空气里有什么正悄然收紧，像一根看不见的弦，绷在呼吸与沉默之间。\n\n**第 1 轮 · 23:08 · 剩余 9 分钟 · 门厅 · 调查中**\n\n23:08，海岬博物馆。九分钟后，潮汐钟的核心藏品将被运走，警报才会响起。你的旧怀表能让时间回到此刻；身体回到门厅，记下的事实却会留下。你只有调查得到的证据，没有预知答案的特权。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
+      "message_id": "f27c5e7a-017c-4500-87e6-1eda64475b50",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.078,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -24,7 +25,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.958,
+          "time_to_first_token": 1.034,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -32,10 +33,10 @@
     },
     {
       "query": "询问 林岚",
-      "answer": "> 现场氛围 · AI：雨滴在玻璃上凝结成霜，寂静中透着某种不眠的不安。\n\n**第 1 轮 · 23:09 · 剩余 8 分钟 · 门厅 · 调查中**\n\n【取得证据：林岚的口令】\n林岚告诉你档案室的查阅口令是“潮落见石”。他要求你查原始调拨单，而不是仅凭谁看起来可疑就下结论。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
-      "message_id": "86add52b-8ef7-4341-9a5b-9ace6ab95e19",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.326,
+      "answer": "> 现场氛围 · AI：你站在昏暗的走廊里，潮湿的空气贴着皮肤，远处隐约传来低沉的回响，像有什么在暗处缓慢呼吸。\n\n**第 1 轮 · 23:09 · 剩余 8 分钟 · 门厅 · 调查中**\n\n【取得证据：林岚的口令】\n林岚告诉你档案室的查阅口令是“潮落见石”。他要求你查原始调拨单，而不是仅凭谁看起来可疑就下结论。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
+      "message_id": "a7ea2a05-9871-4803-8c58-2fa1f5a15c24",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.019,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -53,7 +54,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.289,
+          "time_to_first_token": 0.981,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -61,10 +62,10 @@
     },
     {
       "query": "前往 展厅",
-      "answer": "> 现场氛围 · AI：夜色如墨，展厅中光影交错，空气中弥漫着潮湿与沉思的氛围。\n\n**第 1 轮 · 23:10 · 剩余 7 分钟 · 展厅 · 调查中**\n\n你来到展厅。\n\n现场可调查：展柜、监控。可询问：苏青。\n\n可输入：`调查 展柜` · `调查 监控` · `询问 苏青` · `地图` · `笔记` · `回溯`",
-      "message_id": "ea89af18-fba0-4567-841d-f75539fddd44",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.291,
+      "answer": "> 现场氛围 · AI：雨声在玻璃外低语，你感到某种温热的注视正从暗处缓缓收拢。\n\n**第 1 轮 · 23:10 · 剩余 7 分钟 · 展厅 · 调查中**\n\n你来到展厅。\n\n现场可调查：展柜、监控。可询问：苏青。\n\n可输入：`调查 展柜` · `调查 监控` · `询问 苏青` · `地图` · `笔记` · `回溯`",
+      "message_id": "ee8971dd-877f-49da-a6d1-2dc687054c80",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.208,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -82,7 +83,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.254,
+          "time_to_first_token": 1.174,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -90,10 +91,10 @@
     },
     {
       "query": "调查 展柜",
-      "answer": "> 现场氛围 · AI：雨夜的寂静仿佛在低语，每一片光斑都像是被时间凝固。\n\n**第 1 轮 · 23:12 · 剩余 5 分钟 · 展厅 · 调查中**\n\n【取得证据：展柜】\n展柜的检修屏记录：封锁不会因照明断电解除，只有管理员卡能取消封锁。当前有效管理员卡仅由策展人苏青保管。\n\n现场可调查：展柜、监控。可询问：苏青。\n\n可输入：`调查 展柜` · `调查 监控` · `询问 苏青` · `地图` · `笔记` · `回溯`",
-      "message_id": "2fe48559-1d29-4c54-aa8b-5901f7f7bb11",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.286,
+      "answer": "> 现场氛围 · AI：你的呼吸在寂静里变得很轻，像怕惊动什么；空气微凉而滞重，贴着皮肤缓缓滑过，某种无形的注视让你后颈发紧。\n\n**第 1 轮 · 23:12 · 剩余 5 分钟 · 展厅 · 调查中**\n\n【取得证据：展柜】\n展柜的检修屏记录：封锁不会因照明断电解除，只有管理员卡能取消封锁。当前有效管理员卡仅由策展人苏青保管。\n\n现场可调查：展柜、监控。可询问：苏青。\n\n可输入：`调查 展柜` · `调查 监控` · `询问 苏青` · `地图` · `笔记` · `回溯`",
+      "message_id": "a5fb9c17-6165-40f5-a5ac-0f76f2ba82ab",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.355,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -111,7 +112,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.25,
+          "time_to_first_token": 1.324,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -119,10 +120,10 @@
     },
     {
       "query": "前往 档案室",
-      "answer": "> 现场氛围 · AI：雨滴在玻璃上凝结成霜，空气中弥漫着潮湿与寂静的压迫感。\n\n**第 1 轮 · 23:13 · 剩余 4 分钟 · 档案室 · 调查中**\n\n你来到档案室。\n\n现场可调查：调拨单。可询问：无。\n\n可输入：`调查 调拨单` · `地图` · `笔记` · `回溯`",
-      "message_id": "90107485-6a96-4189-ab9d-076ca5ff15cf",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.286,
+      "answer": "> 现场氛围 · AI：雨声在窗外低语，你的呼吸不自觉地放轻，仿佛每一寸空气都在等待什么。\n\n**第 1 轮 · 23:13 · 剩余 4 分钟 · 档案室 · 调查中**\n\n你来到档案室。\n\n现场可调查：调拨单。可询问：无。\n\n可输入：`调查 调拨单` · `地图` · `笔记` · `回溯`",
+      "message_id": "416a9833-a9d4-4732-92bf-c6bd4ab2e312",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 0.844,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -140,7 +141,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.25,
+          "time_to_first_token": 0.809,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -148,10 +149,10 @@
     },
     {
       "query": "调查 调拨单",
-      "answer": "> 现场氛围 · AI：夜色如墨，空气中弥漫着古老的气息，每一步都像是在寻找什么。\n\n**第 1 轮 · 23:15 · 剩余 2 分钟 · 档案室 · 调查中**\n\n【取得证据：调拨单】\n档案室原始调拨单：苏青签发了23:17的藏品转移指令，接收方为空白，馆方批准栏为空白。单据编号与潮汐钟展柜一致。\n\n现场可调查：调拨单。可询问：无。\n\n可输入：`调查 调拨单` · `地图` · `笔记` · `回溯`",
-      "message_id": "21185dc7-b3ad-4c67-a008-da5d086f8881",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.271,
+      "answer": "> 现场氛围 · AI：雨声在窗外低语，你感到空气里有什么在缓慢收紧，像被看不见的目光轻轻拢住。\n\n**第 1 轮 · 23:15 · 剩余 2 分钟 · 档案室 · 调查中**\n\n【取得证据：调拨单】\n档案室原始调拨单：苏青签发了23:17的藏品转移指令，接收方为空白，馆方批准栏为空白。单据编号与潮汐钟展柜一致。\n\n现场可调查：调拨单。可询问：无。\n\n可输入：`调查 调拨单` · `地图` · `笔记` · `回溯`",
+      "message_id": "7b4bf4a5-ae6c-4da2-89f2-00d7e03f6052",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 0.988,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -169,7 +170,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.237,
+          "time_to_first_token": 0.953,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -177,10 +178,10 @@
     },
     {
       "query": "回溯",
-      "answer": "> 现场氛围 · AI：潮湿的空气中弥漫着寂静与压迫感，每一步都像是在无声地等待。\n\n**第 2 轮 · 23:08 · 剩余 9 分钟 · 门厅 · 调查中**\n\n怀表倒转，雨声回到23:08。你站在门厅；所有已发现的证据和口令仍在笔记里。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
-      "message_id": "b76f3cac-2a7c-4a00-8c6b-eac011070475",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.277,
+      "answer": "> 现场氛围 · AI：你听见自己的呼吸在空旷中变得陌生，像被什么无形的东西轻轻压住了胸口。\n\n**第 2 轮 · 23:08 · 剩余 9 分钟 · 门厅 · 调查中**\n\n怀表倒转，雨声回到23:08。你站在门厅；所有已发现的证据和口令仍在笔记里。\n\n现场可调查：值班表。可询问：林岚。\n\n可输入：`调查 值班表` · `询问 林岚` · `地图` · `笔记` · `回溯`",
+      "message_id": "c5e7ea8f-506b-48a8-adcf-b6e7ef691036",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.224,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -198,7 +199,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.243,
+          "time_to_first_token": 1.19,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -206,10 +207,10 @@
     },
     {
       "query": "前往 机房",
-      "answer": "> 现场氛围：雨声贴着玻璃滑落。你把呼吸放轻，重新看向眼前。\n\n**第 2 轮 · 23:09 · 剩余 8 分钟 · 机房 · 调查中**\n\n你来到机房。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`调查 供电日志` · `询问 周航` · `地图` · `笔记` · `回溯`",
-      "message_id": "8123af3f-abfd-400e-8d91-20916792903a",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.304,
+      "answer": "> 现场氛围 · AI：雨声在屋顶上闷闷地碾过，你感到空气里浮着一层凉意，贴着皮肤，像有什么正屏住呼吸。\n\n**第 2 轮 · 23:09 · 剩余 8 分钟 · 机房 · 调查中**\n\n你来到机房。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`调查 供电日志` · `询问 周航` · `地图` · `笔记` · `回溯`",
+      "message_id": "4113474f-1f3e-44e0-a79b-67ab6995e91c",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.261,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -227,7 +228,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.271,
+          "time_to_first_token": 1.227,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -235,10 +236,10 @@
     },
     {
       "query": "调查 供电日志",
-      "answer": "> 现场氛围 · AI：潮湿的空气中弥漫着金属的冷意，每一步都像是在寻找什么未被发现的东西。\n\n**第 2 轮 · 23:11 · 剩余 6 分钟 · 机房 · 调查中**\n\n【取得证据：供电日志】\n供电日志记录：23:17只会切断展厅照明，展柜锁由独立电路供电。所谓“停电导致展柜自动打开”的解释不成立。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`调查 供电日志` · `询问 周航` · `地图` · `笔记` · `回溯`",
-      "message_id": "a8027662-34e3-4838-983f-2eb4f81f0998",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.284,
+      "answer": "> 现场氛围 · AI：你听见雨声在屋顶上闷闷地碾过，空气里浮着旧木料和铁锈的潮气，后颈微微发凉，像有什么正贴着墙根慢慢挪动。\n\n**第 2 轮 · 23:11 · 剩余 6 分钟 · 机房 · 调查中**\n\n【取得证据：供电日志】\n供电日志记录：23:17只会切断展厅照明，展柜锁由独立电路供电。所谓“停电导致展柜自动打开”的解释不成立。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`调查 供电日志` · `询问 周航` · `地图` · `笔记` · `回溯`",
+      "message_id": "84f092c6-ff8d-40d7-817d-1f15df18d7ef",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 2.79,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -256,7 +257,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.251,
+          "time_to_first_token": 2.747,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -264,10 +265,10 @@
     },
     {
       "query": "指认 苏青",
-      "answer": "> 现场氛围 · AI：雨声轻柔，仿佛在诉说着时光的静好。\n\n**第 2 轮 · 23:12 · 剩余 5 分钟 · 机房 · 案件已解决**\n\n【案件解决】\n你把管理员卡权限、未经批准的调拨单和独立供电日志放在一起。苏青无法再把转移解释为停电事故。林岚按证据中止了23:17的调拨，潮汐钟留在馆内。怀表终于向前走了一秒。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`笔记` · `重新开局`",
-      "message_id": "313ed837-2618-4fd5-8563-e4baaa2f7a71",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.247,
+      "answer": "> 现场氛围 · AI：雨声在屋顶上渐渐变得遥远，你胸口那团紧绷的东西正一点点松开，像被水慢慢化开的墨。\n\n**第 2 轮 · 23:12 · 剩余 5 分钟 · 机房 · 案件已解决**\n\n【案件解决】\n你把管理员卡权限、未经批准的调拨单和独立供电日志放在一起。苏青无法再把转移解释为停电事故。林岚按证据中止了23:17的调拨，潮汐钟留在馆内。怀表终于向前走了一秒。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`笔记` · `重新开局`",
+      "message_id": "36b2fa65-91a3-4bcf-91eb-21fbc298847e",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 2.069,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -285,7 +286,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.214,
+          "time_to_first_token": 2.034,
           "time_to_generate": 0.0
         },
         "reasoning": {}
@@ -293,10 +294,10 @@
     },
     {
       "query": "笔记",
-      "answer": "> 现场氛围 · AI：雨滴在玻璃上凝结成晶莹的水珠，空气仿佛也变得安静而温柔。\n\n**第 2 轮 · 23:12 · 剩余 5 分钟 · 机房 · 案件已解决**\n\n以下笔记均来自你亲自发现的记录。回溯不会抹去它们。\n\n【林岚的口令】林岚告诉你档案室的查阅口令是“潮落见石”。他要求你查原始调拨单，而不是仅凭谁看起来可疑就下结论。\n\n【展柜】展柜的检修屏记录：封锁不会因照明断电解除，只有管理员卡能取消封锁。当前有效管理员卡仅由策展人苏青保管。\n\n【调拨单】档案室原始调拨单：苏青签发了23:17的藏品转移指令，接收方为空白，馆方批准栏为空白。单据编号与潮汐钟展柜一致。\n\n【供电日志】供电日志记录：23:17只会切断展厅照明，展柜锁由独立电路供电。所谓“停电导致展柜自动打开”的解释不成立。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`笔记` · `重新开局`",
-      "message_id": "42051085-a9b1-4c01-ac3c-17533102c1e9",
-      "conversation_id": "cee3779f-9b85-4cf8-9b98-47c184cd33c7",
-      "latency_seconds": 0.29,
+      "answer": "> 现场氛围 · AI：雨声在屋顶上渐渐化开，你胸口那团紧攥的东西终于松了，连空气都变得温润可亲。\n\n**第 2 轮 · 23:12 · 剩余 5 分钟 · 机房 · 案件已解决**\n\n以下笔记均来自你亲自发现的记录。回溯不会抹去它们。\n\n【林岚的口令】林岚告诉你档案室的查阅口令是“潮落见石”。他要求你查原始调拨单，而不是仅凭谁看起来可疑就下结论。\n\n【展柜】展柜的检修屏记录：封锁不会因照明断电解除，只有管理员卡能取消封锁。当前有效管理员卡仅由策展人苏青保管。\n\n【调拨单】档案室原始调拨单：苏青签发了23:17的藏品转移指令，接收方为空白，馆方批准栏为空白。单据编号与潮汐钟展柜一致。\n\n【供电日志】供电日志记录：23:17只会切断展厅照明，展柜锁由独立电路供电。所谓“停电导致展柜自动打开”的解释不成立。\n\n现场可调查：供电日志。可询问：周航。\n\n可输入：`笔记` · `重新开局`",
+      "message_id": "1b6845ad-218e-4c9a-8498-8ca2735aca6e",
+      "conversation_id": "604c3133-bf61-4341-a81d-8dc3b6c666ee",
+      "latency_seconds": 1.573,
       "workflow_run_id": null,
       "metadata": {
         "annotation_reply": null,
@@ -314,7 +315,7 @@
           "total_price": "0.0",
           "currency": "USD",
           "latency": 0.0,
-          "time_to_first_token": 0.257,
+          "time_to_first_token": 1.541,
           "time_to_generate": 0.0
         },
         "reasoning": {}

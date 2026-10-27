@@ -27,21 +27,29 @@ workflow:
     - env
     - ECHO_API_TOKEN
     description: ''
-  - id: fa83591a-ce9d-5464-834e-acad29241204
-    name: OLLAMA_URL
-    value: http://host.docker.internal:11434
+  - id: 08cd3723-e8e5-52ab-a3e8-bffa1f2acab4
+    name: DEEPSEEK_BASE_URL
+    value: https://api.deepseek.com
     value_type: string
     selector:
     - env
-    - OLLAMA_URL
+    - DEEPSEEK_BASE_URL
     description: ''
-  - id: ba321404-0afd-5199-9090-33264780093a
-    name: OLLAMA_MODEL
-    value: qwen3:0.6b
+  - id: 97d57068-a34f-5275-8900-ed653b9c2d4c
+    name: DEEPSEEK_MODEL
+    value: deepseek-flash
     value_type: string
     selector:
     - env
-    - OLLAMA_MODEL
+    - DEEPSEEK_MODEL
+    description: ''
+  - id: d48abc63-ba3f-58f0-96e5-632cf92ce185
+    name: DEEPSEEK_API_KEY
+    value: ''
+    value_type: secret
+    selector:
+    - env
+    - DEEPSEEK_API_KEY
     description: ''
   features:
     opening_statement: '23:08。海岬博物馆的雨夜，距离警报还有九分钟。
@@ -221,19 +229,18 @@ workflow:
           现场连接暂时中断，本次行动的提交结果尚未确认。请先输入“查看”核对进度，再决定下一步。\"\n        return {\"verified\"\
           : text, \"model_body\": json.dumps({\"model\": model, \"messages\": [{\"\
           role\": \"user\", \"content\": \"用一句中文描写雨夜的气氛，不涉及人物、事件或线索。\"}], \"stream\"\
-          : False, \"think\": False, \"options\": {\"num_predict\": 80}}), \"ok\"\
-          : False}\n    data = json.loads(body)\n    verified = \"**\" + data[\"dashboard\"\
-          ] + \"**\\n\\n\" + data[\"event\"] + \"\\n\\n\" + data[\"scene\"]\n    verified\
-          \ += \"\\n\\n可输入：\" + \" · \".join(\"`\" + x + \"`\" for x in data[\"suggestions\"\
-          ])\n    prompt = \"你为雨夜博物馆侦探游戏写一句15至40字的第二人称氛围描写。只写感官或心理感受，不提供线索，不出现人名、物件名、具体数字、行动建议、结局或因果判断。不要输出思考过程。\"\
+          : False, \"thinking\": {\"type\": \"disabled\"}, \"max_tokens\": 160}),\
+          \ \"ok\": False}\n    data = json.loads(body)\n    verified = \"**\" + data[\"\
+          dashboard\"] + \"**\\n\\n\" + data[\"event\"] + \"\\n\\n\" + data[\"scene\"\
+          ]\n    verified += \"\\n\\n可输入：\" + \" · \".join(\"`\" + x + \"`\" for x\
+          \ in data[\"suggestions\"])\n    prompt = \"你为雨夜博物馆侦探游戏写一句15至40字的第二人称氛围描写。只写感官或心理感受，不提供线索，不出现人名、物件名、具体数字、行动建议、结局或因果判断。不要输出思考过程。\"\
           \n    user = \"当前地点：\" + data[\"state\"][\"room\"] + \"。情绪基调：\" + (\"释然\"\
           \ if data[\"state\"][\"status\"] == \"won\" else \"悬疑、克制\")\n    request\
-          \ = {\"model\": model, \"stream\": False, \"think\": False,\n          \
-          \     \"messages\": [{\"role\": \"system\", \"content\": prompt}, {\"role\"\
-          : \"user\", \"content\": user}],\n               \"options\": {\"temperature\"\
-          : 0.4, \"num_predict\": 110, \"num_ctx\": 2048}}\n    return {\"verified\"\
-          : verified, \"model_body\": json.dumps(request, ensure_ascii=False), \"\
-          ok\": True}\n"
+          \ = {\"model\": model, \"stream\": False, \"thinking\": {\"type\": \"disabled\"\
+          },\n               \"messages\": [{\"role\": \"system\", \"content\": prompt},\
+          \ {\"role\": \"user\", \"content\": user}],\n               \"temperature\"\
+          : 0.4, \"max_tokens\": 160}\n    return {\"verified\": verified, \"model_body\"\
+          : json.dumps(request, ensure_ascii=False), \"ok\": True}\n"
         variables:
         - variable: body
           value_selector:
@@ -248,7 +255,7 @@ workflow:
         - variable: model
           value_selector:
           - env
-          - OLLAMA_MODEL
+          - DEEPSEEK_MODEL
           value_type: string
         outputs:
           verified:
@@ -270,14 +277,17 @@ workflow:
       targetPosition: left
       data:
         type: http-request
-        title: Ollama · 生成现场氛围
+        title: DeepSeek · 生成现场氛围
         desc: ''
         method: post
-        url: '{{#env.OLLAMA_URL#}}/api/chat'
+        url: '{{#env.DEEPSEEK_BASE_URL#}}/chat/completions'
         headers: Content-Type:application/json
         params: ''
         authorization:
-          type: no-auth
+          type: api-key
+          config:
+            type: bearer
+            api_key: '{{#env.DEEPSEEK_API_KEY#}}'
         body:
           type: raw-text
           data:
@@ -320,15 +330,17 @@ workflow:
         code: "import json\nimport re\n\n\ndef main(verified: str, body: str, status_code:\
           \ int, ok: bool) -> dict:\n    if not ok:\n        return {\"answer\": verified}\n\
           \    atmosphere = \"雨声贴着玻璃滑落。你把呼吸放轻，重新看向眼前。\"\n    generated = False\n \
-          \   try:\n        if status_code == 200:\n            value = json.loads(body).get(\"\
-          message\", {}).get(\"content\", \"\")\n            value = re.sub(r\"<think>.*?</think>\"\
-          , \"\", value, flags=re.S).strip().strip('“”\"')\n            forbidden\
-          \ = r\"[0-9]|苏青|林岚|周航|调拨|供电|管理员|展柜|凶手|真相|指认|证据|答案|回溯|解锁|嫌疑|档案|凶案\"\n   \
-          \         if 8 <= len(value) <= 90 and not re.search(forbidden, value):\n\
+          \   try:\n        if status_code == 200:\n            response = json.loads(body)\n\
+          \            choice = response[\"choices\"][0]\n            value = choice[\"\
+          message\"][\"content\"] if choice.get(\"finish_reason\") == \"stop\" else\
+          \ \"\"\n            if not isinstance(value, str):\n                value\
+          \ = \"\"\n            value = re.sub(r\"<think>.*?</think>\", \"\", value,\
+          \ flags=re.S).strip().strip('“”\"')\n            forbidden = r\"[0-9]|苏青|林岚|周航|调拨|供电|管理员|展柜|凶手|真相|指认|证据|答案|回溯|解锁|嫌疑|档案|凶案\"\
+          \n            if 8 <= len(value) <= 90 and not re.search(forbidden, value):\n\
           \                atmosphere, generated = value, True\n    except (ValueError,\
-          \ TypeError, AttributeError):\n        pass\n    label = \"现场氛围 · AI\" if\
-          \ generated else \"现场氛围\"\n    return {\"answer\": \"> \" + label + \"：\"\
-          \ + atmosphere + \"\\n\\n\" + verified}\n"
+          \ TypeError, AttributeError, KeyError, IndexError):\n        pass\n    label\
+          \ = \"现场氛围 · AI\" if generated else \"现场氛围\"\n    return {\"answer\": \"\
+          > \" + label + \"：\" + atmosphere + \"\\n\\n\" + verified}\n"
         variables:
         - variable: verified
           value_selector:

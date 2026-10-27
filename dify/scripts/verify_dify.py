@@ -34,12 +34,13 @@ def main():
                       "conversation_id": conversation, "latency_seconds": round(time.monotonic() - started, 3),
                       "workflow_run_id": data.get("workflow_run_id"), "metadata": data.get("metadata", {})}
             records.append(record)
-            (ROOT / "evidence" / "dify-playthrough.json").write_text(json.dumps({"user": user, "turns": records}, ensure_ascii=False, indent=2))
+            (ROOT / "evidence" / "dify-playthrough.json").write_text(json.dumps({"provider": "DeepSeek", "user": user, "turns": records}, ensure_ascii=False, indent=2))
             print(query + " -> " + data["answer"][:100].replace("\n", " "), flush=True)
             if "提交结果尚未确认" in data["answer"]:
                 raise AssertionError("Backend action failed; inspect actual Dify trace")
         assert "案件已解决" in records[-2]["answer"]
         assert "调拨单" in records[-1]["answer"] and "供电日志" in records[-1]["answer"]
+        assert any("现场氛围 · AI" in record["answer"] for record in records), "全部回合均为固定氛围，不能据此声称模型验证通过"
         # New conversation, same end-user and slot: persistence is independent of chat history.
         response = client.post(access["base_url"] + "/v1/chat-messages",
             headers={"Authorization": "Bearer " + access["api_key"]},
