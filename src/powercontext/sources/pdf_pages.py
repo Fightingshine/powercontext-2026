@@ -22,6 +22,7 @@ import json
 import math
 import re
 import unicodedata
+import zlib
 from collections import Counter
 from collections.abc import Sequence
 from typing import Protocol
@@ -29,7 +30,8 @@ from typing import Protocol
 from pydantic import BaseModel, Field
 from pypdf import PageObject, PdfReader
 from pypdf.errors import PyPdfError
-from pypdf.generic import ArrayObject, NullObject, StreamObject
+from pypdf.filters import decode_stream_data
+from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NullObject, PdfObject, StreamObject
 
 from powercontext.builtin.artifacts.memory.models import MemoryCitation, MemoryHit
 from powercontext.builtin.runtime.models import (
@@ -64,7 +66,63 @@ class PDFPageSource(Source):
     page: PDFPageInput
 
 
-def _extract_page(page: PageObject) -> str:
+def _validate_stream(stream: StreamObject) -> None:
+    """Reject incomplete compression before pypdf can recover it as empty text."""
+
+    filters = stream.get("/Filter", NullObject()).get_object()
+    if isinstance(filters, NullObject):
+        return
+    filters = tuple(filters) if isinstance(filters, ArrayObject) else (filters,)
+    parameters = stream.get("/DecodeParms", NullObject()).get_object()
+    if isinstance(parameters, NullObject):
+        parameters = (NullObject(),) * len(filters)
+    else:
+        parameters = tuple(parameters) if isinstance(parameters, ArrayObject) else (parameters,)
+    if len(filters) != len(parameters):
+        raise ValueError("PDF filters and decoding parameters must align")  # noqa: TRY003
+    # Use the base class's public accessor for encoded bytes, without invoking
+    # EncodedStreamObject's forgiving decoder or changing its shared cache.
+    data = StreamObject.get_data(stream)
+    for filter_name, params in zip(filters, parameters, strict=True):
+        filter_name = filter_name.get_object()
+        if filter_name in ("/FlateDecode", "/Fl"):
+            decoder = zlib.decompressobj()
+            pending = data
+            while pending and not decoder.eof:
+                decoder.decompress(pending, 65536)
+                pending = decoder.unconsumed_tail
+            if not decoder.eof:
+                raise ValueError("Incomplete PDF compressed stream")  # noqa: TRY003
+        stage = StreamObject()
+        stage.update(stream)
+        stage[NameObject("/Filter")] = filter_name
+        stage[NameObject("/DecodeParms")] = params.get_object()
+        stage.set_data(data)
+        data = decode_stream_data(stage)
+
+
+def _validate_streams(value: PdfObject, seen: set[int]) -> None:
+    """Validate page resources too, since text may live in forms or font maps."""
+
+    resolved = value.get_object()
+    if not isinstance(resolved, (DictionaryObject, ArrayObject)) or id(resolved) in seen:
+        return
+    seen.add(id(resolved))
+    if isinstance(resolved, StreamObject):
+        # Image decoding is not part of text extraction or this non-OCR task.
+        if resolved.get("/Subtype") == "/Image":
+            return
+        _validate_stream(resolved)
+    if isinstance(resolved, DictionaryObject):
+        for key, child in resolved.items():
+            if key != "/Parent":
+                _validate_streams(child, seen)
+    else:
+        for child in resolved:
+            _validate_streams(child, seen)
+
+
+def _extract_page(page: PageObject, seen: set[int]) -> str:
     contents = page.get("/Contents")
     if contents is not None:
         resolved = contents.get_object()
@@ -72,6 +130,7 @@ def _extract_page(page: PageObject) -> str:
             streams = resolved if isinstance(resolved, ArrayObject) else (resolved,)
             if any(not isinstance(stream.get_object(), StreamObject) for stream in streams):
                 raise ValueError("PDF page Contents must contain streams")  # noqa: TRY003
+    _validate_streams(page, seen)
     return page.extract_text() or ""
 
 
@@ -82,10 +141,21 @@ def parse_pdf_document(value: PDFDocumentInput) -> tuple[PDFPageInput, ...]:
         reader = PdfReader(io.BytesIO(value.content), strict=True)
         if reader.is_encrypted and not reader.decrypt(""):
             raise ValueError("PDF requires a non-empty password")  # noqa: TRY003
-        texts = tuple(_extract_page(page) for page in reader.pages)
+        seen: set[int] = set()
+        texts = tuple(_extract_page(page, seen) for page in reader.pages)
         if not texts:
             raise ValueError("PDF must contain at least one physical page")  # noqa: TRY003
-    except (PyPdfError, OSError, TypeError, KeyError, IndexError, OverflowError, RecursionError) as error:
+    except (
+        PyPdfError,
+        OSError,
+        TypeError,
+        KeyError,
+        IndexError,
+        OverflowError,
+        RecursionError,
+        NotImplementedError,
+        zlib.error,
+    ) as error:
         raise ValueError("Cannot completely parse the PDF") from error  # noqa: TRY003
     digest = hashlib.sha256(value.content).hexdigest()
     return tuple(
@@ -265,8 +335,17 @@ _FINANCIAL_EXPANSIONS = (
         ("legal proceedings", "litigation contingencies"),
     ),
     (frozenset({"ebitda", "income", "profit", "earnings"}), ("operating income", "consolidated income")),
+    (frozenset({"cogs", "dpo", "dio"}), ("cost of sales", "accounts payable")),
     (frozenset({"ebitda", "depreciation", "amortization"}), ("depreciation amortization", "cash flows")),
     (frozenset({"capex", "expenditure", "expenditures"}), ("capital expenditures", "investing activities")),
+    (
+        frozenset({"intensive", "intensity"}),
+        ("property plant equipment", "capital expenditures", "net sales"),
+    ),
+    (
+        frozenset({"growth", "organic", "acquisitions", "divestitures"}),
+        ("organic sales", "acquisitions divestitures"),
+    ),
     (frozenset({"restructuring"}), ("restructuring charges", "income statement")),
     (frozenset({"revenue", "revenues", "sales", "margin"}), ("net revenue", "net sales")),
     (frozenset({"liquidity", "cash", "cashflow"}), ("cash flows", "cash equivalents")),
@@ -293,6 +372,10 @@ _FINANCIAL_ABBREVIATIONS = frozenset({
     "ROA",
     "ROE",
     "CAGR",
+    "COGS",
+    "DPO",
+    "DSO",
+    "DIO",
     "GAAP",
     "IFRS",
     "SEC",
@@ -373,17 +456,47 @@ def _document_queries(hits: Sequence[MemoryHit], question: str) -> dict[str, str
         if re.search(pattern, question, re.IGNORECASE):
             reports[label] = owner
     if not reports:
-        # An acronym need not resemble the document ID. Infer its owner only
-        # when the retrieved text overwhelmingly associates it with one report.
-        for alias in _owner_aliases(question):
-            counts = Counter(
-                hit.text.partition("\n")[0] for hit in hits if alias in _words(hit.text.partition("\n")[2])
-            )
-            if counts:
-                label, count = counts.most_common(1)[0]
-                if count >= 2 and count >= 0.7 * counts.total() and label in owners:
-                    reports[label] = owners[label]
+        reports = _infer_alias_reports(hits, question, owners)
+    return _select_reporting_period(reports, question)
+
+
+def _infer_alias_reports(hits: Sequence[MemoryHit], question: str, owners: dict[str, str]) -> dict[str, str]:
+    """Infer an acronym's owner across that owner's different reporting periods."""
+
+    reports: dict[str, str] = {}
+    # An acronym need not resemble the document ID. Infer its owner only
+    # when the retrieved text overwhelmingly associates it with one owner.
+    for alias in _owner_aliases(question):
+        counts = Counter(hit.text.partition("\n")[0] for hit in hits if alias in _words(hit.text.partition("\n")[2]))
+        owner_counts = Counter()
+        for label, count in counts.items():
+            if label in owners:
+                owner_counts[owners[label]] += count
+        if owner_counts:
+            owner, count = owner_counts.most_common(1)[0]
+            if count >= 2 and count >= 0.7 * counts.total():
+                reports.update({label: owner for label in counts if owners.get(label) == owner})
     return reports
+
+
+def _select_reporting_period(reports: dict[str, str], question: str) -> dict[str, str]:
+    """Prefer the requested report period within each recognized owner's reports."""
+
+    # One owner's reports share vocabulary and statement titles across years.
+    # Use the latest explicitly requested reporting year when it is available;
+    # leave an owner's reports intact when none matches the question's years.
+    requested = set(re.findall(r"(?:19|20)\d{2}", question))
+    years = {label: year[0] for label in reports if (year := re.search(r"(?:19|20)\d{2}", label))}
+    preferred = {}
+    for owner in set(reports.values()):
+        matching = [year for label, year in years.items() if reports[label] == owner and year in requested]
+        if matching:
+            preferred[owner] = max(matching)
+    return {
+        label: owner
+        for label, owner in reports.items()
+        if owner not in preferred or years.get(label) == preferred[owner]
+    }
 
 
 def _statement_pages(ranked: Sequence[MemoryHit], weights: dict[str, float]) -> list[MemoryHit]:
@@ -401,17 +514,43 @@ def _statement_pages(ranked: Sequence[MemoryHit], weights: dict[str, float]) -> 
                 "tax",
                 "ratio",
                 "turnover",
+                "cogs",
                 "restructuring",
                 "ebitda",
+                "intensive",
+                "intensity",
             },
             r"statements?\s+of\s+(?:income|operations|earnings)",
         ),
         (
-            {"assets", "liabilities", "equity", "balance", "inventory", "liquidity", "quick", "ratio", "roa", "roe"},
+            {
+                "assets",
+                "liabilities",
+                "equity",
+                "balance",
+                "inventory",
+                "liquidity",
+                "quick",
+                "ratio",
+                "roa",
+                "roe",
+                "intensive",
+                "intensity",
+            },
             r"(?:balance\s+sheets?|statements?\s+of\s+financial\s+position)",
         ),
         (
-            {"cash", "capex", "expenditures", "depreciation", "amortization", "dividends", "ebitda"},
+            {
+                "cash",
+                "capex",
+                "expenditures",
+                "depreciation",
+                "amortization",
+                "dividends",
+                "ebitda",
+                "intensive",
+                "intensity",
+            },
             r"statements?\s+of\s+cash\s+flows?",
         ),
         (
@@ -427,7 +566,7 @@ def _statement_pages(ranked: Sequence[MemoryHit], weights: dict[str, float]) -> 
             hit
             for hit in ranked
             if re.search(
-                rf"(?im)^\s*(?:consolidated\s+)?{pattern}\s*$",
+                rf"(?im)^\s*(?:consolidated\s+)?{pattern}(?=\s*(?:$|\(|:))",
                 "\n".join(hit.text.splitlines()[1:13]),
             )
         ]
