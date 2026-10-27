@@ -24,6 +24,7 @@ import re
 import unicodedata
 from collections import Counter
 from collections.abc import Sequence
+from itertools import zip_longest
 from typing import Protocol
 
 from pydantic import BaseModel, Field
@@ -266,7 +267,10 @@ _FINANCIAL_EXPANSIONS = (
     ),
     (frozenset({"ebitda", "income", "profit", "earnings"}), ("operating income", "consolidated income")),
     (frozenset({"ebitda", "depreciation", "amortization"}), ("depreciation amortization", "cash flows")),
-    (frozenset({"capex", "expenditure", "expenditures"}), ("capital expenditures", "investing activities")),
+    (
+        frozenset({"capex", "capital", "intensive", "expenditure", "expenditures", "ppe", "ppne"}),
+        ("capital expenditures", "property plant equipment", "investing activities"),
+    ),
     (frozenset({"restructuring"}), ("restructuring charges", "income statement")),
     (frozenset({"revenue", "revenues", "sales", "margin"}), ("net revenue", "net sales")),
     (frozenset({"liquidity", "cash", "cashflow"}), ("cash flows", "cash equivalents")),
@@ -283,6 +287,11 @@ _FINANCIAL_EXPANSIONS = (
         frozenset({"customer", "customers", "concentration"}),
         ("major customers", "customer accounted", "significant portion revenues"),
     ),
+    (
+        frozenset({"acquired", "acquisitions", "acquisition"}),
+        ("business combinations", "acquisitions purchase price"),
+    ),
+    (frozenset({"dividend", "dividends"}), ("dividends declared", "cash dividends")),
 )
 
 _FINANCIAL_ABBREVIATIONS = frozenset({
@@ -349,7 +358,8 @@ def _owner_aliases(question: str) -> tuple[str, ...]:
     return tuple(
         dict.fromkeys(
             word.casefold()
-            for word in re.findall(r"\b[A-Z]{2,8}\b", question)
+            for word in re.findall(r"\b[A-Z][a-zA-Z]{1,7}\b", question)
+            if sum(character.isupper() for character in word) >= 2
             if word not in _FINANCIAL_ABBREVIATIONS and word != "FY"
         )
     )[:3]
@@ -364,25 +374,59 @@ def _document_queries(hits: Sequence[MemoryHit], question: str) -> dict[str, str
         label, separator, _body = hit.text.partition("\n")
         if not separator:
             continue
-        owner = re.split(r"(?:19|20)\d{2}", label, maxsplit=1)[0]
-        owner = "".join(_words(owner))
+        owner_label = re.split(r"(?:19|20)\d{2}", label, maxsplit=1)[0]
+        owner_words = _words(owner_label)
+        owner = "".join(owner_words)
         if len(owner) < 2:
             continue
         owners[label] = owner
         pattern = r"\b" + r"[\W_]*".join(re.escape(character) for character in owner) + r"\b"
-        if re.search(pattern, question, re.IGNORECASE):
+        initials = [word[0] for word in owner_words]
+        acronym = r"\b" + r"(?:[\W_]*|\s*(?:n|and)\s*)".join(map(re.escape, initials)) + r"\b"
+        if re.search(pattern, question, re.IGNORECASE) or (
+            len(initials) > 1 and re.search(acronym, question, re.IGNORECASE)
+        ):
             reports[label] = owner
     if not reports:
-        # An acronym need not resemble the document ID. Infer its owner only
-        # when the retrieved text overwhelmingly associates it with one report.
-        for alias in _owner_aliases(question):
-            counts = Counter(
-                hit.text.partition("\n")[0] for hit in hits if alias in _words(hit.text.partition("\n")[2])
-            )
-            if counts:
-                label, count = counts.most_common(1)[0]
-                if count >= 2 and count >= 0.7 * counts.total() and label in owners:
-                    reports[label] = owners[label]
+        reports = _associated_reports(hits, question, owners)
+    if not reports:
+        dated = _select_report_period(owners, question)
+        if dated != owners:
+            return dated
+    return _select_report_period(reports, question)
+
+
+def _associated_reports(hits: Sequence[MemoryHit], question: str, owners: dict[str, str]) -> dict[str, str]:
+    """Infer an unknown acronym only from a strong association in stored text."""
+
+    reports: dict[str, str] = {}
+    for alias in _owner_aliases(question):
+        counts = Counter(hit.text.partition("\n")[0] for hit in hits if alias in _words(hit.text.partition("\n")[2]))
+        if counts:
+            label, count = counts.most_common(1)[0]
+            if count >= 2 and count >= 0.7 * counts.total() and label in owners:
+                reports[label] = owners[label]
+    return reports
+
+
+def _select_report_period(reports: dict[str, str], question: str) -> dict[str, str]:
+    kinds = [
+        kind for kind in ("10k", "10q", "8k") if re.search(rf"\b{kind[:-1]}-?{kind[-1]}\b", question, re.IGNORECASE)
+    ]
+    typed = {label: owner for label, owner in reports.items() if any(kind in label.casefold() for kind in kinds)}
+    return _select_report_year(typed or reports, question)
+
+
+def _select_report_year(reports: dict[str, str], question: str) -> dict[str, str]:
+    years = set(re.findall(r"\b(?:19|20)\d{2}\b", question))
+    years.update(re.findall(r"\bfy\s*((?:19|20)\d{2})\b", question, re.IGNORECASE))
+    years.update("20" + year for year in re.findall(r"\bfy\s*(\d{2})\b", question, re.IGNORECASE))
+    # A current report normally contains the prior-year comparison. Select the
+    # newest explicitly requested year when that report is actually available.
+    for year in sorted(years, reverse=True):
+        matching = {label: owner for label, owner in reports.items() if year in label}
+        if matching:
+            return matching
     return reports
 
 
@@ -403,15 +447,40 @@ def _statement_pages(ranked: Sequence[MemoryHit], weights: dict[str, float]) -> 
                 "turnover",
                 "restructuring",
                 "ebitda",
+                "intensive",
             },
             r"statements?\s+of\s+(?:income|operations|earnings)",
         ),
         (
-            {"assets", "liabilities", "equity", "balance", "inventory", "liquidity", "quick", "ratio", "roa", "roe"},
+            {
+                "assets",
+                "liabilities",
+                "equity",
+                "balance",
+                "inventory",
+                "liquidity",
+                "quick",
+                "ratio",
+                "roa",
+                "roe",
+                "intensive",
+                "ppe",
+                "ppne",
+            },
             r"(?:balance\s+sheets?|statements?\s+of\s+financial\s+position)",
         ),
         (
-            {"cash", "capex", "expenditures", "depreciation", "amortization", "dividends", "ebitda"},
+            {
+                "cash",
+                "capex",
+                "expenditures",
+                "depreciation",
+                "amortization",
+                "dividends",
+                "ebitda",
+                "capital",
+                "intensive",
+            },
             r"statements?\s+of\s+cash\s+flows?",
         ),
         (
@@ -464,6 +533,17 @@ def _rank_pages(hits: Sequence[MemoryHit], weights: dict[str, float]) -> list[Me
     return [hits[index] for index in sorted(range(len(hits)), key=lambda index: (-scores[index], index))]
 
 
+def _interleave_reports(hits: Sequence[MemoryHit], *, balance: bool) -> tuple[MemoryHit, ...]:
+    """Keep each requested report represented when its period is ambiguous."""
+
+    if not balance:
+        return tuple(hits)
+    reports: dict[str, list[MemoryHit]] = {}
+    for hit in hits:
+        reports.setdefault(hit.text.partition("\n")[0], []).append(hit)
+    return tuple(hit for group in zip_longest(*reports.values()) for hit in group if hit is not None)
+
+
 async def search_pdf_pages(memory: _ScopedPDFMemory, question: str, limit: int = 10) -> tuple[MemoryCitation, ...]:
     """Retrieve real scoped entries, rerank offline, and return distinct exact PDF pages."""
 
@@ -497,7 +577,9 @@ async def search_pdf_pages(memory: _ScopedPDFMemory, question: str, limit: int =
     ranked = _rank_pages(candidates, weights)
     citations: list[MemoryCitation] = []
     seen_pages: set[str] = set()
-    for hit in (*_statement_pages(ranked, weights), *ranked):
+    intent = {_stem(word): 1.0 for word in _words(scoped_question) if word not in _STOP_WORDS}
+    ordered = _interleave_reports((*_statement_pages(ranked, intent), *ranked), balance=len(reports) > 1)
+    for hit in ordered:
         citation = MemoryCitation(
             memory_ref=hit.memory_ref, entry_id=hit.entry_id, entry_version_id=hit.entry_version_id
         )

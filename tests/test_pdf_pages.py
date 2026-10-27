@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import io
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Never
 
@@ -27,6 +28,7 @@ from pypdf import PdfWriter
 from pypdf.generic import ContentStream, DecodedStreamObject, DictionaryObject, NameObject, NumberObject
 
 from powercontext.builtin.artifacts.memory import MemoryEntryInput
+from powercontext.builtin.artifacts.memory.errors import InvalidMemoryCandidateError
 from powercontext.builtin.persistence.sqlite import SQLiteConfig
 from powercontext.builtin.runtime import (
     BuiltinConfig,
@@ -47,7 +49,7 @@ from powercontext.sources.pdf_pages import (
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
 
 
-def _writer(texts: list[str | None]) -> PdfWriter:
+def _writer(texts: Sequence[str | None]) -> PdfWriter:
     writer = PdfWriter()
     for text in texts:
         page = writer.add_blank_page(width=612, height=792)
@@ -282,6 +284,155 @@ def test_report_owner_beats_other_companies_repeating_the_question(tmp_path: Pat
             assert len(citations) == 1
             entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
             assert tuple(reference.source_id for reference in entry.sources) == (observations[0].name,)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    ("question", "documents", "expected_document", "expected_page", "limit"),
+    [
+        (
+            "Who are the primary customers of Northstar Finance?",
+            [
+                (
+                    "NORTHSTAR_FINANCE_2024",
+                    [
+                        "Consolidated Statements of Income\nNet revenues 1200\nOperating income 300",
+                        "Our Customers\nOur primary customers are independent retailers and local businesses.",
+                    ],
+                ),
+            ],
+            "NORTHSTAR_FINANCE_2024",
+            2,
+            1,
+        ),
+        (
+            "What is Northstar Finance's net income for FY2024?",
+            [
+                ("NORTHSTAR_FINANCE_2023", ["Consolidated Statements of Income\n" + "Net income 300\n" * 30]),
+                ("NORTHSTAR_FINANCE_2024", ["Consolidated Statements of Income\nNet income 300"]),
+            ],
+            "NORTHSTAR_FINANCE_2024",
+            1,
+            1,
+        ),
+        (
+            "What is NnN's net income for FY2024?",
+            [
+                ("NORTHSTAR_NUTRITION_2023", ["Consolidated Statements of Income\n" + "Net income 300\n" * 30]),
+                ("NORTHSTAR_NUTRITION_2024", ["Consolidated Statements of Income\nNet income 300"]),
+                ("OTHER_2024", ["Consolidated Statements of Income\n" + "Net income 300\n" * 30]),
+            ],
+            "NORTHSTAR_NUTRITION_2024",
+            1,
+            1,
+        ),
+        (
+            "Does Northstar Finance maintain a stable trend of dividend distribution?",
+            [
+                ("NORTHSTAR_FINANCE_2023", ["Stable dividend distribution Northstar Finance\n" * 10] * 25),
+                ("NORTHSTAR_FINANCE_2024", ["Cash dividends declared and paid 100"]),
+            ],
+            "NORTHSTAR_FINANCE_2024",
+            1,
+            2,
+        ),
+    ],
+)
+def test_query_intent_and_report_period_are_preserved(
+    tmp_path: Path,
+    question: str,
+    documents: list[tuple[str, list[str]]],
+    expected_document: str,
+    expected_page: int,
+    limit: int,
+) -> None:
+    async def scenario() -> None:
+        config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{tmp_path / 'intent.db'}"))
+        registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+        observations = []
+        expected_source = ""
+        for name, texts in documents:
+            for page in parse_pdf_document(PDFDocumentInput(document_id=name, content=_bytes(_writer(texts)))):
+                observation = project_source_for_transport(registry, await registry.resolve(page))
+                observations.append(observation)
+                if name == expected_document and page.page_number == expected_page:
+                    expected_source = observation.name
+        async with open_builtin_runtime(config, candidate_pipeline=_EvidencePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Reports", summary="Reports", idempotency_key="intent")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in observations:
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            while (await memory.flush()).processed:
+                pass
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, question, limit=limit)
+            assert len(citations) == limit
+            entries = [(await memory.get(GetMemoryEntryRequest(citation=citation))).entry for citation in citations]
+            assert all(len(entry.sources) == 1 for entry in entries)
+            assert expected_source in {entry.sources[0].source_id for entry in entries}
+
+    asyncio.run(scenario())
+
+
+class _FullPagePipeline:
+    def __init__(self, suffix: str) -> None:
+        self.suffix = suffix
+
+    async def extract(self, request, /):
+        return tuple(
+            MemoryEntryInput(
+                kind="page",
+                text=source.projection(TEXT_EVIDENCE_PROJECTION_KEY)["content"] + self.suffix,
+                sources=(source,),
+            )
+            for source in request.sources
+        )
+
+
+@pytest.mark.parametrize("suffix", ["", " altered"])
+def test_full_page_larger_than_memory_summary_limit_survives_restart(tmp_path: Path, suffix: str) -> None:
+    async def scenario() -> None:
+        config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{tmp_path / 'large.db'}"))
+        registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+        body = "Consolidated Income Statement\n" + "Revenue assets operating income 12345.\n" * 260
+        page = parse_pdf_document(PDFDocumentInput(document_id="NORTHSTAR_2024", content=_bytes(_writer([body]))))[0]
+        source = project_source_for_transport(registry, await registry.resolve(page))
+        projection = source.projection(TEXT_EVIDENCE_PROJECTION_KEY)
+        assert isinstance(projection, dict)
+        text = projection["content"]
+        assert isinstance(text, str)
+        assert len(text.encode("utf-8")) > 8192
+        async with open_builtin_runtime(config, candidate_pipeline=_FullPagePipeline(suffix)) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Large PDF", summary="Report", idempotency_key="large")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            await runtime.ingestion.submit(SubmitSourceObservation(scope_id=scope.scope_id, observation=source))
+            memory = runtime.memory.for_scope(scope.scope_id)
+            if suffix:
+                with pytest.raises(InvalidMemoryCandidateError):
+                    await memory.flush()
+                return
+            while (await memory.flush()).processed:
+                pass
+            with pytest.raises(InvalidMemoryCandidateError):
+                await memory.remember(RememberMemoryRequest(entries=(MemoryEntryInput(kind="summary", text=body),)))
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, "Northstar FY2024 operating income", limit=1)
+            assert len(citations) == 1
+            entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
+            assert entry.text == text.strip()
+            assert [reference.source_id for reference in entry.sources] == [source.name]
 
     asyncio.run(scenario())
 
