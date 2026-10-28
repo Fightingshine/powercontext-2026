@@ -1,6 +1,6 @@
 ### 步骤: 01-seekdb-import
 ### 命令: python -m sddctx import
-### 时间: 2026-10-28T05:05:25+08:00
+### 时间: 2026-10-29T00:31:28+08:00
 ---
 [sddctx] seekdb.import | 写入 53 条资料条目：{'spec': 8, 'code': 17, 'test': 28}
 [sddctx] seekdb.statements

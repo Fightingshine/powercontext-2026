@@ -3,7 +3,7 @@
 - 任务编号：T-001
 - 任务描述：订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。
 - 业务工程：orderhub
-- 生成时间：2026-10-28T05:05:54+08:00
+- 生成时间：2026-10-29T00:32:05+08:00
 
 ## 一、适用的规格条目
 
@@ -61,7 +61,7 @@
             and (customer_id is None or order.customer_id == customer_id)
             and (
                 normalized_channel is None
-                or order.channel.value.strip().lower() == normalized_channel
+                or str(order.channel.value).strip().lower() == normalized_channel
             )
         ]
         selected.sort(key=lambda order: order.created_at, reverse=True)
@@ -92,7 +92,7 @@ class OrderRepository:
     """内存订单仓储，模拟订单库中的查询行为。
 
     当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-003、SPEC-Q-004、SPEC-Q-005：
-    默认按创建时间倒序、支持按状态、客户与渠道筛选，多个条件按 AND 组合。
+    默认按创建时间倒序，支持按状态、客户与渠道筛选，多个条件按 AND 组合。
     """
 
 ```
@@ -150,22 +150,6 @@ class Channel(str, Enum):
     WEB = "web"
     MINI_PROGRAM = "mini_program"
     OPEN_API = "open_api"
-```
-
-### `src/orderhub/models.py` 第 1-10 行 —— <module>
-- 选中方式：任务描述直接检索的补充候选
-
-```python
-"""订单履约领域模型：订单、状态与渠道。
-
-规格来源：``specs/SPEC-order-lifecycle.md``。
-"""
-
-from __future__ import annotations
-
-from dataclasses import dataclass
-from datetime import datetime
-from enum import Enum
 ```
 
 ## 三、用于验证的测试
@@ -332,8 +316,8 @@ def test_get_order_returns_matching_order(repository: OrderRepository) -> None:
 
 ## 五、PowerContext 准备的历史上下文
 
-- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": ["用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造", "运行目标功能测试与相关回归测试", "把验证结果写回任务状态"], "updated_at": "2026-10-28T05:05:32+08:00", "validation": []}
-- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试", "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005", "目标功能测试 6 条全部通过", "相关回归测试 14 条全部通过"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": [], "updated_at": "2026-10-28T05:05:51+08:00", "validation": [{"command": "python -m pytest tests/test_order_filters_target.py", "exit_code": 0, "result": "6 passed"}, {"command": "python -m pytest tests/test_order_repository_regression.py", "exit_code": 0, "result": "7 passed"}, {"command": "python -m pytest tests/test_order_service_regression.py", "exit_code": 0, "result": "7 passed"}]}
+- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": ["用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造", "运行目标功能测试与相关回归测试", "把验证结果写回任务状态"], "updated_at": "2026-10-29T00:31:37+08:00", "validation": []}
+- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试", "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005", "目标功能测试 6 条全部通过", "相关回归测试 14 条全部通过"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": [], "updated_at": "2026-10-29T00:32:02+08:00", "validation": [{"command": "python -m pytest tests/test_order_filters_target.py", "exit_code": 0, "result": "6 passed"}, {"command": "python -m pytest tests/test_order_repository_regression.py", "exit_code": 0, "result": "7 passed"}, {"command": "python -m pytest tests/test_order_service_regression.py", "exit_code": 0, "result": "7 passed"}]}
 
 ## 六、执行要求
 

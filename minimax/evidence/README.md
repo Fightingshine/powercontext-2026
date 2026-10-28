@@ -39,16 +39,19 @@ evidence/
 | `sddctx-*.jsonl` | 模块的结构化事件日志（每行一个 JSON） | — |
 
 每个 `.log` 开头是命令与时间，结尾是 `EXIT_CODE=<码>`。
+测试日志（03 / 03b / 06 / 06b）的头部还多一段 **"对应代码版本"**——
+参与修改的源码与测试文件的 SHA256，以及修改前快照目录，
+用来确认这份日志对应的到底是哪一份代码。
 
 > 无 API Key、走回放路径时，脚本会额外产出 `05-minimax-record-build.log`
-> （用本次上下文重建调用记录）；本次提交用的是**真实 API 调用**，因此该文件不存在。
+> （从 canonical 调用记录派生回放源）；本次提交用的是**真实 API 调用**，因此该文件不存在。
 
 ## context/ —— 开发上下文
 
 | 文件 | 内容 |
 | --- | --- |
 | `context-T-001.json` | 结构化上下文：规格、代码、测试、任务状态、全部 SQL |
-| `context-T-001.md` | 投喂给 MiniMax 的 Markdown 原文 |
+| `context-T-001.md` | 流程第 02 步组装出的上下文 Markdown（此时尚无任务状态记录） |
 | `context-T-001-with-state.json` / `.md` | 复用 PowerContext 状态后的上下文 |
 | `context-T-001-after-spec-update.json` / `.md` | 规格更新并重新导入后的上下文 |
 
@@ -56,12 +59,32 @@ evidence/
 
 | 文件 | 内容 |
 | --- | --- |
-| `minimax-call-T-001.json` | **统一调用记录**：`url`（真实服务端地址）、`model`、`api_style`、`request.system`、`request.user`（投喂的上下文）、`response.text`（模型原始输出）、`response.raw`（服务端原始报文）、`response.usage`、`rounds`（多轮过程） |
+| `minimax-call-T-001.json` | **统一调用记录**：`url`（真实服务端地址）、`model`、`api_style`、`request.system`、`request.user`（**最终一轮**投喂的提示词）、`response.text`（模型原始输出）、`response.raw`（服务端原始报文）、`response.usage`、`rounds`（多轮过程） |
 | `minimax-response-T-001.txt` | 最终一轮的模型原始输出（纯文本） |
 | `rounds-T-001.json` | 逐轮汇总：每轮的模型、token 用量、改动文件、验证命令、验证退出码与失败输出 |
 | `minimax-T-001-round<N>-<时间戳>.json` | 每一轮单独的完整调用记录（请求 + 响应） |
 
 本次运行共 2 轮：第 1 轮验证退出码 1（`AttributeError`），回灌失败输出后第 2 轮退出码 0（20 passed）。
+
+> **投喂输入的三个版本**（逐字内容都在上面列出的文件里）：
+> `context-T-001.md`（9275 字符，第 02 步，尚无任务状态）→
+> 第 1 轮提示词（9985 字符，含刚写入的任务状态）→
+> canonical 的 `request.user`（16426 字符，第 2 轮 = 第 1 轮上下文 + 验证失败输出回灌）。
+
+### 回放模式（无 API Key）产生的产物
+
+评审在没有 Key 的环境里跑 `scripts/run_validation.sh` 时，脚本会走回放路径，
+产物一律带 `.replay` 后缀：
+
+| 文件 | 内容 |
+| --- | --- |
+| `minimax-replay-T-001.json` | 回放源：从 canonical 记录派生，真实调用的 url / 服务端原始报文 / token 用量原样保留 |
+| `minimax-call-T-001.replay.json` | 回放运行产出的统一调用记录 |
+| `rounds-T-001.replay.json` | 回放运行的逐轮汇总 |
+| `minimax-response-T-001.replay.txt` | 回放使用的模型输出 |
+
+**回放不会覆盖任何真实调用的证据**：`minimax-call-T-001.json`、`rounds-T-001.json`、
+`minimax-response-T-001.txt` 与逐轮记录在回放运行后逐字节不变。
 
 ## diffs/ 与 snapshots/
 

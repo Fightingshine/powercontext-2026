@@ -1,7 +1,7 @@
 ### 步骤: 08-state-show-after-restart
 ### 说明: 本步骤由全新的 python 进程执行，进程内不保留上一步的任何内存状态
 ### 命令: python -m sddctx state show --task-id T-001
-### 时间: 2026-10-28T05:05:52+08:00
+### 时间: 2026-10-29T00:32:02+08:00
 ---
 [sddctx] powercontext.list | 读取任务状态 T-001：命中
 {
@@ -27,7 +27,7 @@
   ],
   "title": "订单列表按渠道筛选",
   "todo": [],
-  "updated_at": "2026-10-28T05:05:51+08:00",
+  "updated_at": "2026-10-29T00:32:02+08:00",
   "validation": [
     {
       "command": "python -m pytest tests/test_order_filters_target.py",
@@ -47,7 +47,7 @@
   ],
   "_artifact": {
     "family": "atomic-memory",
-    "artifact_id": "art_bc9af0b94cce44f0a2fd5d289c71cbbb",
+    "artifact_id": "art_be85f192dc9946b5b5932d6ed3d69ca1",
     "revision": 1
   },
   "_state": "active"

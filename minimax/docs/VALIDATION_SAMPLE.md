@@ -5,6 +5,12 @@
 
 一键执行：`cd minimax && bash scripts/run_validation.sh`
 
+> **前置条件**：PowerContext 必须已经在跑，且端口与模块一致。
+> 官方 `powercontext config init` 默认端口是 **8000**，本模块默认连 **18880**；
+> 请把服务端的 `POWERCONTEXT_SERVER_HTTP_PORT` 改成 18880，
+> 或导出 `POWERCONTEXT_URL=http://127.0.0.1:8000`。
+> 脚本启动时会探测 `/health/ready`，连不上会打印带修复方法的警告。
+
 ---
 
 ## 一、任务描述
@@ -101,6 +107,11 @@ python -m sddctx context \
 
 本次组装出的规模是 **规格 5 条 / 代码 9 条 / 测试 15 条**，
 每条都带"命中方式"（如"规格条目声明的『相关符号』"）。
+
+> 规格与测试的条数是稳定的；代码条目里的"补充候选"数量依赖 seekdb HNSW 的**近似**排序，
+> 不同构建版本可能相差 1 条（如代码 8 条或 9 条）。
+> 这不影响判定：`--require` 指定的必需来源在任何环境下都命中。
+> 这里的条数是**本次运行的实测值**，不是硬性期望。
 
 产出：`evidence/context/context-T-001.json`（结构化）与 `evidence/context/context-T-001.md`（投喂给模型的原文）。
 日志：`evidence/logs/02-context.log`，其中逐条记录了本次用到的 SQL。

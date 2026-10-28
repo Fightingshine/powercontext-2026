@@ -37,9 +37,10 @@ minimax/
 │   └── data/seed_orders.json 种子数据
 ├── examples/                 验证样例的输入与必需来源清单
 ├── scripts/
-│   ├── run_validation.sh     一键复现全流程
-│   ├── build_call_record.py  组装 MiniMax 调用记录（无 Key 时的回放路径）
-│   └── verify_submission.py  六项验收项自动自查
+│   ├── run_validation.sh      一键复现全流程
+│   ├── build_call_record.py   从真实调用记录派生回放源
+│   ├── verify_submission.py   六项验收项自动自查
+│   └── check_docs_consistency.py  文档与证据的一致性检查
 └── evidence/                 实际运行产生的证据（见 evidence/README.md）
 ```
 
@@ -79,11 +80,33 @@ git clone https://github.com/oceanbase/powercontext.git
 cd powercontext && pip install -e ".[cli,server]" && powercontext server run
 ```
 
-启动后确认：
+### 端口必须与本模块对齐（重要）
+
+`powercontext config init` 是交互式向导，**默认端口是 8000**；本模块默认连
+**18880**。两者不一致时，脚本的第 04 / 07 / 08 / 09 步（任务状态写入与复用）会连不上。
+
+做法二选一：
+
+```bash
+# 做法 1：把服务端口改成 18880 —— 编辑上面生成的 .env
+#   POWERCONTEXT_SERVER_HTTP_HOST=127.0.0.1
+#   POWERCONTEXT_SERVER_HTTP_PORT=18880
+#   然后 powercontext server run --env-file .env
+
+# 做法 2：让模块连到服务实际在用的端口
+export POWERCONTEXT_URL="http://127.0.0.1:8000"
+# 或者只导出端口号，脚本会据此拼出地址
+export POWERCONTEXT_SERVER_HTTP_PORT=8000
+```
+
+启动后确认（地址要和上面一致）：
 
 ```bash
 curl -s http://127.0.0.1:18880/health/ready     # 期望 200
 ```
+
+`scripts/run_validation.sh` 启动时会先探测这个地址，连不上就在终端打出一段
+带修复方法的警告，并让状态相关步骤照常跑完（在步骤汇总里能看出失败）。
 
 Basic memory 模式即可：显式保存与召回不需要任何模型 API。
 
@@ -104,10 +127,19 @@ export MINIMAX_API_STYLE="anthropic"   # anthropic -> POST {base}/messages
 **方式 B：回放已保存的模型响应（无 Key 时离线复现）**
 
 仓库里已经保存了本次任务的完整调用记录
-`evidence/minimax/minimax-call-T-001.json`（含投喂给模型的完整上下文、模型原始输出、
-以及"生成→验证→修正"的多轮过程）和 `evidence/minimax/rounds-T-001.json`。
-`scripts/run_validation.sh` 在检测不到 Key 时会自动走这条路，
-落地出的 diff 与真实调用完全一致。
+`evidence/minimax/minimax-call-T-001.json`（含服务端地址、服务端原始报文、
+投喂给模型的完整上下文、模型原始输出，以及"生成→验证→修正"的多轮过程）
+和 `evidence/minimax/rounds-T-001.json`、逐轮的 `minimax-T-001-round<N>-*.json`。
+`scripts/run_validation.sh` 在检测不到 Key 时会自动走这条路：
+
+1. 用 `scripts/build_call_record.py --source` 从上面那份真实调用记录派生**回放源**
+   （真实调用的 url / 服务端原始报文 / token 用量原样保留，只把 `request.user`
+   换成本次实际组装出来的上下文）；
+2. `sddctx patch --replay` 落地这份响应，产出 `.replay` 后缀的产物。
+
+**回放不会覆盖任何真实调用的证据**：canonical 调用记录、逐轮记录、模型原始输出
+在回放运行后逐字节不变。落地出的 diff 与真实调用完全一致，
+`scripts/verify_submission.py` 依然是 6/6 通过。
 
 配置项的完整说明见 `sddctx/config.py` 的模块文档字符串；`.env.example` 是占位示例，
 **仓库里不含任何真实凭据**。
@@ -181,6 +213,15 @@ bash scripts/run_validation.sh
 > 让流程从"目标行为未实现"的状态起跑——否则"修改前失败"这一步就无法复现。
 > 跑完之后业务工程又回到修改后的状态，与仓库提交内容一致。
 
+第 05 步有两条路径，取决于有没有配 MiniMax API Key：
+
+| 条件 | 路径 | 产出 |
+| --- | --- | --- |
+| 有 `MINIMAX_API_KEY` | **真实 API 调用**（带验证回灌的多轮修正） | `minimax-call-T-001.json`、`rounds-T-001.json`、逐轮记录 |
+| 没有 Key | **回放**已保存的真实调用记录 | `.replay` 后缀的产物；真实调用的证据原样保留 |
+
+两条路径落地出的 diff 一致，第 14 步的自查都是 6/6 通过。
+
 | 步骤 | 内容 | 期望退出码 |
 | --- | --- | --- |
 | 00 | 采集环境信息 | 0 |
@@ -204,6 +245,21 @@ bash scripts/run_validation.sh
 
 脚本不会因单步失败而中断，最后统一打印"与期望不符的步骤数"。
 
+测试日志（03 / 03b / 06 / 06b）的日志头里还记了**对应代码版本**：
+参与修改的源码与测试文件的 SHA256，以及修改前快照目录，
+评审可以据此确认日志对应的到底是哪一份代码。
+
+### 文档与证据的一致性
+
+文档里引用的每个实测值（token 用量、上下文字符数、规格得分、Scope id……）都由
+`scripts/check_docs_consistency.py` 逐条对着 `evidence/` 核对：
+
+```bash
+python scripts/check_docs_consistency.py     # 退出码 0 = 完全一致
+```
+
+重跑流程后如果证据变了、文档没跟上，这个脚本会立刻把差在哪一条指出来。
+
 ## 七、单独运行测试
 
 ```bash
@@ -226,6 +282,10 @@ python -m pytest tests/test_order_repository_regression.py \
 5. 任务状态保存在 PowerContext 的 Memory 里，Scope 数量会随运行次数增长；
    `sddctx reset` 只清本地缓存，不删除远端 Scope。
 6. 本仓库展示的是**一次**开发任务（T-001）的完整闭环，模块本身与任务数量无关。
+7. 上下文里的"补充候选"条目数依赖 seekdb 的 HNSW **近似**排序，不同构建版本
+   可能相差 1 条（如代码条目 8 或 9 条）。这不影响判定：`--require` 指定的
+   必需来源在任何环境下都命中，规格与测试条目的数量则完全稳定。
+   文档里出现的条数都是**本次运行的实测值**，不是硬性期望。
 
 ## 九、相关文档
 

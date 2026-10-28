@@ -101,7 +101,7 @@ MiniMax 决定"怎么改"**。
 导入采用"先删后插"（`DELETE ... WHERE project = ?` 后重新 `INSERT`），
 索引里不会残留旧内容。因此规格一改、重新导入，检索到的就是新条文；
 规格新增的条目也会被"同符号扩展"自动纳入上下文。
-`docs/VALIDATION_SAMPLE.md` 的步骤 5 给出了完整的验证方法与预期输出。
+`docs/VALIDATION_SAMPLE.md` 的步骤 8 给出了完整的验证方法与预期输出。
 
 ## 6. 状态怎么被复用
 

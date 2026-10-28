@@ -1,6 +1,6 @@
 ### 步骤: 00-environment
 ### 命令: bash -c 'python' -V; 'python' -c "import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)" 2>&1; 'python' -c "import pytest;print('pytest',pytest.__version__)"; uname -a
-### 时间: 2026-10-28T05:05:24+08:00
+### 时间: 2026-10-29T00:31:28+08:00
 ---
 Python 3.12.15
 pylibseekdb pylibseekdb

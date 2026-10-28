@@ -1,7 +1,13 @@
 ### 步骤: 06-tests-after
 ### 命令: cd business && 'python' -m pytest tests/test_order_filters_target.py -v
 ### 期望退出码: 0
-### 时间: 2026-10-28T05:05:50+08:00
+### 时间: 2026-10-29T00:32:01+08:00
+### 对应代码版本: 修改后（MiniMax 落地后的代码）
+###   business/src/orderhub/repository.py  sha256=a878719cf8391c3ab34f1caccf3122ae207678c45f1f88ae270c07115c942764
+###   business/src/orderhub/models.py  sha256=ff88689129714b7f363da7565b42f0be34ade8c262d622ce456a1c1b9920ea9b
+###   business/src/orderhub/service.py  sha256=b9c865b3357460d66a4b267e1725aa331e5cccca53532d9e0e425518f5c61e24
+###   business/tests/test_order_filters_target.py  sha256=ccd745cde0e6074474e6df5c6f9bb4e9ad89b603f3b2444df420c395200f13df
+###   快照: evidence/snapshots/before
 ---
 ============================= test session starts ==============================
 platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/liuyao/.local/share/obobob/venv/bin/python
@@ -18,6 +24,6 @@ tests/test_order_filters_target.py::test_list_orders_channel_filter_combines_wit
 tests/test_order_filters_target.py::test_list_orders_empty_channel_means_no_filter PASSED [ 83%]
 tests/test_order_filters_target.py::test_list_orders_unknown_channel_returns_empty PASSED [100%]
 
-============================== 6 passed in 0.12s ===============================
+============================== 6 passed in 0.09s ===============================
 ---
 EXIT_CODE=0

@@ -23,12 +23,19 @@
 
 ### 1.2 提供的上下文（投喂给模型的完整输入）
 
-上下文由 `sddctx context` 组装，**逐字保存**在：
+上下文由 `sddctx context` / `sddctx patch` 组装，**逐字保存**在三处：
 
-* `evidence/context/context-T-001.md` —— 投喂给模型的 Markdown 原文；
-* `evidence/minimax/minimax-call-T-001.json` → `request.user` —— 同上，机器可读；
-* `evidence/minimax/minimax-call-T-001.json` → `request.system` —— 系统提示词
-  （与 `sddctx/prompts.py` 的 `SYSTEM_PROMPT` 同一份文本）。
+| 文件 | 内容 | 长度 |
+| --- | --- | --- |
+| `evidence/context/context-T-001.md` | **第 02 步**组装的上下文（此时该任务在 PowerContext 里还没有记录，状态章节为"暂无该任务的状态记录"） | 9275 字符 |
+| `evidence/minimax/minimax-T-001-round1-*.json` → `request.user` | **第 1 轮**投喂给模型的提示词（`sddctx patch` 重新组装的上下文，已包含第 04 步写入的任务状态） | 9985 字符 |
+| `evidence/minimax/minimax-call-T-001.json` → `request.user` | **第 2 轮**（最终轮）投喂给模型的提示词 = 第 1 轮的上下文 + 第 1 轮验证失败输出的回灌 | 16426 字符 |
+
+> 注意：canonical 调用记录里的 `request.user` 是**最终一轮**的提示词，
+> 它**不等于** `context-T-001.md`——后者只是流程第 02 步的那一次组装。
+> 三者的差别就是状态章节与失败回灌，逐字内容都在上面列出的文件里。
+
+`request.system` 是系统提示词，与 `sddctx/prompts.py` 的 `SYSTEM_PROMPT` 同一份文本。
 
 上下文里包含四部分：
 
@@ -40,9 +47,10 @@
    `Channel` 类型与模块头部；
 3. **用于验证的测试**：`tests/test_order_filters_target.py` 的 6 个用例、
    `tests/test_order_repository_regression.py` 的 7 个回归用例；
-4. **任务状态**：本次是首次执行，PowerContext 里还没有该任务的状态。
+4. **任务状态**：来自 PowerContext 的已完成事项、待办事项与已有验证结果
+   （第 02 步时为空，第 1 轮起带上刚写入的状态）。
 
-本次组装出的规模：**规格 5 条 / 代码 9 条 / 测试 15 条**。
+本次组装出的规模：**规格 5 条 / 代码 9 条 / 测试 15 条**（实测值，见下方说明）。
 
 上下文里的每一段都带**来源路径、行号和命中方式**，模型据此知道"改哪个文件、满足哪条规格、
 用哪个测试验收"。命中方式例如：
@@ -55,6 +63,13 @@
 | `<module>` / 其余类与方法 | 同文件其余定义（补齐上下文） |
 | `Channel`（models.py） | 任务描述直接检索的补充候选 |
 | `tests/test_order_filters_target.py` 等 | 规格条目声明的『相关测试』 |
+
+> **关于条数的可复现性**：规格（5 条）与测试（15 条）的条数完全稳定——
+> 它们由规格声明的关联关系精确回查决定。代码条目里的"补充候选"数量依赖
+> seekdb HNSW 的**近似**排序，不同构建版本可能相差 1 条（例如代码 8 条或 9 条，
+> 差在 `models.py` 的 `<module>` 是否越过相关性阈值）。
+> 这不影响任何判定：`--require` 指定的必需来源在任何环境下都命中。
+> 本文档里的条数一律是**本次运行的实测值**，不是硬性期望。
 
 > 模块头部的 `<module>` 条目是必需的：模型输出的是**整个文件**的新内容，
 > 上下文里没有文件头，模型就会把 docstring 和 import 写丢。
@@ -77,14 +92,14 @@
 
 ```json
 {
-  "id": "0730452b8de7ea64b8c08581ea43f83e",
+  "id": "0731567f4e1203612a2ffb3f7901c619",
   "type": "message",
   "role": "assistant",
   "model": "MiniMax-M3",
-  "content": [{ "type": "text", "text": "已修正上一轮实现：`order.channel` 实际为字符串，…" }],
+  "content": [{ "type": "text", "text": "已修正 `OrderRepository.list_orders` 的渠道比较逻辑：…" }],
   "usage": {
-    "input_tokens": 4672,
-    "output_tokens": 582,
+    "input_tokens": 4675,
+    "output_tokens": 608,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 128,
     "service_tier": "standard"
@@ -106,13 +121,13 @@
 
 #### 第 1 轮
 
-记录：`evidence/minimax/minimax-T-001-round1-20261028-050541.json`
-（用量：input 3235 / output 598 tokens）
+记录：`evidence/minimax/minimax-T-001-round1-20261029-003151.json`
+（用量：input 3235 / output 600 tokens）
 
 ```text
-已修改 `OrderRepository.list_orders`：新增可选 `channel` 参数，在比较前去除首尾空白并转为小写；
-空白渠道视为未提供筛选条件；渠道与状态、客户条件按 AND 组合，同时保留默认按 `created_at` 倒序。
-对应 SPEC-Q-003、SPEC-Q-004、SPEC-Q-005，并保持 SPEC-Q-001、SPEC-Q-002 行为不变。
+已修改 `OrderRepository.list_orders`：新增 `channel` 筛选参数，比较前去除首尾空白并转为小写；
+空渠道视为未提供；渠道、状态和客户条件按 AND 组合，同时保留默认按 `created_at` 倒序。
+实现符合 SPEC-Q-003、SPEC-Q-004、SPEC-Q-005，并保持 SPEC-Q-001、SPEC-Q-002 的既有行为。
 
 <<<FILE: src/orderhub/repository.py>>>
 …（被修改文件的完整新内容）
@@ -128,7 +143,7 @@ E               AttributeError: 'str' object has no attribute 'value'
 
 src/orderhub/repository.py:41: AttributeError
 …
-5 failed, 15 passed in 0.36s
+5 failed, 15 passed in 0.35s
 ```
 
 模型把 `order.channel` 当成了枚举，误写成 `order.channel.value`；
@@ -138,14 +153,15 @@ src/orderhub/repository.py:41: AttributeError
 
 #### 第 2 轮
 
-记录：`evidence/minimax/minimax-T-001-round2-20261028-050549.json`
-（用量：input 4672 / output 582 tokens）；
+记录：`evidence/minimax/minimax-T-001-round2-20261029-003200.json`
+（用量：input 4675 / output 608 tokens）；
 最终模型输出另存为 `evidence/minimax/minimax-response-T-001.txt`：
 
 ```text
-已修正上一轮实现：`order.channel` 实际为字符串，改为直接调用 `strip().lower()` 归一化后比较，
-满足 SPEC-Q-003、SPEC-Q-004；渠道、状态与客户条件仍按 AND 组合，满足 SPEC-Q-005，
-并保持 SPEC-Q-001、SPEC-Q-002 的既有行为。
+已修正 `OrderRepository.list_orders` 的渠道比较逻辑：不再假设 `order.channel` 一定是枚举并直接访问
+`.value`，而是兼容实际存储的字符串值，保留渠道首尾空白清理与小写归一化、空渠道视为未筛选，
+以及与状态和客户条件按 AND 组合的行为。
+符合 SPEC-Q-003、SPEC-Q-004、SPEC-Q-005，并保持 SPEC-Q-001、SPEC-Q-002 的既有行为。
 
 <<<FILE: src/orderhub/repository.py>>>
 """订单仓储：订单检索与持久化。
@@ -164,7 +180,7 @@ class OrderRepository:
     """内存订单仓储，模拟订单库中的查询行为。
 
     当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-003、SPEC-Q-004、SPEC-Q-005：
-    默认按创建时间倒序、支持按状态、客户与渠道筛选，多个条件按 AND 组合。
+    默认按创建时间倒序，支持按状态、客户与渠道筛选，多个条件按 AND 组合。
     """
 
     def __init__(self, orders: Iterable[Order] | None = None) -> None:
@@ -188,7 +204,7 @@ class OrderRepository:
             and (customer_id is None or order.customer_id == customer_id)
             and (
                 normalized_channel is None
-                or order.channel.strip().lower() == normalized_channel
+                or str(order.channel).strip().lower() == normalized_channel
             )
         ]
         selected.sort(key=lambda order: order.created_at, reverse=True)
@@ -197,14 +213,14 @@ class OrderRepository:
 <<<END FILE>>>
 ```
 
-第 2 轮验证 `python -m pytest tests -q` → **退出码 0**，`20 passed in 0.20s`。
+第 2 轮验证 `python -m pytest tests -q` → **退出码 0**，`20 passed`。
 
 逐轮汇总见 `evidence/minimax/rounds-T-001.json`：
 
 | 轮次 | 模型 | 输入 tokens | 输出 tokens | 改动文件 | 验证退出码 | 验证结果 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | MiniMax-M3 | 3235 | 598 | `src/orderhub/repository.py` | **1** | 5 failed, 15 passed |
-| 2 | MiniMax-M3 | 4672 | 582 | `src/orderhub/repository.py` | **0** | 20 passed |
+| 1 | MiniMax-M3 | 3235 | 600 | `src/orderhub/repository.py` | **1** | 5 failed, 15 passed |
+| 2 | MiniMax-M3 | 4675 | 608 | `src/orderhub/repository.py` | **0** | 20 passed |
 
 ### 1.5 修改过程
 
@@ -235,11 +251,11 @@ class OrderRepository:
 @@ -13,8 +13,8 @@
  class OrderRepository:
      """内存订单仓储，模拟订单库中的查询行为。
-
+ 
 -    当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-005：
 -    默认按创建时间倒序、支持按状态与客户筛选、多个条件按 AND 组合。
 +    当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-003、SPEC-Q-004、SPEC-Q-005：
-+    默认按创建时间倒序、支持按状态、客户与渠道筛选，多个条件按 AND 组合。
++    默认按创建时间倒序，支持按状态、客户与渠道筛选，多个条件按 AND 组合。
      """
 
      def __init__(self, orders: Iterable[Order] | None = None) -> None:
@@ -262,7 +278,7 @@ class OrderRepository:
              and (customer_id is None or order.customer_id == customer_id)
 +            and (
 +                normalized_channel is None
-+                or order.channel.strip().lower() == normalized_channel
++                or str(order.channel).strip().lower() == normalized_channel
 +            )
          ]
          selected.sort(key=lambda order: order.created_at, reverse=True)
@@ -341,8 +357,8 @@ ORDER BY ft_score DESC
 LIMIT 18;
 ```
 
-返回的全文得分：`SPEC-Q-005` 12.54、`SPEC-Q-004` 11.68、`SPEC-Q-003` 11.13、
-`SPEC-Q-002` 9.37。
+返回的全文得分：`SPEC-Q-005` 14.97、`SPEC-Q-003` 13.58、`SPEC-Q-004` 13.44、
+`SPEC-Q-002` 11.55。
 
 **(2) 向量检索（HNSW）——同一批候选的语义一路**
 
@@ -446,12 +462,12 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 [sddctx] powercontext.remember | 写入任务状态 T-001
 {
   "task_id": "T-001",
-  "scope_id": "scp_22zkmb2s4dryknvdm8dv9q4dz8",
+  "scope_id": "scp_0y0grmstxnkgfa86w8f2vr7nyz",
   "response": {
     "changed": true,
     "records": [
       {
-        "artifact": { "family": "atomic-memory", "artifact_id": "art_83d31fea6f6644ca876540644d1f54a9", "revision": 1 },
+        "artifact": { "family": "atomic-memory", "artifact_id": "art_9beb32af43e247f2a16463db91243650", "revision": 1 },
         "kind": "sdd_task_state",
         "text": "{ \"task_id\": \"T-001\", … }",
         "state": "active",
@@ -551,6 +567,23 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 完整输出见 `evidence/logs/03-tests-before.log`、`03b-tests-before-regression.log`、
 `06-tests-after.log`、`06b-tests-after-regression.log`（每个文件都含命令、完整输出与 `EXIT_CODE=`）；
 模块内两轮的验证输出见 `evidence/minimax/rounds-T-001.json` 的 `verify_output_tail`。
+
+这四份日志的**日志头**里还记了**对应代码版本**——参与修改的源码与测试文件的 SHA256
+以及修改前快照目录，评审据此就能确认日志对应的到底是哪一份代码：
+
+```text
+### 步骤: 03-tests-before
+### 命令: cd business && python -m pytest tests/test_order_filters_target.py -v
+### 期望退出码: 1
+### 时间: 2026-10-29T00:31:36+08:00
+### 对应代码版本: 修改前（目标行为未实现）
+###   business/src/orderhub/repository.py  sha256=303d82dbc2ceeaa2242e171eef92b40c57e361aeb0058b01761538395e18ee42
+###   business/src/orderhub/models.py  sha256=ff88689129714b7f363da7565b42f0be34ade8c262d622ce456a1c1b9920ea9b
+###   business/src/orderhub/service.py  sha256=b9c865b3357460d66a4b267e1725aa331e5cccca53532d9e0e425518f5c61e24
+###   business/tests/test_order_filters_target.py  sha256=ccd745cde0e6074474e6df5c6f9bb4e9ad89b603f3b2444df420c395200f13df
+###   快照: evidence/snapshots/before
+---
+```
 
 > 目标功能测试在修改前的失败原因是 `TypeError: OrderRepository.list_orders() got an
 > unexpected keyword argument 'channel'`——**目标行为未实现**，

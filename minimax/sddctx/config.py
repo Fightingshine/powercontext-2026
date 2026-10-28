@@ -11,6 +11,11 @@
 ``SDDCTX_PROJECT_NAME``     业务工程在索引中的项目名（默认 ``orderhub``）
 ``SDDCTX_EVIDENCE_DIR``     证据输出目录（默认 ``minimax/evidence``）
 ``SDDCTX_POWERCONTEXT_URL`` PowerContext 服务地址（默认 ``http://127.0.0.1:18880``）
+``POWERCONTEXT_URL``         同上，优先级低于 ``SDDCTX_POWERCONTEXT_URL``
+``POWERCONTEXT_SERVER_HTTP_PORT``
+                            PowerContext 服务端口。官方 ``powercontext config init``
+                            的默认端口是 8000；只设置这个变量时，模块会据此拼出
+                            ``http://127.0.0.1:<端口>``
 ``SDDCTX_SCOPE_TITLE``      PowerContext Scope 标题
 ``MINIMAX_BASE_URL``        MiniMax API 基地址（不配置则 ``patch --api`` 不可用）
 ``MINIMAX_API_KEY``         MiniMax API Key（不提交真实凭据）
@@ -37,8 +42,17 @@ BUSINESS_ROOT = Path(
 ).expanduser()
 PROJECT_NAME = os.environ.get("SDDCTX_PROJECT_NAME", "orderhub")
 
+#: PowerContext 服务端口。官方 `powercontext config init` 的默认端口是 8000，
+#: 本模块默认连 18880；设置端口变量时直接据此拼出地址。
+POWERCONTEXT_PORT = os.environ.get("POWERCONTEXT_SERVER_HTTP_PORT", "").strip()
+
+_DEFAULT_POWERCONTEXT_URL = (
+    f"http://127.0.0.1:{POWERCONTEXT_PORT}" if POWERCONTEXT_PORT else "http://127.0.0.1:18880"
+)
+
 POWERCONTEXT_URL = os.environ.get(
-    "SDDCTX_POWERCONTEXT_URL", os.environ.get("POWERCONTEXT_URL", "http://127.0.0.1:18880")
+    "SDDCTX_POWERCONTEXT_URL",
+    os.environ.get("POWERCONTEXT_URL", _DEFAULT_POWERCONTEXT_URL),
 ).rstrip("/")
 SCOPE_TITLE = os.environ.get("SDDCTX_SCOPE_TITLE", "SDD 上下文管理 · orderhub")
 

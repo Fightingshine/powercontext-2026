@@ -15,6 +15,7 @@
 | **技术使用记录** —— MiniMax 开发记录、数据库查询记录、PowerContext 状态写入与复用记录 | `docs/TECH_USAGE_LOG.md` | 三大节 + 测试执行记录 + 规格变更验证 |
 | **一页技术说明** —— 模块结构、上下文选择方式和各项技术的分工 | `docs/TECH_DESIGN.md` | 六节 |
 | 验收项自查（附加） | `evidence/verify/verification-report.json` | 由 `scripts/verify_submission.py` 自动生成 |
+| 文档一致性自查（附加） | `scripts/check_docs_consistency.py` | 文档里引用的 23 项实测值逐条对着 `evidence/` 核对，重跑后不会悄悄过期 |
 
 ## 二、源码清单
 
@@ -39,9 +40,10 @@ business/              orderhub 订单履约业务工程（本次修改对象）
 └── data/              种子订单
 
 scripts/
-├── run_validation.sh      一键复现全流程（18 个步骤）
-├── build_call_record.py   组装 MiniMax 调用记录（无 Key 时的回放路径）
-└── verify_submission.py   六项验收项自动自查
+├── run_validation.sh           一键复现全流程（18 个步骤）
+├── build_call_record.py        从真实调用记录派生回放源（无 Key 时的回放路径）
+├── verify_submission.py        六项验收项自动自查
+└── check_docs_consistency.py   文档与证据一致性检查（23 项实测值逐条核对）
 ```
 
 ## 三、代码与测试
@@ -57,6 +59,9 @@ scripts/
 
 测试集在修改前后**完全一致**：本次提交没有改动任何测试文件。
 
+这四份测试日志的头部都记了**对应代码版本**（参与修改的源码与测试文件的 SHA256
+以及修改前快照目录），评审可以据此确认日志对应的是哪一份代码。
+
 ## 四、必做验收项自查
 
 由 `python scripts/verify_submission.py` 生成，`evidence/verify/verification-report.json`：
@@ -66,7 +71,7 @@ scripts/
 | 能够运行 | 通过 | 18 个步骤全部完成，退出码与预期一致；`evidence/logs/` |
 | MiniMax 实际参与 | 通过 | **真实 API 调用**：`evidence/minimax/minimax-call-T-001.json`（含服务端地址、服务端原始报文、投喂上下文与模型原始输出）、`evidence/minimax/rounds-T-001.json`（2 轮修正）、`evidence/diffs/T-001.diff` |
 | 上下文正确 | 通过 | `evidence/context/context-T-001.json` 覆盖全部必需来源；规格更新后 `context-T-001-after-spec-update.json` 使用更新内容 |
-| 数据库实际参与 | 通过 | `evidence/logs/02-context.log` 记录 11 条真实 SELECT（全文 IK + 向量 HNSW）；索引存有规格 5 / 代码 9 / 测试 15 条 |
+| 数据库实际参与 | 通过 | `evidence/logs/02-context.log` 记录 11 条真实 SELECT（全文 IK + 向量 HNSW）；本次上下文取用规格 5 / 代码 9 / 测试 15 条（补充候选条数随 HNSW 近似排序可能 ±1，必需来源恒中） |
 | 状态能够复用 | 通过 | `evidence/logs/08-state-show-after-restart.log`（新进程读回）、`evidence/context/context-T-001-with-state.json`（状态进入下一次上下文） |
 | 代码修改有效 | 通过 | 修改前 6 条因 `TypeError`（目标行为未实现）失败、非环境错误；修改后 6 条全通过；回归测试前后均 14 条通过 |
 
@@ -83,14 +88,20 @@ scripts/
 ```bash
 cd minimax
 pip install -r requirements.txt
-# 另起一个终端启动 PowerContext：
+# 另起一个终端启动 PowerContext（注意端口要和模块一致）：
+#   powercontext config init --language en --output .env
+#   # 编辑 .env：POWERCONTEXT_SERVER_HTTP_PORT=18880   （官方默认是 8000）
 #   powercontext server run --env-file .env
 bash scripts/run_validation.sh
 ```
 
-脚本会打印每一步的命令与退出码，并把完整产物写入 `evidence/`。
-无 MiniMax API Key 时自动回放已保存的调用记录，落地出的 diff 与真实调用一致；
-配置 `MINIMAX_BASE_URL` / `MINIMAX_API_KEY` 后自动改走真实 API 调用。
+脚本会打印每一步的命令与退出码，并把完整产物写入 `evidence/`；
+测试日志的头部还记了**对应代码版本**（相关源码与测试文件的 SHA256）。
+
+有 `MINIMAX_API_KEY` 时走**真实 API 调用**；没有 Key 时自动回放已保存的真实调用记录，
+两条路径落地出的 diff 一致、`scripts/verify_submission.py` 都是 6/6 通过。
+**回放不会覆盖任何真实调用的证据**：canonical 调用记录、逐轮记录、模型原始输出
+在回放运行后逐字节不变，回放产物一律写成 `.replay` 后缀。
 
 ## 七、凭据与来源说明
 

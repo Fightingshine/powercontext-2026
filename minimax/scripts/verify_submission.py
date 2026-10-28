@@ -98,6 +98,12 @@ real_api = url.startswith("https://") and "minimax" in url.lower()
 has_raw_response = bool(raw_response) and ("usage" in raw_response or "id" in raw_response)
 last_round = rounds[-1] if rounds else {}
 final_verified = last_round.get("verify_exit_code") == 0
+# 回放模式下另有一份 .replay 产物；它同样要自证"落地后验证通过"
+replay = load_json(EV / "minimax" / "minimax-call-T-001.replay.json") or {}
+replay_rounds = replay.get("rounds") or []
+replay_ok = True
+if replay_rounds:
+    replay_ok = replay_rounds[-1].get("verify_exit_code") == 0
 check(
     "MiniMax 实际参与",
     bool(call)
@@ -107,11 +113,13 @@ check(
     and bool(model_name)
     and bool(rounds)
     and final_verified
+    and replay_ok
     and (real_api or has_raw_response),
     f"模型 {model_name}；调用地址 {url or '（回放模式）'}；"
     f"真实 API 返回报文={has_raw_response}；投喂上下文含目标规格={has_spec_in_prompt}；"
     f"模型输出含文件块={has_file_block}；diff 与模型输出一致={diff_has_change}；"
-    f"共 {len(rounds)} 轮修正，末轮验证退出码={last_round.get('verify_exit_code')}",
+    f"共 {len(rounds)} 轮修正，末轮验证退出码={last_round.get('verify_exit_code')}"
+    + (f"；回放产物末轮验证退出码={replay_rounds[-1].get('verify_exit_code')}" if replay_rounds else ""),
     [
         "evidence/minimax/minimax-call-T-001.json",
         "evidence/minimax/minimax-response-T-001.txt",

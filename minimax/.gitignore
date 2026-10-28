@@ -6,6 +6,14 @@
 .env
 .env.local
 
+# 回放模式（无 API Key）跑出来的临时产物。
+# 真实调用留下的 canonical 证据（minimax-call-T-001.json 等）不忽略。
+evidence/minimax/minimax-replay-*.json
+evidence/minimax/minimax-replay-*-round*.json
+evidence/minimax/minimax-call-*.replay.json
+evidence/minimax/rounds-*.replay.json
+evidence/minimax/minimax-response-*.replay.txt
+
 # Python
 __pycache__/
 *.py[cod]

@@ -1,6 +1,6 @@
 ### 步骤: 10-spec-update-import
 ### 命令: python -m sddctx import
-### 时间: 2026-10-28T05:05:54+08:00
+### 时间: 2026-10-29T00:32:05+08:00
 ---
 [sddctx] seekdb.import | 写入 54 条资料条目：{'spec': 9, 'code': 17, 'test': 28}
 [sddctx] seekdb.statements

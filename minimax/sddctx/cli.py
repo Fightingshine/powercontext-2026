@@ -227,8 +227,12 @@ def cmd_patch(args: argparse.Namespace) -> int:
             record["replayed_from"] = str(args.replay)
             log.event(
                 "minimax.replay",
-                summary=f"回放已保存的模型响应：{args.replay}",
+                summary=(
+                    f"回放已保存的 MiniMax 响应记录：{args.replay}"
+                    f"（记录中的调用元信息原样保留，产物写入 .replay 文件，不覆盖真实调用的 canonical 证据）"
+                ),
                 model=record.get("model"),
+                url=record.get("url"),
             )
             max_rounds = 1
         else:
@@ -245,6 +249,12 @@ def cmd_patch(args: argparse.Namespace) -> int:
         applied_files: list[str] = []
         final_record: dict[str, Any] | None = None
         originals: dict[str, str] = {}
+
+        task_key = args.task_id or "task"
+        # 回放模式产出的产物一律加 .replay 后缀：真实 API 调用留下的
+        # canonical 调用记录（minimax-call-<task>.json）与 rounds-<task>.json
+        # 是"真实参与"的第一手证据，任何回放都不允许覆盖它们。
+        suffix = ".replay" if args.replay else ""
 
         for round_index in range(1, max_rounds + 1):
             # 每轮都重新组装上下文：上一轮落地并重新导入索引后，
@@ -274,6 +284,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
             if args.replay:
                 record = _read_json(args.replay)
                 text = record.get("response", {}).get("text") or record.get("text") or ""
+                record.setdefault("model", client.model)
                 record["replayed_from"] = str(args.replay)
             else:
                 log.event(
@@ -288,7 +299,12 @@ def cmd_patch(args: argparse.Namespace) -> int:
                 )
                 record = client.complete(system, prompt, max_tokens=args.max_tokens)
 
-            path = save_record(record, name=f"minimax-{args.task_id or 'task'}-round{round_index}")
+            record_name = (
+                f"minimax-replay-{task_key}-round{round_index}"
+                if args.replay
+                else f"minimax-{task_key}-round{round_index}"
+            )
+            path = save_record(record, name=record_name)
             log.event(
                 "minimax.response",
                 summary=f"第 {round_index} 轮模型响应 {len(record['response']['text'])} 字符",
@@ -315,7 +331,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
             final_record = record
 
             response_text_path = (
-                config.EVIDENCE_DIR / "minimax" / f"minimax-response-{args.task_id or 'task'}.txt"
+                config.EVIDENCE_DIR / "minimax" / f"minimax-response-{task_key}{suffix}.txt"
             )
             response_text_path.parent.mkdir(parents=True, exist_ok=True)
             response_text_path.write_text(record["response"]["text"], encoding="utf-8")
@@ -376,17 +392,21 @@ def cmd_patch(args: argparse.Namespace) -> int:
             final_diff += render_diff(relative, originals[relative], after)
         diff_path.write_text(final_diff, encoding="utf-8")
 
-        rounds_path = config.EVIDENCE_DIR / "minimax" / f"rounds-{args.task_id or 'task'}.json"
+        rounds_path = config.EVIDENCE_DIR / "minimax" / f"rounds-{task_key}{suffix}.json"
         rounds_path.write_text(
             json.dumps(rounds, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-        # 统一的调用记录：最终一轮的完整请求与响应，外加多轮修正过程
+        # 统一的调用记录：最终一轮的完整请求与响应，外加多轮修正过程。
+        # 真实调用模式下写 canonical 文件；回放模式写 .replay 变体，
+        # 保留回放源里的 url / 服务端原始报文等真实调用的元信息。
         if final_record is not None:
             canonical = dict(final_record)
             canonical["rounds"] = rounds
+            if args.replay:
+                canonical["replayed_from"] = str(args.replay)
             canonical_path = (
-                config.EVIDENCE_DIR / "minimax" / f"minimax-call-{args.task_id or 'task'}.json"
+                config.EVIDENCE_DIR / "minimax" / f"minimax-call-{task_key}{suffix}.json"
             )
             canonical_path.parent.mkdir(parents=True, exist_ok=True)
             canonical_path.write_text(

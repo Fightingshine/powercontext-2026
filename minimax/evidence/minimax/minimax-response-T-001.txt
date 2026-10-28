@@ -1,4 +1,4 @@
-已修正上一轮实现：`order.channel` 实际为字符串，改为直接调用 `strip().lower()` 归一化后比较，满足 SPEC-Q-003、SPEC-Q-004；渠道、状态与客户条件仍按 AND 组合，满足 SPEC-Q-005，并保持 SPEC-Q-001、SPEC-Q-002 的既有行为。
+已修正 `OrderRepository.list_orders` 的渠道比较逻辑：不再假设 `order.channel` 一定是枚举并直接访问 `.value`，而是兼容实际存储的字符串值，保留渠道首尾空白清理与小写归一化、空渠道视为未筛选，以及与状态和客户条件按 AND 组合的行为。符合 SPEC-Q-003、SPEC-Q-004、SPEC-Q-005，并保持 SPEC-Q-001、SPEC-Q-002 的既有行为。
 
 <<<FILE: src/orderhub/repository.py>>>
 """订单仓储：订单检索与持久化。
@@ -17,7 +17,7 @@ class OrderRepository:
     """内存订单仓储，模拟订单库中的查询行为。
 
     当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-003、SPEC-Q-004、SPEC-Q-005：
-    默认按创建时间倒序、支持按状态、客户与渠道筛选，多个条件按 AND 组合。
+    默认按创建时间倒序，支持按状态、客户与渠道筛选，多个条件按 AND 组合。
     """
 
     def __init__(self, orders: Iterable[Order] | None = None) -> None:
@@ -41,7 +41,7 @@ class OrderRepository:
             and (customer_id is None or order.customer_id == customer_id)
             and (
                 normalized_channel is None
-                or order.channel.strip().lower() == normalized_channel
+                or str(order.channel).strip().lower() == normalized_channel
             )
         ]
         selected.sort(key=lambda order: order.created_at, reverse=True)

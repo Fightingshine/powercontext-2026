@@ -3,19 +3,19 @@
 - 任务编号：T-001
 - 任务描述：订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。
 - 业务工程：orderhub
-- 生成时间：2026-10-28T05:05:30+08:00
+- 生成时间：2026-10-29T00:31:36+08:00
 
 ## 一、适用的规格条目
-
-### SPEC-Q-005 多条件组合筛选
-- 来源：`specs/SPEC-order-query.md`
-- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。
-- 相关符号：OrderRepository.list_orders
-- 相关测试：tests/test_order_filters_target.py
 
 ### SPEC-Q-003 订单列表按渠道筛选
 - 来源：`specs/SPEC-order-query.md`
 - 规则：`OrderRepository.list_orders` 必须支持 `channel` 过滤参数；未提供 `channel` 时返回全部渠道的订单。
+- 相关符号：OrderRepository.list_orders
+- 相关测试：tests/test_order_filters_target.py
+
+### SPEC-Q-005 多条件组合筛选
+- 来源：`specs/SPEC-order-query.md`
+- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。
 - 相关符号：OrderRepository.list_orders
 - 相关测试：tests/test_order_filters_target.py
 

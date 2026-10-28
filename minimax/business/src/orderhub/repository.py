@@ -14,7 +14,7 @@ class OrderRepository:
     """内存订单仓储，模拟订单库中的查询行为。
 
     当前实现覆盖 SPEC-Q-001、SPEC-Q-002、SPEC-Q-003、SPEC-Q-004、SPEC-Q-005：
-    默认按创建时间倒序、支持按状态、客户与渠道筛选，多个条件按 AND 组合。
+    默认按创建时间倒序，支持按状态、客户与渠道筛选，多个条件按 AND 组合。
     """
 
     def __init__(self, orders: Iterable[Order] | None = None) -> None:
@@ -38,7 +38,7 @@ class OrderRepository:
             and (customer_id is None or order.customer_id == customer_id)
             and (
                 normalized_channel is None
-                or order.channel.strip().lower() == normalized_channel
+                or str(order.channel).strip().lower() == normalized_channel
             )
         ]
         selected.sort(key=lambda order: order.created_at, reverse=True)

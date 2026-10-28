@@ -1,7 +1,13 @@
 ### 步骤: 03-tests-before
 ### 命令: cd business && 'python' -m pytest tests/test_order_filters_target.py -v
 ### 期望退出码: 1
-### 时间: 2026-10-28T05:05:30+08:00
+### 时间: 2026-10-29T00:31:36+08:00
+### 对应代码版本: 修改前（目标行为未实现）
+###   business/src/orderhub/repository.py  sha256=303d82dbc2ceeaa2242e171eef92b40c57e361aeb0058b01761538395e18ee42
+###   business/src/orderhub/models.py  sha256=ff88689129714b7f363da7565b42f0be34ade8c262d622ce456a1c1b9920ea9b
+###   business/src/orderhub/service.py  sha256=b9c865b3357460d66a4b267e1725aa331e5cccca53532d9e0e425518f5c61e24
+###   business/tests/test_order_filters_target.py  sha256=ccd745cde0e6074474e6df5c6f9bb4e9ad89b603f3b2444df420c395200f13df
+###   快照: evidence/snapshots/before
 ---
 ============================= test session starts ==============================
 platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/liuyao/.local/share/obobob/venv/bin/python
@@ -21,7 +27,7 @@ tests/test_order_filters_target.py::test_list_orders_unknown_channel_returns_emp
 =================================== FAILURES ===================================
 _____________________ test_list_orders_filters_by_channel ______________________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b2b800>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e687b7d0>
 
     def test_list_orders_filters_by_channel(repository: OrderRepository) -> None:
 >       order_ids = [order.order_id for order in repository.list_orders(channel="app")]
@@ -31,7 +37,7 @@ E       TypeError: OrderRepository.list_orders() got an unexpected keyword argum
 tests/test_order_filters_target.py:16: TypeError
 _______________ test_list_orders_channel_filter_normalizes_value _______________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b2a6f0>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e687b140>
 
     def test_list_orders_channel_filter_normalizes_value(repository: OrderRepository) -> None:
 >       order_ids = [order.order_id for order in repository.list_orders(channel="  APP  ")]
@@ -41,7 +47,7 @@ E       TypeError: OrderRepository.list_orders() got an unexpected keyword argum
 tests/test_order_filters_target.py:21: TypeError
 _____________ test_list_orders_channel_filter_combines_with_status _____________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b89a60>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e68d9910>
 
     def test_list_orders_channel_filter_combines_with_status(repository: OrderRepository) -> None:
 >       paid = repository.list_orders(channel="app", status="paid")
@@ -51,7 +57,7 @@ E       TypeError: OrderRepository.list_orders() got an unexpected keyword argum
 tests/test_order_filters_target.py:26: TypeError
 ____________ test_list_orders_channel_filter_combines_with_customer ____________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b8a900>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e68da7b0>
 
     def test_list_orders_channel_filter_combines_with_customer(repository: OrderRepository) -> None:
 >       orders = repository.list_orders(channel="app", customer_id="C-2")
@@ -61,7 +67,7 @@ E       TypeError: OrderRepository.list_orders() got an unexpected keyword argum
 tests/test_order_filters_target.py:34: TypeError
 ________________ test_list_orders_empty_channel_means_no_filter ________________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b2a3c0>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e687a120>
 
     def test_list_orders_empty_channel_means_no_filter(repository: OrderRepository) -> None:
 >       assert len(repository.list_orders(channel="")) == 6
@@ -71,7 +77,7 @@ E       TypeError: OrderRepository.list_orders() got an unexpected keyword argum
 tests/test_order_filters_target.py:39: TypeError
 ________________ test_list_orders_unknown_channel_returns_empty ________________
 
-repository = <orderhub.repository.OrderRepository object at 0x7f8dd0b8a750>
+repository = <orderhub.repository.OrderRepository object at 0x7cf4e68da600>
 
     def test_list_orders_unknown_channel_returns_empty(repository: OrderRepository) -> None:
 >       assert repository.list_orders(channel="offline") == []
@@ -86,6 +92,6 @@ FAILED tests/test_order_filters_target.py::test_list_orders_channel_filter_combi
 FAILED tests/test_order_filters_target.py::test_list_orders_channel_filter_combines_with_customer
 FAILED tests/test_order_filters_target.py::test_list_orders_empty_channel_means_no_filter
 FAILED tests/test_order_filters_target.py::test_list_orders_unknown_channel_returns_empty
-============================== 6 failed in 0.24s ===============================
+============================== 6 failed in 0.25s ===============================
 ---
 EXIT_CODE=1

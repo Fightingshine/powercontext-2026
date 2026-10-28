@@ -1,6 +1,6 @@
 ### 步骤: 13-status
 ### 命令: python -m sddctx status
-### 时间: 2026-10-28T05:06:02+08:00
+### 时间: 2026-10-29T00:32:12+08:00
 ---
 {
   "module_version": "1.0.0",
@@ -19,8 +19,8 @@
   "powercontext": {
     "available": true,
     "url": "http://127.0.0.1:18880",
-    "scope_id": "scp_22zkmb2s4dryknvdm8dv9q4dz8",
-    "scope_title": "SDD 上下文管理 · orderhub · T-001 · 20261028-050524",
+    "scope_id": "scp_0y0grmstxnkgfa86w8f2vr7nyz",
+    "scope_title": "SDD 上下文管理 · orderhub · T-001 · 20261029-003128",
     "states": 2
   },
   "minimax": {
