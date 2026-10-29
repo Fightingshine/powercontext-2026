@@ -1,0 +1,5 @@
+{
+  "task_id": "ticket-multi-status",
+  "description": "将工单查询的单状态筛选扩展为逗号分隔的多状态筛选。去除每个状态两侧空白、去重；空片段或未知状态抛出 ValueError。先筛选后分页，保持无筛选、单状态、ID 排序及输入不变等原有行为。仅修改 ticket_app/service.py。",
+  "query": "ticket status list_tickets pagination offset limit test_target test_regression"
+}

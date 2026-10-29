@@ -30,7 +30,7 @@ def load_environment(path: Path) -> None:
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(description="SDD 工程上下文模块；本阶段不调用模型")
+    root = argparse.ArgumentParser(description="SDD 工程上下文模块；真实模型任务入口为 scripts/run_minimax.py")
     root.add_argument("--env-file", type=Path, default=Path(".env"))
     sub = root.add_subparsers(dest="command", required=True)
     sub.add_parser("init-db")

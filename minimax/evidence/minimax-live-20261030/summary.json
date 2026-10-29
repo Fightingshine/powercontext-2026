@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "minimax_used": true,
+  "candidate_provenance": "minimax_api",
+  "provenance": {
+    "provider": "MiniMax",
+    "model": "MiniMax-M3.1-Flash",
+    "response_id": "0732b948e528cbbed89779fc9845eabb",
+    "request_sha256": "51668f047ea5083a99a65e3d8174ddc16e3814b93c112fe2ec8521019e13d421",
+    "response_text_sha256": "d0d5cf54b4cf21da1b81efd4a2bb1b47f7cc192250604872ff072ffd248ee46b",
+    "candidate_sha256": "5e1a5f8ef1f46127efbd09a9bf1b85ac74b9b2fcaccf4351c0a7abe557aaf98c",
+    "tested_service_sha256": "5e1a5f8ef1f46127efbd09a9bf1b85ac74b9b2fcaccf4351c0a7abe557aaf98c",
+    "normalization": "optional_single_markdown_fence_and_final_newline_only",
+    "human_code_edits": false
+  },
+  "usage": {
+    "cache_creation": null,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "inference_geo": null,
+    "input_tokens": 4028,
+    "output_tokens": 626,
+    "output_tokens_details": {
+      "thinking_tokens": 382
+    },
+    "server_tool_use": null,
+    "service_tier": null,
+    "speed": null
+  },
+  "tests_unchanged": true,
+  "before_target": {
+    "cases": 16,
+    "failures": 7,
+    "errors": 0,
+    "exit_code": 1
+  },
+  "after_target": {
+    "cases": 16,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0
+  },
+  "after_regression": {
+    "cases": 14,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0
+  },
+  "initial_generation": "48f953ad0b84175535ecc521f387438dd1e4ae4ee1c68bcfd2cd9b2765269bef",
+  "official_score": null,
+  "updated_generation": "a355eece3762bbbd8beb844f10800ed8dfa7618f579d8164d732893ceb54c3f2",
+  "state_process_ids": [
+    52008,
+    52009,
+    52010
+  ],
+  "state_reuse_passed": true,
+  "state_citation": {
+    "entry_id": "mem_ent_3cafa1f21d9f406ebaf858ac6cf34371",
+    "entry_version_id": "mem_ver_d601be53221c43898bbe642b0830901e",
+    "memory_ref": {
+      "artifact_id": "memory",
+      "family": "memory",
+      "revision": 2
+    }
+  },
+  "next_actions": [
+    "队长审阅固定版本及交付材料，按授权决定推送和正式提测"
+  ]
+}

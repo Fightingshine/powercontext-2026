@@ -1,0 +1,36 @@
+{
+  "provider": "MiniMax",
+  "endpoint": "https://api.minimax.cn/anthropic/v1/messages",
+  "started_at_utc": "2026-10-29T17:45:44.028421+00:00",
+  "elapsed_ms": 6276,
+  "requested_model": "MiniMax-M3.1-Flash",
+  "response_model": "MiniMax-M3.1-Flash",
+  "response_id": "0732b948e528cbbed89779fc9845eabb",
+  "request_id": null,
+  "stop_reason": "end_turn",
+  "usage": {
+    "cache_creation": null,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "inference_geo": null,
+    "input_tokens": 4028,
+    "output_tokens": 626,
+    "output_tokens_details": {
+      "thinking_tokens": 382
+    },
+    "server_tool_use": null,
+    "service_tier": null,
+    "speed": null
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "VALID_STATUSES = {\"open\", \"in_progress\", \"done\"}\n\n\ndef list_tickets(tickets, *, status=None, offset=0, limit=20):\n    \"\"\"Return copied tickets in id order, optionally for one or more statuses.\"\"\"\n    if type(offset) is not int or offset < 0:\n        raise ValueError(\"offset must be a nonnegative integer\")\n    if type(limit) is not int or not 0 <= limit <= 100:\n        raise ValueError(\"limit must be an integer from 0 to 100\")\n\n    statuses = None\n    if status is not None:\n        if not isinstance(status, str):\n            raise ValueError(\"unknown status\")\n        statuses = set()\n        for part in status.split(\",\"):\n            part = part.strip()\n            if not part or part not in VALID_STATUSES:\n                raise ValueError(\"unknown status\")\n            statuses.add(part)\n\n    selected = [\n        ticket\n        for ticket in tickets\n        if statuses is None or ticket[\"status\"] in statuses\n    ]\n    selected.sort(key=lambda ticket: ticket[\"id\"])\n    return [dict(ticket) for ticket in selected[offset : offset + limit]]"
+    }
+  ],
+  "thinking_omitted": true,
+  "omitted_block_types": [
+    "thinking"
+  ],
+  "request_sha256": "51668f047ea5083a99a65e3d8174ddc16e3814b93c112fe2ec8521019e13d421"
+}

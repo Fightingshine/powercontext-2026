@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "model_requests": 0,
+  "copied_secret_files": false,
+  "reused_virtualenv": false,
+  "database": "fresh_schema_on_existing_dedicated_minimax_seekdb",
+  "commands": [
+    {
+      "name": "install",
+      "command": [
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--frozen",
+        "--offline",
+        "--python",
+        "3.12"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "modules",
+      "command": [
+        "/private/tmp/minimax-live-clean-9tun70j7/minimax/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=/private/tmp/minimax-live-clean-9tun70j7/pytest-temp",
+        "--junitxml=/private/tmp/minimax-live-clean-9tun70j7/module-tests.xml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "/private/tmp/minimax-live-clean-9tun70j7/minimax/.venv/bin/python",
+        "scripts/audit_minimax.py",
+        "evidence/minimax-live-20261030"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "model-code-tests",
+      "command": [
+        "/private/tmp/minimax-live-clean-9tun70j7/minimax/.venv/bin/python",
+        "scripts/verify_sample.py",
+        "--candidate",
+        "evidence/minimax-live-20261030/model/service.py",
+        "--output",
+        "/private/tmp/minimax-live-clean-9tun70j7/model-code-tests"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lock_sha256": "de068f8f83bf1fef38fcae6b52f6020e817b568d34d85df705c3745b76fb188b",
+  "module_cases": 43
+}

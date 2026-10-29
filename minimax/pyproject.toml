@@ -6,6 +6,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "powercontext[builtin] @ git+https://github.com/oceanbase/powercontext.git@9db1753434162c0aa7c9f1189a1722e617880a52",
   "PyMySQL==1.2.0",
+  "anthropic==2.3.0",
 ]
 
 [dependency-groups]

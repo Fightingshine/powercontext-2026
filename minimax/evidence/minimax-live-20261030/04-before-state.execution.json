@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.venv/bin/python",
+    "-m",
+    "sdd_context.cli",
+    "--env-file",
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/.env",
+    "state-save",
+    "--project",
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/minimax-live-20261030/project",
+    "--task-id",
+    "ticket-multi-status",
+    "--state-dir",
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/minimax-live-20261030/state",
+    "--record",
+    "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax/minimax/evidence/minimax-live-20261030/before-record.json"
+  ],
+  "exit_code": 0
+}

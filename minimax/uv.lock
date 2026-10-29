@@ -326,6 +326,7 @@ name = "minimax-sdd-context"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "anthropic" },
     { name = "powercontext", extra = ["builtin"] },
     { name = "pymysql" },
 ]
@@ -338,6 +339,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "anthropic", specifier = "==2.3.0" },
     { name = "powercontext", extras = ["builtin"], git = "https://github.com/oceanbase/powercontext.git?rev=9db1753434162c0aa7c9f1189a1722e617880a52" },
     { name = "pymysql", specifier = "==1.2.0" },
 ]

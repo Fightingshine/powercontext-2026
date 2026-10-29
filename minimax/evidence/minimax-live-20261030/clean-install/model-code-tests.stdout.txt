@@ -1,0 +1,1 @@
+{"passed": true, "output": "/private/tmp/minimax-live-clean-9tun70j7/model-code-tests", "candidate_provenance": "external_candidate_unverified", "minimax_used": false}

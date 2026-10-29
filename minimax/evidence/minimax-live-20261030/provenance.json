@@ -1,0 +1,11 @@
+{
+  "provider": "MiniMax",
+  "model": "MiniMax-M3.1-Flash",
+  "response_id": "0732b948e528cbbed89779fc9845eabb",
+  "request_sha256": "51668f047ea5083a99a65e3d8174ddc16e3814b93c112fe2ec8521019e13d421",
+  "response_text_sha256": "d0d5cf54b4cf21da1b81efd4a2bb1b47f7cc192250604872ff072ffd248ee46b",
+  "candidate_sha256": "5e1a5f8ef1f46127efbd09a9bf1b85ac74b9b2fcaccf4351c0a7abe557aaf98c",
+  "tested_service_sha256": "5e1a5f8ef1f46127efbd09a9bf1b85ac74b9b2fcaccf4351c0a7abe557aaf98c",
+  "normalization": "optional_single_markdown_fence_and_final_newline_only",
+  "human_code_edits": false
+}
