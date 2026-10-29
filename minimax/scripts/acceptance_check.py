@@ -144,8 +144,9 @@ with c.cursor() as q:
  selected={r['document_id']:r for r in rows if r['document_id'] in expected}
  assert len(selected)==len(expected)==9
  for key,value in selected.items():
-  for field in ('content','path','symbol','source_sha256','generation'):
+  for field in ('content','path','symbol','source_sha256'):
    assert value[field]==expected[key][field]
+  assert value['generation']==p['generation']
  print(json.dumps({'matched_rows':len(rows),'verified_selected_rows':len(selected)}))
 c.close()
 """
