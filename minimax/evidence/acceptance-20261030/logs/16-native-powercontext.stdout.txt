@@ -1,0 +1,1 @@
+{"native_powercontext_read": true, "scope_id": "scp_24r0bhp1ppk231vy1sbmwtgtp1"}

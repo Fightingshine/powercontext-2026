@@ -1,0 +1,16 @@
+{
+  "pages": 1,
+  "sha256": "e95ae242800f7fb40c2ca722d326bdbea5ccfc299fb1be390b601e652bd7a5b3",
+  "custom_fonts": [
+    {
+      "name": "/AAAAAA+ArialUnicodeMS",
+      "embedded": true
+    },
+    {
+      "name": "/AAAAAB+ArialUnicodeMS",
+      "embedded": true
+    }
+  ],
+  "visual_render_review": "passed",
+  "visible_text_checked": true
+}

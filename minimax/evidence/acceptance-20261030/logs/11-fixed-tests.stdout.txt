@@ -1,0 +1,1 @@
+{"passed": true, "output": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-本聊天六项验收-20261030-r2/fixed-tests", "candidate_provenance": "external_candidate_unverified", "minimax_used": false}

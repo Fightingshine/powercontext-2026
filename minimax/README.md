@@ -23,6 +23,8 @@
 
 主要证据：
 
+- [官方六项完整独立验收报告](evidence/acceptance-20261030/REPORT.md)：全新缓存、虚拟环境、数据库卷，21 步及六项 6/6
+
 - [一页技术说明 PDF](output/pdf/MiniMax_技术说明.pdf)（已确认单页并检查渲染）
 
 - [真实流程总结果](evidence/minimax-live-20261030/summary.json)
