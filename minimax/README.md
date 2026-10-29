@@ -25,6 +25,7 @@ minimax/
 │   ├── store.py              seekdb 存储与混合检索（原始 SQL）
 │   ├── embedder.py           确定性本地哈希向量
 │   ├── context.py            开发上下文组装 + 必需来源校验
+│   ├── validation.py         检索内容与当前来源、符号和行号核对
 │   ├── memory.py             PowerContext 客户端
 │   ├── minimax_client.py     MiniMax Messages / Chat Completions 客户端
 │   ├── patcher.py            补丁解析、落地与 diff 生成
@@ -39,6 +40,7 @@ minimax/
 ├── scripts/
 │   ├── run_validation.sh      一键复现全流程
 │   ├── build_call_record.py   从真实调用记录派生回放源
+│   ├── build_task_state.py    从实际步骤日志生成最终任务状态
 │   ├── verify_submission.py   六项验收项自动自查
 │   └── check_docs_consistency.py  文档与证据的一致性检查
 └── evidence/                 实际运行产生的证据（见 evidence/README.md）
@@ -185,7 +187,11 @@ python -m sddctx <子命令> [选项]
 | `sql` | 对索引执行只读查询 | 一条 SELECT | 结果行 |
 | `reset` | 清空本地索引与 scope 缓存 | 无 | — |
 
-退出码：`0` 成功，`1` 运行错误，`3` `--require` 指定的必需来源未出现在上下文中。
+退出码：`0` 成功，`1` 运行或最终验证失败，`3` `--require` 指定的必需来源未出现在上下文中。
+
+`patch` 和 `apply` 落地文件后立即更新 seekdb 索引；验证成功、失败及未指定验证命令
+三种路径均会同步。`context` 输出前逐条核对规格、代码、测试的内容与代码行号。
+手动修改来源后必须重新 `import`，否则返回 1，并说明过时来源，不输出旧上下文。
 
 示例：
 
@@ -234,6 +240,7 @@ bash scripts/run_validation.sh
 | 05 | 用 MiniMax 的输出落地代码修改 | 0 |
 | 06 | **修改后**跑目标功能测试 | 0 |
 | 06b | **修改后**跑相关回归测试 | 0 |
+| 06c | 根据实际步骤日志生成任务状态 | 0 |
 | 07 | 把验证结果写回任务状态 | 0 |
 | 08 | **重启模块后**读取任务状态 | 0 |
 | 09 | 复用已保存状态重新组装上下文 | 0 |
@@ -243,7 +250,12 @@ bash scripts/run_validation.sh
 | 13 | 模块状态自检 | 0 |
 | 14 | 验收项自查（六项必做项逐条核对） | 0 |
 
-脚本不会因单步失败而中断，最后统一打印"与期望不符的步骤数"。
+脚本共 19 步，不会因单步失败而中断，最后统一打印"与期望不符的步骤数"；
+有任何步骤不符时返回 1。最终状态中的测试命令、退出码和结果来自本轮日志，
+验证失败会记录为待办，不沿用示例 JSON 中的成功声明。
+
+自查逐条校验初始、状态恢复、规格更新三阶段的来源内容，并核对模型输出、前后源码、
+diff 和测试文件的一致性。离线自查用于复核交付材料，正式分数以平台评审为准。
 
 测试日志（03 / 03b / 06 / 06b）的日志头里还记了**对应代码版本**：
 参与修改的源码与测试文件的 SHA256，以及修改前快照目录，
@@ -261,6 +273,16 @@ python scripts/check_docs_consistency.py     # 退出码 0 = 完全一致
 重跑流程后如果证据变了、文档没跟上，这个脚本会立刻把差在哪一条指出来。
 
 ## 七、单独运行测试
+
+业务测试与本次修复的回归测试：
+
+```bash
+python -m pytest -q
+RUN_SDDCTX_INTEGRATION=1 python -m pytest -q
+```
+
+第二条命令还运行真实嵌入式 seekdb CLI 测试，覆盖补丁成功/失败、未配置验证命令、
+独立 `apply` 后的索引同步、手动修改后的过时来源拒绝。均回放已保存响应，无需模型 Key。
 
 ```bash
 cd business

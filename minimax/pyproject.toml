@@ -22,5 +22,6 @@ sddctx = "sddctx.cli:main"
 packages = ["sddctx"]
 
 [tool.pytest.ini_options]
-testpaths = ["business/tests"]
-pythonpath = ["business/src"]
+testpaths = ["business/tests", "tests"]
+pythonpath = [".", "business/src"]
+markers = ["integration: requires the real embedded seekdb runtime"]

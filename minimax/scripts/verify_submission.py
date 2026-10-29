@@ -11,12 +11,22 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PACKAGE_ROOT))
+
+from sddctx.context import check_required
+from sddctx.patcher import extract_changes, render_diff
+from sddctx.validation import source_errors
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--root", type=Path, default=PACKAGE_ROOT, help="待核验的 minimax 交付目录")
+ROOT = parser.parse_args().root.resolve()
 EV = ROOT / "evidence"
 LOG_DIR = EV / "logs"
 
@@ -57,6 +67,7 @@ expected_exit = {
     "05-minimax-patch.log": 0,
     "06-tests-after.log": 0,
     "06b-tests-after-regression.log": 0,
+    "06c-build-final-state.log": 0,
     "07-state-save-final.log": 0,
     "08-state-show-after-restart.log": 0,
     "09-context-with-state.log": 0,
@@ -93,6 +104,13 @@ rounds = call.get("rounds") or load_json(EV / "minimax" / "rounds-T-001.json") o
 has_spec_in_prompt = "SPEC-Q-003" in request_user
 has_file_block = "<<<FILE: src/orderhub/repository.py>>>" in response_text
 diff_has_change = "+        channel: str | None = None," in diff_text
+model_changes = extract_changes(response_text)
+model_files_match = bool(model_changes) and all(
+    (EV / "snapshots" / "after" / relative).is_file()
+    and (content if content.endswith("\n") else content + "\n")
+    == (EV / "snapshots" / "after" / relative).read_text(encoding="utf-8")
+    for relative, content in model_changes.items()
+)
 # 真实 API 调用：记录里有服务端地址，且原始响应里有服务端返回的报文
 real_api = url.startswith("https://") and "minimax" in url.lower()
 has_raw_response = bool(raw_response) and ("usage" in raw_response or "id" in raw_response)
@@ -110,6 +128,7 @@ check(
     and has_spec_in_prompt
     and has_file_block
     and diff_has_change
+    and model_files_match
     and bool(model_name)
     and bool(rounds)
     and final_verified
@@ -117,7 +136,7 @@ check(
     and (real_api or has_raw_response),
     f"模型 {model_name}；调用地址 {url or '（回放模式）'}；"
     f"真实 API 返回报文={has_raw_response}；投喂上下文含目标规格={has_spec_in_prompt}；"
-    f"模型输出含文件块={has_file_block}；diff 与模型输出一致={diff_has_change}；"
+    f"模型输出含文件块={has_file_block}；模型输出与修改后源码一致={model_files_match}；"
     f"共 {len(rounds)} 轮修正，末轮验证退出码={last_round.get('verify_exit_code')}"
     + (f"；回放产物末轮验证退出码={replay_rounds[-1].get('verify_exit_code')}" if replay_rounds else ""),
     [
@@ -140,14 +159,35 @@ missing_tests = [t for t in required.get("test_paths", []) if t not in test_path
 ctx_updated = load_json(EV / "context" / "context-T-001-after-spec-update.json") or {}
 updated_specs = {item["spec_id"] for item in ctx_updated.get("specs", [])}
 updated_content = "\n".join(item["content"] for item in ctx_updated.get("specs", []))
+ctx_resumed = load_json(EV / "context" / "context-T-001-with-state.json") or {}
+updated_required = load_json(ROOT / "examples" / "required_sources_after_spec_update.json") or {}
+source_failures = []
+for stage, context, snapshot, requirements, overrides in (
+    ("初始", ctx, "before", required, None),
+    ("恢复", ctx_resumed, "after", required, None),
+    (
+        "规格更新", ctx_updated, "after", updated_required,
+        {"specs/SPEC-order-query.md": ROOT / "examples/spec-update/SPEC-order-query.updated.md"},
+    ),
+):
+    try:
+        failures = check_required(context, requirements)
+        failures += source_errors(context, EV / "snapshots" / snapshot, spec_overrides=overrides)
+    except (KeyError, OSError, ValueError, SyntaxError) as exc:
+        failures = [str(exc)]
+    source_failures.extend(f"{stage}：{failure}" for failure in failures)
 check(
     "上下文正确",
-    not missing_specs and not missing_symbols and not missing_tests and "SPEC-Q-006" in updated_specs,
+    not source_failures and "SPEC-Q-006" in updated_specs,
     f"必需规格缺失 {missing_specs}；必需符号缺失 {missing_symbols}；必需测试缺失 {missing_tests}；"
-    f"规格更新后新增的 SPEC-Q-006 已进入上下文={'SPEC-Q-006' in updated_specs}",
+    f"规格更新后新增的 SPEC-Q-006 已进入上下文={'SPEC-Q-006' in updated_specs}；"
+    f"三阶段来源内容/行号校验错误={source_failures}",
     [
         "evidence/context/context-T-001.json",
         "evidence/context/context-T-001-after-spec-update.json",
+        "evidence/context/context-T-001-with-state.json",
+        "evidence/snapshots/before/",
+        "evidence/snapshots/after/",
         "examples/required_sources.json",
     ],
 )
@@ -197,12 +237,32 @@ before_is_functional = "TypeError" in before and "got an unexpected keyword argu
 before_no_env_error = "ModuleNotFoundError" not in before and "ImportError" not in before and "ERROR" not in before
 after_passed = "6 passed" in after
 reg_ok = "14 passed" in reg_before and "14 passed" in reg_after
+before_root = EV / "snapshots/before"
+after_root = EV / "snapshots/after"
+before_tests = {p.relative_to(before_root) for p in (before_root / "tests").rglob("*.py")}
+after_tests = {p.relative_to(after_root) for p in (after_root / "tests").rglob("*.py")}
+tests_unchanged = bool(before_tests) and before_tests == after_tests and all(
+    (before_root / relative).read_bytes() == (after_root / relative).read_bytes()
+    == (ROOT / "business" / relative).read_bytes()
+    for relative in before_tests
+)
+expected_diff = "".join(
+    render_diff(
+        relative.as_posix(), (before_root / relative).read_text(encoding="utf-8"),
+        (after_root / relative).read_text(encoding="utf-8"),
+    )
+    for relative in sorted(p.relative_to(after_root) for p in (after_root / "src").rglob("*.py"))
+    if (before_root / relative).is_file()
+)
+diff_matches = bool(diff_text) and diff_text == expected_diff
 check(
     "代码修改有效",
-    before_failed and before_is_functional and before_no_env_error and after_passed and reg_ok,
+    before_failed and before_is_functional and before_no_env_error and after_passed and reg_ok
+    and tests_unchanged and diff_matches,
     f"修改前目标测试 6 条因 TypeError（目标行为未实现）失败={before_failed}，"
     f"非环境错误={before_no_env_error}；修改后 6 条全部通过={after_passed}；"
-    f"相关回归测试修改前后均 14 条通过={reg_ok}",
+    f"相关回归测试修改前后均 14 条通过={reg_ok}；"
+    f"测试内容前后一致={tests_unchanged}；diff 与前后源码一致={diff_matches}",
     [
         "evidence/logs/03-tests-before.log",
         "evidence/logs/06-tests-after.log",

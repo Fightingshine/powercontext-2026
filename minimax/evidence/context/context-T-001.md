@@ -3,7 +3,7 @@
 - 任务编号：T-001
 - 任务描述：订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。
 - 业务工程：orderhub
-- 生成时间：2026-10-29T00:31:36+08:00
+- 生成时间：2026-10-29T10:15:21+08:00
 
 ## 一、适用的规格条目
 
@@ -13,15 +13,15 @@
 - 相关符号：OrderRepository.list_orders
 - 相关测试：tests/test_order_filters_target.py
 
-### SPEC-Q-005 多条件组合筛选
-- 来源：`specs/SPEC-order-query.md`
-- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。
-- 相关符号：OrderRepository.list_orders
-- 相关测试：tests/test_order_filters_target.py
-
 ### SPEC-Q-004 渠道取值归一化
 - 来源：`specs/SPEC-order-query.md`
 - 规则：`channel` 参与比较前必须去除首尾空白并转为小写；`channel` 为空字符串或仅含空白时，等价于未提供该筛选条件。
+- 相关符号：OrderRepository.list_orders
+- 相关测试：tests/test_order_filters_target.py
+
+### SPEC-Q-005 多条件组合筛选
+- 来源：`specs/SPEC-order-query.md`
+- 规则：`status`、`customer_id` 与 `channel` 多个筛选条件同时给出时按 AND 组合，全部满足的订单才返回。
 - 相关符号：OrderRepository.list_orders
 - 相关测试：tests/test_order_filters_target.py
 
@@ -141,22 +141,6 @@ class Channel(str, Enum):
     WEB = "web"
     MINI_PROGRAM = "mini_program"
     OPEN_API = "open_api"
-```
-
-### `src/orderhub/models.py` 第 1-10 行 —— <module>
-- 选中方式：任务描述直接检索的补充候选
-
-```python
-"""订单履约领域模型：订单、状态与渠道。
-
-规格来源：``specs/SPEC-order-lifecycle.md``。
-"""
-
-from __future__ import annotations
-
-from dataclasses import dataclass
-from datetime import datetime
-from enum import Enum
 ```
 
 ## 三、用于验证的测试

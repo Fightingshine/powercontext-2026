@@ -105,7 +105,7 @@ python -m sddctx context \
 * 测试：`tests/test_order_filters_target.py`，带行号；
 * 任务状态：此时尚无记录，输出"暂无该任务的状态记录"。
 
-本次组装出的规模是 **规格 5 条 / 代码 9 条 / 测试 15 条**，
+本次组装出的规模是 **规格 5 条 / 代码 8 条 / 测试 15 条**，
 每条都带"命中方式"（如"规格条目声明的『相关符号』"）。
 
 > 规格与测试的条数是稳定的；代码条目里的"补充候选"数量依赖 seekdb HNSW 的**近似**排序，
@@ -174,14 +174,14 @@ python -m sddctx patch --task "<任务描述>" --task-id T-001 --apply \
 落地补丁后执行验证命令，未通过就把失败输出回灌给模型，
 并把改过的代码重新导入索引、重新组装上下文，再改一轮（最多 `--max-rounds` 轮）。
 
-本次实际跑了 2 轮：
+原始 MiniMax 开发记录实际跑了 2 轮；修复分支本次复验回放最终一轮的响应：
 
 | 轮次 | 验证退出码 | 结果 |
 | --- | --- | --- |
 | 1 | **1** | 5 failed, 15 passed（模型误用 `order.channel.value`，`AttributeError`） |
 | 2 | 0 | 20 passed |
 
-日志：`evidence/logs/05-minimax-patch.log`。
+本次回放日志：`evidence/logs/05-minimax-patch.log`。
 逐轮记录：`evidence/minimax/rounds-T-001.json`、
 `evidence/minimax/minimax-T-001-round<N>-<时间戳>.json`。
 完整调用记录（投喂的上下文 + 模型原始输出 + 服务端原始报文）：
@@ -203,14 +203,18 @@ python -m pytest tests/test_order_repository_regression.py \
 ### 步骤 7 · 把验证结果写回任务状态并复用
 
 ```bash
+python scripts/build_task_state.py --logs evidence/logs \
+  --template examples/task-state-final.json --out evidence/state/task-state-T-001-final.json
 python -m sddctx state save --task-id T-001 --file evidence/state/task-state-T-001-final.json
 python -m sddctx context --task "<任务描述>" --task-id T-001 \
   --out evidence/context/context-T-001-with-state.json \
   --md-out evidence/context/context-T-001-with-state.md
 ```
 
-**预期**：新上下文的"任务状态"一节显示已完成事项、待办事项（空）和三条带退出码的验证结果，
-并附上 PowerContext 准备的历史上下文。
+**预期**：新上下文的"任务状态"一节显示已完成事项、待办事项（全部通过时为空）和两条
+来自本轮日志的验证结果（目标 6 条、合并回归 14 条），并附上 PowerContext 准备的历史上下文。
+同一份上下文中的 `OrderRepository.list_orders` 应与 `business/src/` 当前源码一致，
+包含 `channel` 参数且使用 `order.channel`；不得仍含第一轮错误的 `order.channel.value`。
 产出：`evidence/context/context-T-001-with-state.md`。
 
 ### 步骤 8 · 规格变更后重新导入（验证"不是固定答案"）

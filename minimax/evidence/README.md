@@ -1,7 +1,8 @@
 # 证据目录
 
 这里放的是**真实运行产生的产物**，不是手写的说明。每一份都能对应到赛题的验收项。
-全部由 `bash scripts/run_validation.sh` 一次跑出，可重复生成。
+当前步骤日志、上下文、状态与验证报告由修复分支的 `bash scripts/run_validation.sh`
+回放复验生成；`minimax/` 下原始真实 API 开发记录原样保留，未重新调用模型。
 
 ```text
 evidence/
@@ -25,9 +26,10 @@ evidence/
 | `03b-tests-before-regression.log` | 修改前的相关回归测试：14 passed | 0 |
 | `04a-state-list-before.log` | 写入前的任务状态列表：`[]`（空状态） | 0 |
 | `04-state-save-initial.log` | 写入初始任务状态到 PowerContext | 0 |
-| `05-minimax-patch.log` | 真实调用 MiniMax、多轮修正、落地补丁并生成 diff | 0 |
+| `05-minimax-patch.log` | 回放原始 MiniMax 最终响应，落地补丁、同步索引并生成 diff | 0 |
 | `06-tests-after.log` | 修改后的目标功能测试：6 passed | 0 |
 | `06b-tests-after-regression.log` | 修改后的相关回归测试：14 passed | 0 |
+| `06c-build-final-state.log` | 根据实际命令、退出码、结果生成最终状态 | 0 |
 | `07-state-save-final.log` | 把验证结果写回任务状态 | 0 |
 | `08-state-show-after-restart.log` | **新进程**读回任务状态 | 0 |
 | `09-context-with-state.log` | 复用已保存状态重新组装上下文 | 0 |
@@ -44,7 +46,7 @@ evidence/
 用来确认这份日志对应的到底是哪一份代码。
 
 > 无 API Key、走回放路径时，脚本会额外产出 `05-minimax-record-build.log`
-> （从 canonical 调用记录派生回放源）；本次提交用的是**真实 API 调用**，因此该文件不存在。
+> （从 canonical 调用记录派生回放源）；修复分支本次复验走回放，因此该文件存在。
 
 ## context/ —— 开发上下文
 
@@ -64,12 +66,11 @@ evidence/
 | `rounds-T-001.json` | 逐轮汇总：每轮的模型、token 用量、改动文件、验证命令、验证退出码与失败输出 |
 | `minimax-T-001-round<N>-<时间戳>.json` | 每一轮单独的完整调用记录（请求 + 响应） |
 
-本次运行共 2 轮：第 1 轮验证退出码 1（`AttributeError`），回灌失败输出后第 2 轮退出码 0（20 passed）。
+原始真实调用共 2 轮：第 1 轮验证退出码 1（`AttributeError`），回灌失败输出后第 2 轮退出码 0（20 passed）。
 
-> **投喂输入的三个版本**（逐字内容都在上面列出的文件里）：
-> `context-T-001.md`（9275 字符，第 02 步，尚无任务状态）→
-> 第 1 轮提示词（9985 字符，含刚写入的任务状态）→
-> canonical 的 `request.user`（16426 字符，第 2 轮 = 第 1 轮上下文 + 验证失败输出回灌）。
+> 当前 `context-T-001.md` 是修复后的回放复验上下文；真实调用的第 1 轮提示词
+> （9985 字符）与最终轮提示词（16426 字符）保存在原始 JSON 中。
+> 它们来自不同运行，完整对应关系见 `docs/TECH_USAGE_LOG.md`。
 
 ### 回放模式（无 API Key）产生的产物
 

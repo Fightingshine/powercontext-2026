@@ -16,27 +16,22 @@
   "done": [
     "已把 orderhub 的规格、源码与测试导入 seekdb 索引",
     "已按任务描述检索出适用规格条目与相关代码、测试",
-    "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005",
-    "目标功能测试 6 条全部通过",
-    "相关回归测试 14 条全部通过"
+    "已落地模型补丁并通过本轮验证",
+    "目标功能测试通过",
+    "相关回归测试通过"
   ],
   "todo": [],
   "validation": [
     {
-      "command": "python -m pytest tests/test_order_filters_target.py",
+      "command": "cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_filters_target.py -v",
       "exit_code": 0,
-      "result": "6 passed"
+      "result": "6 passed in 0.01s"
     },
     {
-      "command": "python -m pytest tests/test_order_repository_regression.py",
+      "command": "cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v",
       "exit_code": 0,
-      "result": "7 passed"
-    },
-    {
-      "command": "python -m pytest tests/test_order_service_regression.py",
-      "exit_code": 0,
-      "result": "7 passed"
+      "result": "14 passed in 0.04s"
     }
   ],
-  "updated_at": "2026-10-29T00:32:02+08:00"
+  "updated_at": "2026-10-29T10:15:27+08:00"
 }

@@ -3,9 +3,11 @@
 本文件按赛题要求，分别记录 **MiniMax 开发记录**、**数据库查询记录**、
 **PowerContext 状态写入与复用记录**。每条记录都指向 `evidence/` 下的原始产物。
 
-运行环境：WSL2 / Ubuntu-20.04 · Python 3.12.15 · `pylibseekdb` 1.4.0.post1 ·
-`pyseekdb` 1.4.0.post1 · `pytest` 9.1.1 · PowerContext HTTP 接口 1.4.x。
-全部产物由 `bash scripts/run_validation.sh` 一次跑出。
+原始 MiniMax 开发记录来自 WSL2 / Ubuntu-20.04、Python 3.12.15、pytest 9.1.1。
+本次修复复验环境为 macOS arm64、Python 3.12.14、pytest 9.2.0、PowerContext 1.4.1；
+`pylibseekdb` 与 `pyseekdb` 均为 1.4.0.post1。
+当前 `logs/`、`context/`、`state/`、`verify/` 来自修复后的 19 步回放复验；
+`minimax/` 下的原始请求、响应和两轮记录逐字节保留，本次没有重新调用模型。
 
 ---
 
@@ -27,13 +29,14 @@
 
 | 文件 | 内容 | 长度 |
 | --- | --- | --- |
-| `evidence/context/context-T-001.md` | **第 02 步**组装的上下文（此时该任务在 PowerContext 里还没有记录，状态章节为"暂无该任务的状态记录"） | 9275 字符 |
+| `evidence/context/context-T-001.md` | **修复复验第 02 步**组装的上下文（此时该任务在 PowerContext 里还没有记录，状态章节为"暂无该任务的状态记录"） | 8998 字符 |
 | `evidence/minimax/minimax-T-001-round1-*.json` → `request.user` | **第 1 轮**投喂给模型的提示词（`sddctx patch` 重新组装的上下文，已包含第 04 步写入的任务状态） | 9985 字符 |
-| `evidence/minimax/minimax-call-T-001.json` → `request.user` | **第 2 轮**（最终轮）投喂给模型的提示词 = 第 1 轮的上下文 + 第 1 轮验证失败输出的回灌 | 16426 字符 |
+| `evidence/minimax/minimax-call-T-001.json` → `request.user` | **第 2 轮**（最终轮）投喂给模型的提示词 = 更新代码后重新组装的上下文 + 第 1 轮验证失败输出的回灌 | 16426 字符 |
 
 > 注意：canonical 调用记录里的 `request.user` 是**最终一轮**的提示词，
 > 它**不等于** `context-T-001.md`——后者只是流程第 02 步的那一次组装。
-> 三者的差别就是状态章节与失败回灌，逐字内容都在上面列出的文件里。
+> 两轮真实调用的提示词包含当时的状态和中间代码；当前 Markdown 来自修复后的
+> 另一次回放复验，候选排序也可能不同。三份输入不能当成同一份文本。
 
 `request.system` 是系统提示词，与 `sddctx/prompts.py` 的 `SYSTEM_PROMPT` 同一份文本。
 
@@ -41,7 +44,7 @@
 
 1. **适用的规格条目**：`SPEC-Q-001` ~ `SPEC-Q-005`，每条带规则原文、来源文件、
    相关符号与相关测试；
-2. **需要修改的代码**：`src/orderhub/repository.py` 第 23–47 行
+2. **需要修改的代码**：`src/orderhub/repository.py`（具体行号见上下文 JSON）
    （`OrderRepository.list_orders`）、同文件的其余定义与模块头部
    （`<module>` 条目含 docstring 与 import），以及 `src/orderhub/models.py` 里的
    `Channel` 类型与模块头部；
@@ -50,7 +53,7 @@
 4. **任务状态**：来自 PowerContext 的已完成事项、待办事项与已有验证结果
    （第 02 步时为空，第 1 轮起带上刚写入的状态）。
 
-本次组装出的规模：**规格 5 条 / 代码 9 条 / 测试 15 条**（实测值，见下方说明）。
+本次组装出的规模：**规格 5 条 / 代码 8 条 / 测试 15 条**（实测值，见下方说明）。
 
 上下文里的每一段都带**来源路径、行号和命中方式**，模型据此知道"改哪个文件、满足哪条规格、
 用哪个测试验收"。命中方式例如：
@@ -222,7 +225,9 @@ class OrderRepository:
 | 1 | MiniMax-M3 | 3235 | 600 | `src/orderhub/repository.py` | **1** | 5 failed, 15 passed |
 | 2 | MiniMax-M3 | 4675 | 608 | `src/orderhub/repository.py` | **0** | 20 passed |
 
-### 1.5 修改过程
+### 1.5 修改与复验过程
+
+下表第 5—7 项为原始真实调用，其余步骤已在修复分支回放复验。当前 `05-minimax-patch.log` 记录回放与索引同步。
 
 | 步骤 | 动作 | 证据 |
 | --- | --- | --- |
@@ -231,7 +236,7 @@ class OrderRepository:
 | 3 | 修改前跑测试：目标功能 6 条全失败（`TypeError`，目标行为未实现），回归 14 条通过 | `evidence/logs/03-tests-before.log`、`03b-...log` |
 | 4 | 把任务状态写入 PowerContext（写入前先确认为空） | `evidence/logs/04a-state-list-before.log`、`04-state-save-initial.log` |
 | 5 | 上下文投喂 MiniMax，第 1 轮生成补丁并落地 | `evidence/minimax/minimax-T-001-round1-*.json` |
-| 6 | 第 1 轮验证未通过（退出码 1），失败输出回灌 + 改过的代码重新导入索引 | `evidence/logs/05-minimax-patch.log`、`evidence/minimax/rounds-T-001.json` |
+| 6 | 第 1 轮验证未通过（退出码 1），失败输出回灌 + 改过的代码重新导入索引 | `evidence/minimax/rounds-T-001.json`（原始两轮记录） |
 | 7 | 第 2 轮生成修正补丁并落地，验证通过（退出码 0） | `evidence/minimax/minimax-T-001-round2-*.json`、`evidence/minimax/minimax-response-T-001.txt` |
 | 8 | 生成"修改前 → 修改后"的统一 diff | `evidence/diffs/T-001.diff` |
 | 9 | 修改后跑测试：目标功能 6 条全通过，回归 14 条全通过 | `evidence/logs/06-tests-after.log`、`06b-...log` |
@@ -357,10 +362,9 @@ ORDER BY ft_score DESC
 LIMIT 18;
 ```
 
-返回的全文得分：`SPEC-Q-005` 14.97、`SPEC-Q-003` 13.58、`SPEC-Q-004` 13.44、
-`SPEC-Q-002` 11.55。
+返回的全文得分：`SPEC-Q-003` 7.86、`SPEC-Q-004` 9.47、`SPEC-Q-005` 9.34、`SPEC-Q-002` 6.64。
 
-**(2) 向量检索（HNSW）——同一批候选的语义一路**
+**(2) 向量检索（HNSW）——同一批候选的哈希向量一路**
 
 ```sql
 SELECT id, ..., l2_distance(embedding, '[0.000000,0.000000,…]') AS vec_dist
@@ -442,7 +446,7 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 | `POST /v1/atomic-memory/search` | 在任务状态中检索 |
 | `POST /v1/context/prepare` | 准备可复用的历史上下文 |
 
-服务地址：`http://127.0.0.1:18880`（`SDDCTX_POWERCONTEXT_URL` 可改）。
+默认服务地址：`http://127.0.0.1:18880`；本次隔离复验使用 `http://127.0.0.1:18984`。地址可通过 `SDDCTX_POWERCONTEXT_URL` 修改。
 
 ### 3.2 写入记录（从空状态开始）
 
@@ -458,20 +462,21 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 
 `evidence/logs/04-state-save-initial.log` —— 首次写入：
 
-```text
-[sddctx] powercontext.remember | 写入任务状态 T-001
+```json
 {
   "task_id": "T-001",
-  "scope_id": "scp_0y0grmstxnkgfa86w8f2vr7nyz",
+  "scope_id": "scp_35q8t20rtyfrxgm8hw44mrkx0j",
   "response": {
     "changed": true,
     "records": [
       {
-        "artifact": { "family": "atomic-memory", "artifact_id": "art_9beb32af43e247f2a16463db91243650", "revision": 1 },
+        "artifact": {
+          "family": "atomic-memory",
+          "artifact_id": "art_2d9cb1abfe9c4b6bbd8633b336f18cc1",
+          "revision": 1
+        },
         "kind": "sdd_task_state",
-        "text": "{ \"task_id\": \"T-001\", … }",
-        "state": "active",
-        "state_version": 0
+        "state": "active"
       }
     ]
   }
@@ -501,55 +506,27 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 
 ### 3.3 重启后读取
 
-`evidence/logs/08-state-show-after-restart.log`。该步骤由**一个全新的 Python 进程**执行，
-进程内不保留上一步的任何内存状态：
+`evidence/logs/08-state-show-after-restart.log` 由全新的 Python 进程执行，读取结果命中。
+本次恢复 5 条已完成事项、空待办，以及以下 2 条从实际测试日志生成的验证结果：
 
-```text
-### 说明: 本步骤由全新的 python 进程执行，进程内不保留上一步的任何内存状态
-### 命令: python -m sddctx state show --task-id T-001
----
-[sddctx] powercontext.list | 读取任务状态 T-001：命中
-{
-  "done": [
-    "已把 orderhub 的规格、源码与测试导入 seekdb 索引",
-    "已按任务描述检索出适用规格条目与相关代码、测试",
-    "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005",
-    "目标功能测试 6 条全部通过",
-    "相关回归测试 14 条全部通过"
-  ],
-  "todo": [],
-  "validation": [
-    { "command": "python -m pytest tests/test_order_filters_target.py",
-      "exit_code": 0, "result": "6 passed" },
-    { "command": "python -m pytest tests/test_order_repository_regression.py",
-      "exit_code": 0, "result": "7 passed" },
-    { "command": "python -m pytest tests/test_order_service_regression.py",
-      "exit_code": 0, "result": "7 passed" }
-  ],
-  …
-}
-```
+| 验证 | 退出码 | 实际结果 |
+| --- | --- | --- |
+| 目标功能 | 0 | 6 passed in 0.01s |
+| 相关回归（合并执行） | 0 | 14 passed in 0.04s |
 
-### 3.4 状态被真正复用
+实际命令（含解释器路径）保存在状态 JSON 与日志中。状态由 `scripts/build_task_state.py`
+读取本轮命令、退出码、结果生成；失败项进入待办，不沿用示例中的成功声明。
 
-`evidence/logs/09-context-with-state.log` 与
-`evidence/context/context-T-001-with-state.md` 的第四节：
+### 3.4 状态与代码版本一同复用
 
-```markdown
-## 四、任务状态（来自 PowerContext）
+`evidence/context/context-T-001-with-state.json` 中 `state` 与最终保存的状态对应，
+Markdown 第四节显示已完成、待办与验证结果，第五节包含 PowerContext 准备的历史上下文。
+同一份输出里的 `OrderRepository.list_orders` 已是最终代码：包含 `channel` 参数，
+使用 `str(order.channel).strip().lower()`，与 `evidence/snapshots/after/` 内容和行号一致。
 
-- 任务编号：T-001
-- 标题：订单列表按渠道筛选
-- 已完成事项：已把 orderhub 的规格、源码与测试导入 seekdb 索引；……；相关回归测试 14 条全部通过
-- 待办事项：（无）
-- 已有验证结果：
-  - `python -m pytest tests/test_order_filters_target.py` → 退出码 0（6 passed）
-  - `python -m pytest tests/test_order_repository_regression.py` → 退出码 0（7 passed）
-  - `python -m pytest tests/test_order_service_regression.py` → 退出码 0（7 passed）
-```
-
-第五节还带上了 `POST /v1/context/prepare` 准备出来的历史上下文。
-也就是说，重启后的新一次上下文组装确实读到了上次保存的状态，并把它带进了给模型的提示词里。
+补丁成功或失败后均同步索引；输出前再逐条核对来源内容与代码行号。
+手动修改后没有重导入时，模块返回非零并提示过时来源。
+自查也检查初始、恢复、规格更新三个阶段，旧版的中间代码不会再被判为通过。
 
 ---
 
@@ -559,8 +536,8 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 | --- | --- | --- | --- | --- |
 | 修改前 | `python -m pytest tests/test_order_filters_target.py -v` | **1** | 6 failed（`TypeError: unexpected keyword argument 'channel'`） | `evidence/snapshots/before/` |
 | 修改前 | `python -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v` | 0 | 14 passed | `evidence/snapshots/before/` |
-| 第 1 轮修正中 | `python -m pytest tests -q`（模块内验证） | **1** | 5 failed, 15 passed（`AttributeError: 'str' object has no attribute 'value'`） | 第 1 轮落地后 |
-| 第 2 轮修正中 | `python -m pytest tests -q`（模块内验证） | 0 | 20 passed | 第 2 轮落地后 |
+| 原始 API 第 1 轮 | `python -m pytest tests -q`（模块内验证） | **1** | 5 failed, 15 passed（`AttributeError: 'str' object has no attribute 'value'`） | 第 1 轮落地后 |
+| 原始 API 第 2 轮 | `python -m pytest tests -q`（模块内验证） | 0 | 20 passed | 第 2 轮落地后 |
 | 修改后 | `python -m pytest tests/test_order_filters_target.py -v` | 0 | 6 passed | `evidence/snapshots/after/` |
 | 修改后 | `python -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v` | 0 | 14 passed | `evidence/snapshots/after/` |
 
@@ -575,7 +552,7 @@ python -m sddctx sql "SELECT spec_id, related_symbols FROM sdd_materials WHERE k
 ### 步骤: 03-tests-before
 ### 命令: cd business && python -m pytest tests/test_order_filters_target.py -v
 ### 期望退出码: 1
-### 时间: 2026-10-29T00:31:36+08:00
+### 时间: 2026-10-29T10:15:21+08:00
 ### 对应代码版本: 修改前（目标行为未实现）
 ###   business/src/orderhub/repository.py  sha256=303d82dbc2ceeaa2242e171eef92b40c57e361aeb0058b01761538395e18ee42
 ###   business/src/orderhub/models.py  sha256=ff88689129714b7f363da7565b42f0be34ade8c262d622ce456a1c1b9920ea9b

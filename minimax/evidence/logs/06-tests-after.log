@@ -1,7 +1,7 @@
 ### 步骤: 06-tests-after
-### 命令: cd business && 'python' -m pytest tests/test_order_filters_target.py -v
+### 命令: cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_filters_target.py -v
 ### 期望退出码: 0
-### 时间: 2026-10-29T00:32:01+08:00
+### 时间: 2026-10-29T10:15:26+08:00
 ### 对应代码版本: 修改后（MiniMax 落地后的代码）
 ###   business/src/orderhub/repository.py  sha256=a878719cf8391c3ab34f1caccf3122ae207678c45f1f88ae270c07115c942764
 ###   business/src/orderhub/models.py  sha256=ff88689129714b7f363da7565b42f0be34ade8c262d622ce456a1c1b9920ea9b
@@ -10,11 +10,11 @@
 ###   快照: evidence/snapshots/before
 ---
 ============================= test session starts ==============================
-platform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0 -- /home/liuyao/.local/share/obobob/venv/bin/python
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /mnt/e/Documents/GitHub/obobob/minimax/business
+rootdir: /Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax-fix/minimax/business
 configfile: pyproject.toml
-plugins: platformdirs-4.13.5, anyio-4.15.1
+plugins: platformdirs-4.14.0, anyio-4.15.1
 collecting ... collected 6 items
 
 tests/test_order_filters_target.py::test_list_orders_filters_by_channel PASSED [ 16%]
@@ -24,6 +24,6 @@ tests/test_order_filters_target.py::test_list_orders_channel_filter_combines_wit
 tests/test_order_filters_target.py::test_list_orders_empty_channel_means_no_filter PASSED [ 83%]
 tests/test_order_filters_target.py::test_list_orders_unknown_channel_returns_empty PASSED [100%]
 
-============================== 6 passed in 0.09s ===============================
+============================== 6 passed in 0.01s ===============================
 ---
 EXIT_CODE=0

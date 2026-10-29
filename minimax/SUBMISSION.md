@@ -16,6 +16,7 @@
 | **一页技术说明** —— 模块结构、上下文选择方式和各项技术的分工 | `docs/TECH_DESIGN.md` | 六节 |
 | 验收项自查（附加） | `evidence/verify/verification-report.json` | 由 `scripts/verify_submission.py` 自动生成 |
 | 文档一致性自查（附加） | `scripts/check_docs_consistency.py` | 文档里引用的 23 项实测值逐条对着 `evidence/` 核对，重跑后不会悄悄过期 |
+| 修复回归记录 | `evidence/verify/fix-regression-report.json`、`evidence/logs/fix-regression.log` | 30 项测试通过（含 5 项真实 seekdb CLI 用例）；旧版错误上下文的拒绝记录见 `fix-old-evidence-rejected.log` |
 
 ## 二、源码清单
 
@@ -40,7 +41,8 @@ business/              orderhub 订单履约业务工程（本次修改对象）
 └── data/              种子订单
 
 scripts/
-├── run_validation.sh           一键复现全流程（18 个步骤）
+├── run_validation.sh           一键复现全流程（19 个步骤）
+├── build_task_state.py         从实际步骤日志生成最终状态
 ├── build_call_record.py        从真实调用记录派生回放源（无 Key 时的回放路径）
 ├── verify_submission.py        六项验收项自动自查
 └── check_docs_consistency.py   文档与证据一致性检查（23 项实测值逐条核对）
@@ -57,7 +59,8 @@ scripts/
 | 相关回归测试 | `business/tests/test_order_repository_regression.py`（7 条）<br>`business/tests/test_order_service_regression.py`（7 条） |
 | 测试运行日志 | `evidence/logs/03-tests-before.log`（6 failed，退出码 1）<br>`evidence/logs/03b-tests-before-regression.log`（14 passed，退出码 0）<br>`evidence/logs/06-tests-after.log`（6 passed，退出码 0）<br>`evidence/logs/06b-tests-after-regression.log`（14 passed，退出码 0） |
 
-测试集在修改前后**完全一致**：本次提交没有改动任何测试文件。
+业务测试集在修改前后**完全一致**。修复分支另外在 `tests/` 增加模块回归测试，
+没有改动 `business/tests/` 中的目标及兼容性断言。
 
 这四份测试日志的头部都记了**对应代码版本**（参与修改的源码与测试文件的 SHA256
 以及修改前快照目录），评审可以据此确认日志对应的是哪一份代码。
@@ -68,10 +71,10 @@ scripts/
 
 | 验收项 | 结论 | 关键依据 |
 | --- | --- | --- |
-| 能够运行 | 通过 | 18 个步骤全部完成，退出码与预期一致；`evidence/logs/` |
+| 能够运行 | 通过 | 19 个步骤全部完成，退出码与预期一致；`evidence/logs/` |
 | MiniMax 实际参与 | 通过 | **真实 API 调用**：`evidence/minimax/minimax-call-T-001.json`（含服务端地址、服务端原始报文、投喂上下文与模型原始输出）、`evidence/minimax/rounds-T-001.json`（2 轮修正）、`evidence/diffs/T-001.diff` |
-| 上下文正确 | 通过 | `evidence/context/context-T-001.json` 覆盖全部必需来源；规格更新后 `context-T-001-after-spec-update.json` 使用更新内容 |
-| 数据库实际参与 | 通过 | `evidence/logs/02-context.log` 记录 11 条真实 SELECT（全文 IK + 向量 HNSW）；本次上下文取用规格 5 / 代码 9 / 测试 15 条（补充候选条数随 HNSW 近似排序可能 ±1，必需来源恒中） |
+| 上下文正确 | 通过 | 初始、状态恢复、规格更新三阶段的必要来源、内容及代码行号与对应快照一致；恢复后的代码为最终版本 |
+| 数据库实际参与 | 通过 | `evidence/logs/02-context.log` 记录 11 条真实 SELECT（全文 IK + 向量 HNSW）；本次上下文取用规格 5 / 代码 8 / 测试 15 条（补充候选条数随 HNSW 近似排序可能 ±1，必需来源恒中） |
 | 状态能够复用 | 通过 | `evidence/logs/08-state-show-after-restart.log`（新进程读回）、`evidence/context/context-T-001-with-state.json`（状态进入下一次上下文） |
 | 代码修改有效 | 通过 | 修改前 6 条因 `TypeError`（目标行为未实现）失败、非环境错误；修改后 6 条全通过；回归测试前后均 14 条通过 |
 

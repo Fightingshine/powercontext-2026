@@ -125,10 +125,9 @@ if ! curl -fsS --max-time 10 "$POWERCONTEXT_URL/health/ready" >/dev/null 2>&1; t
 WARN
 fi
 
-# 清理上一轮留下的缓存与事件日志，保证本次证据是干净的一次运行
+# 清理运行缓存；保留带时间戳的历史事件，避免丢失原始调用证据。
 find business -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null
 rm -rf business/.pytest_cache
-rm -f "$LOG_DIR"/sddctx-*.jsonl
 rm -f "$LOG_DIR/05-minimax-record-build.log"
 
 # 真实调用留下的逐轮记录（minimax-T-001-round*.json）是"MiniMax 真实参与"的第一手证据，
@@ -156,7 +155,7 @@ fi
 
 # 0. 环境 ------------------------------------------------------------------
 run_step 00-environment bash -c \
-  "'$PYTHON_BIN' -V; '$PYTHON_BIN' -c \"import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)\" 2>&1; '$PYTHON_BIN' -c \"import pytest;print('pytest',pytest.__version__)\"; uname -a"
+  "set -e; '$PYTHON_BIN' -V; '$PYTHON_BIN' -c \"import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)\" 2>&1; '$PYTHON_BIN' -c \"import pytest;print('pytest',pytest.__version__)\"; uname -a"
 
 # 1. 导入工程资料到 seekdb -------------------------------------------------
 run_step 01-seekdb-import "$PYTHON_BIN" -m sddctx import
@@ -178,8 +177,8 @@ CODE_VERSION_NOTE=""
 # 4. 保存初始任务状态到 PowerContext ---------------------------------------
 # 4a. 先确认当前 Scope 里还没有任何任务状态（空状态）
 run_step 04a-state-list-before "$PYTHON_BIN" -m sddctx state list
-stamp_updated_at examples/task-state-initial.json
 cp examples/task-state-initial.json "evidence/state/task-state-${TASK_ID}-initial.json"
+stamp_updated_at "evidence/state/task-state-${TASK_ID}-initial.json"
 run_step 04-state-save-initial "$PYTHON_BIN" -m sddctx state save \
   --task-id "$TASK_ID" --file "evidence/state/task-state-${TASK_ID}-initial.json"
 
@@ -225,8 +224,9 @@ run_shell_step 06b-tests-after-regression 0 "cd business && '$PYTHON_BIN' -m pyt
 CODE_VERSION_NOTE=""
 
 # 7. 把验证结果写回任务状态 -----------------------------------------------
-stamp_updated_at examples/task-state-final.json
-cp examples/task-state-final.json "evidence/state/task-state-${TASK_ID}-final.json"
+run_step 06c-build-final-state "$PYTHON_BIN" scripts/build_task_state.py \
+  --logs "$LOG_DIR" --template examples/task-state-final.json \
+  --out "evidence/state/task-state-${TASK_ID}-final.json"
 run_step 07-state-save-final "$PYTHON_BIN" -m sddctx state save \
   --task-id "$TASK_ID" --file "evidence/state/task-state-${TASK_ID}-final.json"
 
@@ -287,4 +287,5 @@ done
 echo
 echo "与期望不符的步骤数: $FAILED"
 echo "日志目录: $LOG_DIR"
+if [ "$FAILED" -gt 0 ]; then exit 1; fi
 exit 0

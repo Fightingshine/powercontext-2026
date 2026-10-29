@@ -51,6 +51,12 @@ def _project_root(args: argparse.Namespace) -> Path:
     return Path(getattr(args, "project_root", None) or config.BUSINESS_ROOT).resolve()
 
 
+def _refresh_index(project_root: Path, project: str, log: EvidenceLog) -> None:
+    with MaterialStore() as store:
+        summary = import_project(store, project_root, project)
+    log.event("seekdb.refresh", summary="补丁落地后同步工程索引", **summary)
+
+
 # --------------------------------------------------------------------- import
 def cmd_import(args: argparse.Namespace) -> int:
     log = EvidenceLog()
@@ -85,6 +91,7 @@ def cmd_context(args: argparse.Namespace) -> int:
                 top_k=args.top_k,
                 extra_candidates=args.extra,
                 use_state=not args.no_state,
+                project_root=_project_root(args),
             )
             log.event(
                 "context.build",
@@ -103,8 +110,9 @@ def cmd_context(args: argparse.Namespace) -> int:
                     summary=flat[:200] + ("…" if len(flat) > 200 else ""),
                     sql=flat,
                 )
-    except SeekdbUnavailable as exc:
+    except (SeekdbUnavailable, OSError, ValueError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
+        log.close()
         return EXIT_ERROR
     except PowerContextError as exc:
         print(f"警告：PowerContext 不可用（{exc}）", file=sys.stderr)
@@ -268,6 +276,7 @@ def cmd_patch(args: argparse.Namespace) -> int:
                     top_k=args.top_k,
                     extra_candidates=args.extra,
                     use_state=not args.no_state,
+                    project_root=project_root,
                 )
 
             prompt = context["markdown"]
@@ -327,6 +336,10 @@ def cmd_patch(args: argparse.Namespace) -> int:
                     )
 
             result = apply_changes(project_root, changes, dry_run=args.dry_run)
+            if not args.dry_run:
+                # Sync both successful and failed rounds, including calls without
+                # a verification command, before another context can be read.
+                _refresh_index(project_root, args.project, log)
             applied_files = sorted(changes)
             final_record = record
 
@@ -377,9 +390,6 @@ def cmd_patch(args: argparse.Namespace) -> int:
                 summary=f"第 {round_index} 轮验证未通过，把结果回灌给模型",
                 round=round_index,
             )
-            # 让索引里的代码与当前工作区一致，下一轮模型看到的是改过之后的代码
-            with MaterialStore() as store:
-                import_project(store, project_root, args.project)
 
         diff_path = Path(args.diff_out) if args.diff_out else (
             config.EVIDENCE_DIR / "diffs" / f"{args.task_id or 'task'}.diff"
@@ -427,6 +437,9 @@ def cmd_patch(args: argparse.Namespace) -> int:
             "diff_path": str(diff_path),
         }
         _dump(payload)
+        if args.verify_cmd and rounds[-1].get("verify_exit_code") != 0:
+            print("错误：最后一轮验证未通过；补丁、diff 与验证记录已保留", file=sys.stderr)
+            return EXIT_ERROR
         return EXIT_OK
     except (SeekdbUnavailable, MiniMaxError, PowerContextError, ValueError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
@@ -447,7 +460,10 @@ def cmd_apply(args: argparse.Namespace) -> int:
         if not changes:
             print("错误：未能从模型输出中解析出文件改动", file=sys.stderr)
             return EXIT_ERROR
-        result = apply_changes(_project_root(args), changes, dry_run=args.dry_run)
+        project_root = _project_root(args)
+        result = apply_changes(project_root, changes, dry_run=args.dry_run)
+        if not args.dry_run:
+            _refresh_index(project_root, args.project, log)
         diff_path = Path(args.diff_out) if args.diff_out else (
             config.EVIDENCE_DIR / "diffs" / "applied.diff"
         )
@@ -469,7 +485,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
             }
         )
         return EXIT_OK
-    except (OSError, ValueError) as exc:
+    except (SeekdbUnavailable, OSError, ValueError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return EXIT_ERROR
     finally:

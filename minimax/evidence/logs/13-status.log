@@ -1,12 +1,12 @@
 ### 步骤: 13-status
-### 命令: python -m sddctx status
-### 时间: 2026-10-29T00:32:12+08:00
+### 命令: /Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python -m sddctx status
+### 时间: 2026-10-29T10:15:34+08:00
 ---
 {
   "module_version": "1.0.0",
   "seekdb": {
     "available": true,
-    "db_dir": "/home/liuyao/.local/share/sddctx/seekdb",
+    "db_dir": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-fix-20261029/sddctx-state/seekdb",
     "by_project": {
       "orderhub": {
         "code": 17,
@@ -18,23 +18,23 @@
   },
   "powercontext": {
     "available": true,
-    "url": "http://127.0.0.1:18880",
-    "scope_id": "scp_0y0grmstxnkgfa86w8f2vr7nyz",
-    "scope_title": "SDD 上下文管理 · orderhub · T-001 · 20261029-003128",
+    "url": "http://127.0.0.1:18984",
+    "scope_id": "scp_35q8t20rtyfrxgm8hw44mrkx0j",
+    "scope_title": "SDD 上下文管理 · orderhub · T-001 · 20261029-101516",
     "states": 2
   },
   "minimax": {
-    "base_url": "https://api.minimaxi.com/anthropic/v1",
+    "base_url": null,
     "model": "MiniMax-M3",
     "api_style": "anthropic",
-    "has_api_key": true,
-    "configured": true
+    "has_api_key": false,
+    "configured": false
   },
   "paths": {
-    "home": "/home/liuyao/.local/share/sddctx",
-    "seekdb_dir": "/home/liuyao/.local/share/sddctx/seekdb",
-    "evidence_dir": "/mnt/e/Documents/GitHub/obobob/minimax/evidence",
-    "business_root": "/mnt/e/Documents/GitHub/obobob/minimax/business"
+    "home": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-fix-20261029/sddctx-state",
+    "seekdb_dir": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-fix-20261029/sddctx-state/seekdb",
+    "evidence_dir": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax-fix/minimax/evidence",
+    "business_root": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax-fix/minimax/business"
   }
 }
 ---

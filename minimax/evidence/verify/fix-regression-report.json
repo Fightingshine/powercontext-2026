@@ -1,0 +1,39 @@
+{
+  "base_commit": "b45752d95367ac2470a4783923f47a3c92d601e2",
+  "branch": "fix/minimax-context-consistency",
+  "verified_at": "2026-10-29T10:19:12+08:00",
+  "tests": {
+    "passed": 30,
+    "failed": 0,
+    "new_regression_cases": 10,
+    "real_seekdb_cli_cases": 5,
+    "command": "RUN_SDDCTX_INTEGRATION=1 python -m pytest -q"
+  },
+  "full_validation": {
+    "steps": 19,
+    "unexpected_exit_codes": 0,
+    "exit_code": 0,
+    "mode": "saved-response replay; no new model request"
+  },
+  "source_content_errors": {
+    "initial": [],
+    "-with-state": [],
+    "-after-spec-update": []
+  },
+  "old_submission_context_rejected": true,
+  "original_model_file_sha256": {
+    "evidence/minimax/minimax-T-001-round2-20261029-003200.json": "78abeceb79d64831dc8568391239611c9b8b5319ff8d3154089384c9b25e133c",
+    "evidence/minimax/minimax-T-001-round1-20261029-003151.json": "9f4da2abb1b5477d46a3fc0eb4ab334cc83c6caffc6c017c820f78f232ebc2d9",
+    "evidence/minimax/rounds-T-001.json": "479cc0f423d5feb61a8b99b11fc648bae9d72bdacf4b410ecd8ef14f33ed0372",
+    "evidence/minimax/minimax-call-T-001.json": "9ebdef91f0ff7754b8b0846cae1d71188f31ffbce9cb277343064b6d6b8a69cc",
+    "evidence/minimax/minimax-response-T-001.txt": "a0041137072b54a98fb61df6b2952f71dc53df62373aafa075b3ea2e73ae92fb"
+  },
+  "docs_consistency_checks": 23,
+  "evidence": [
+    "evidence/logs/fix-regression.log",
+    "evidence/verify/fix-regression.xml",
+    "evidence/logs/fix-old-evidence-rejected.log",
+    "evidence/verify/verification-report.json"
+  ],
+  "formal_platform_score": null
+}

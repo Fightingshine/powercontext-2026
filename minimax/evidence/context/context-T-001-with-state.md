@@ -3,7 +3,7 @@
 - 任务编号：T-001
 - 任务描述：订单列表查询需要支持按渠道（channel）筛选；渠道取值比较前要归一化；与状态、客户等筛选条件按 AND 组合。
 - 业务工程：orderhub
-- 生成时间：2026-10-29T00:32:05+08:00
+- 生成时间：2026-10-29T10:15:29+08:00
 
 ## 一、适用的规格条目
 
@@ -61,7 +61,7 @@
             and (customer_id is None or order.customer_id == customer_id)
             and (
                 normalized_channel is None
-                or str(order.channel.value).strip().lower() == normalized_channel
+                or str(order.channel).strip().lower() == normalized_channel
             )
         ]
         selected.sort(key=lambda order: order.created_at, reverse=True)
@@ -307,17 +307,16 @@ def test_get_order_returns_matching_order(repository: OrderRepository) -> None:
 
 - 任务编号：T-001
 - 标题：订单列表按渠道筛选
-- 已完成事项：已把 orderhub 的规格、源码与测试导入 seekdb 索引；已按任务描述检索出适用规格条目与相关代码、测试；已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005；目标功能测试 6 条全部通过；相关回归测试 14 条全部通过
+- 已完成事项：已把 orderhub 的规格、源码与测试导入 seekdb 索引；已按任务描述检索出适用规格条目与相关代码、测试；已落地模型补丁并通过本轮验证；目标功能测试通过；相关回归测试通过
 - 待办事项：（无）
 - 已有验证结果：
-  - `python -m pytest tests/test_order_filters_target.py` → 退出码 0（6 passed）
-  - `python -m pytest tests/test_order_repository_regression.py` → 退出码 0（7 passed）
-  - `python -m pytest tests/test_order_service_regression.py` → 退出码 0（7 passed）
+  - `cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_filters_target.py -v` → 退出码 0（6 passed in 0.01s）
+  - `cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v` → 退出码 0（14 passed in 0.04s）
 
 ## 五、PowerContext 准备的历史上下文
 
-- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": ["用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造", "运行目标功能测试与相关回归测试", "把验证结果写回任务状态"], "updated_at": "2026-10-29T00:31:37+08:00", "validation": []}
-- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试", "已用 MiniMax 生成的补丁实现 SPEC-Q-003 / SPEC-Q-004 / SPEC-Q-005", "目标功能测试 6 条全部通过", "相关回归测试 14 条全部通过"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": [], "updated_at": "2026-10-29T00:32:02+08:00", "validation": [{"command": "python -m pytest tests/test_order_filters_target.py", "exit_code": 0, "result": "6 passed"}, {"command": "python -m pytest tests/test_order_repository_regression.py", "exit_code": 0, "result": "7 passed"}, {"command": "python -m pytest tests/test_order_service_regression.py", "exit_code": 0, "result": "7 passed"}]}
+- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": ["用 MiniMax 完成 OrderRepository.list_orders 的渠道筛选改造", "运行目标功能测试与相关回归测试", "把验证结果写回任务状态"], "updated_at": "2026-10-29T10:15:22+08:00", "validation": []}
+- {"code_refs": ["src/orderhub/repository.py:OrderRepository.list_orders"], "done": ["已把 orderhub 的规格、源码与测试导入 seekdb 索引", "已按任务描述检索出适用规格条目与相关代码、测试", "已落地模型补丁并通过本轮验证", "目标功能测试通过", "相关回归测试通过"], "spec_refs": ["SPEC-Q-003", "SPEC-Q-004", "SPEC-Q-005"], "task_id": "T-001", "test_refs": ["tests/test_order_filters_target.py", "tests/test_order_repository_regression.py"], "title": "订单列表按渠道筛选", "todo": [], "updated_at": "2026-10-29T10:15:27+08:00", "validation": [{"command": "cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_filters_target.py -v", "exit_code": 0, "result": "6 passed in 0.01s"}, {"command": "cd business && '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -m pytest tests/test_order_repository_regression.py tests/test_order_service_regression.py -v", "exit_code": 0, "result": "14 passed in 0.04s"}]}
 
 ## 六、执行要求
 

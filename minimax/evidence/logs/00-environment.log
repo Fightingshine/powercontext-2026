@@ -1,11 +1,11 @@
 ### 步骤: 00-environment
-### 命令: bash -c 'python' -V; 'python' -c "import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)" 2>&1; 'python' -c "import pytest;print('pytest',pytest.__version__)"; uname -a
-### 时间: 2026-10-29T00:31:28+08:00
+### 命令: bash -c set -e; '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -V; '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -c "import pylibseekdb,pyseekdb;print('pylibseekdb',pylibseekdb.__name__);print('pyseekdb',pyseekdb.__version__)" 2>&1; '/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python' -c "import pytest;print('pytest',pytest.__version__)"; uname -a
+### 时间: 2026-10-29T10:15:16+08:00
 ---
-Python 3.12.15
+Python 3.12.14
 pylibseekdb pylibseekdb
 pyseekdb 1.4.0.post1
-pytest 9.1.1
-Linux LAPTOP-9GJIK131 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+pytest 9.2.0
+Darwin wxwdeMacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:59 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8142 arm64
 ---
 EXIT_CODE=0

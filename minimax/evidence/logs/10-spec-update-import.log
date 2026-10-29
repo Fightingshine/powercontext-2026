@@ -1,12 +1,12 @@
 ### 步骤: 10-spec-update-import
-### 命令: python -m sddctx import
-### 时间: 2026-10-29T00:32:05+08:00
+### 命令: /Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/交付/minimax-队友验收-20261029/.venv/bin/python -m sddctx import
+### 时间: 2026-10-29T10:15:29+08:00
 ---
 [sddctx] seekdb.import | 写入 54 条资料条目：{'spec': 9, 'code': 17, 'test': 28}
 [sddctx] seekdb.statements
 {
   "project": "orderhub",
-  "project_root": "/mnt/e/Documents/GitHub/obobob/minimax/business",
+  "project_root": "/Users/wxw/Desktop/OceanBase2026数据库大赛/参赛工作区/ecosystem-minimax-fix/minimax/business",
   "written": 54,
   "by_kind": {
     "spec": 9,

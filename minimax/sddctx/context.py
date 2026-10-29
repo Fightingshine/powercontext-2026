@@ -22,6 +22,7 @@ from typing import Any
 from . import config
 from .memory import MemoryClient, PowerContextError
 from .store import MaterialStore
+from .validation import source_errors
 
 
 def _now() -> str:
@@ -87,6 +88,7 @@ def build_context(
     top_k: int | None = None,
     extra_candidates: int | None = None,
     use_state: bool = True,
+    project_root: Path | None = None,
 ) -> dict[str, Any]:
     """组装一次开发任务的上下文。"""
     project = project or config.PROJECT_NAME
@@ -325,9 +327,12 @@ def build_context(
             "tests": len(test_items),
         },
     }
-    context["markdown"] = render_markdown(context)
     if own_store:
         store.close()
+    errors = source_errors(context, project_root or config.BUSINESS_ROOT)
+    if errors:
+        raise ValueError("索引来源已过时或不存在，请重新运行 import：" + "；".join(errors))
+    context["markdown"] = render_markdown(context)
     if own_memory:
         pass
     return context
