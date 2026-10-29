@@ -1,6 +1,6 @@
 # 本地验收与平台状态
 
-依据：[官方 MiniMax 题面](https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/qlqnoryzrs7gtqbw)，2026-10-28 核验。六项必做全部通过得 20 分，任一项不通过得 0 分。当前已完成六项对应的本地验证；**未推送、未正式提测，无正式成绩。**
+依据：[官方 MiniMax 题面](https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/qlqnoryzrs7gtqbw)，2026-10-30 再次核验。六项必做全部通过得 20 分，任一项不通过得 0 分。当前已完成六项对应的本地验证；**未推送、未正式提测，无正式成绩。**
 
 | 官方验收项 | 已执行的本地证据 |
 | --- | --- |

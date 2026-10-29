@@ -2,7 +2,7 @@
 
 已完成真实 MiniMax 代码修改及本地验收。工程资料实际存入 seekdb 并通过 SQL 查询构造上下文，任务状态由 PowerContext 保存并在新进程复用；MiniMax 生成的工单查询代码未经人工改写，已通过固定目标和回归测试。**尚未推送或正式提测，没有正式成绩。**
 
-[官方题目](https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/qlqnoryzrs7gtqbw)于 2026-10-28 核验：六项必做全部通过得 20 分，任一项不通过得 0 分。当前实现覆盖该题面的本地验证流程，最终以平台实际评测为准。材料全部位于生态分支的 `minimax/`，开发分支为 `feat/minimax-context`，保留官方生态基线 `d647275` 历史。
+[官方题目](https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/qlqnoryzrs7gtqbw)于 2026-10-30 再次核验：六项必做全部通过得 20 分，任一项不通过得 0 分。当前实现覆盖该题面的本地验证流程，最终以平台实际评测为准。材料全部位于生态分支的 `minimax/`，开发分支为 `feat/minimax-context`，保留官方生态基线 `d647275` 历史。
 
 ## 已执行的真实验证
 
@@ -22,6 +22,8 @@
 模型接口报告 `input_tokens=4028`、`output_tokens=626`，另有 `cache_read_input_tokens=128`；输出计数包含思考 token。仅保存代码文本和用量等元数据，不保存模型私有思维链。
 
 主要证据：
+
+- [一页技术说明 PDF](output/pdf/MiniMax_技术说明.pdf)（已确认单页并检查渲染）
 
 - [真实流程总结果](evidence/minimax-live-20261030/summary.json)
 - [模型请求及实际上下文](evidence/minimax-live-20261030/model/request.json)
@@ -91,6 +93,16 @@ uv run --frozen ruff format --check src scripts tests sample
 ```
 
 审计检查记录内部及文件哈希的一致性，不提供平台签名或独立的服务端身份认证。真实模型参与的证据为本次实际请求、响应与对应代码修改过程。
+
+## 官方六项独立复验入口
+
+```bash
+uv run --frozen python scripts/acceptance_check.py --output /一个尚不存在的验收输出目录
+```
+
+该入口从固定 Git 提交重新解包源码，在新的 uv 缓存及虚拟环境安装，启动独立 seekdb 容器和全新数据卷，复核已交付的真实模型记录，重跑固定测试，并通过直接 SQL 和原生 PowerContext SDK 独立核对实际存取。还会以独立规格内容变化检验重新导入，不只读取既有汇总中的 passed 标记。
+
+需要 Git、Docker Compose 和下载依赖的网络权限；不复制真实配置或模型密钥，不调用模型。结束时仅清理本次自行创建的容器及数据卷，原始日志和报告保留在指定目录。源码、虚拟环境及缓存留在验收目录中，后续可继续检查。
 
 ## 工程样例、输入与上下文入口
 

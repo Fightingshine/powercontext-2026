@@ -1,0 +1,18 @@
+{
+  "source_url": "https://oceanbase.yuque.com/org-wiki-obtech-vh7w9r/hc3pio/qlqnoryzrs7gtqbw",
+  "checked_on": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "method": "browser-visible official page",
+  "maximum_score": 20,
+  "all_mandatory_required": true,
+  "criteria": [
+    {"name": "能够运行", "check": "从干净环境按说明初始化、启动并执行样例，不依赖未交付状态"},
+    {"name": "MiniMax实际参与", "check": "本次开发记录含任务、提供的上下文和代码修改过程，与实际差异对应"},
+    {"name": "上下文正确", "check": "包含样例必要规格、代码和测试来源；规格变更重新导入后使用更新内容"},
+    {"name": "数据库实际参与", "check": "seekdb/OceanBase 实际存储资料或索引，实际查询结果用于上下文"},
+    {"name": "状态能够复用", "check": "从空状态保存任务，重启后读取并用于后续上下文或处理"},
+    {"name": "代码修改有效", "check": "同一目标测试修改前功能失败、修改后全通过，相关回归全通过"}
+  ],
+  "submission_materials": ["完整源码和接入程序", "运行说明和依赖配置", "验证样例及必要来源", "修改前后快照与差异", "固定测试及命令/退出码/代码版本日志", "三项技术的实际使用记录", "一页技术说明"],
+  "scope_notes": ["无需从零开发完整 Agent 框架", "无需恢复完整 Agent 会话", "模型使用通过开发记录核对，不要求重生相同补丁", "界面美观和扩展能力不替代必做项、不额外加分", "材料置于生态基线后代的 minimax 目录"]
+}
